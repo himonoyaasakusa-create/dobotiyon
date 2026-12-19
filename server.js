@@ -54,7 +54,8 @@ const roomCode = () => {
 
 function createRoom(hostName, seed) {
   const room = {
-    code: roomCode(),
+    // 既定の部屋コードは 3267（使用中の場合のみランダム）
+    code: rooms.has('3267') ? roomCode() : '3267',
     createdAt: Date.now(),
     rng: mulberry32(seed != null ? Number(seed) : crypto.randomInt(2 ** 31)),
     players: [],          // {id, token, name, hand, finished, stones, points, connected, cpu, disconnectedAt, reachDeclared, conns:Set}
