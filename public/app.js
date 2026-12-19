@@ -1,0 +1,303 @@
+'use strict';
+const $ = (s) => document.querySelector(s);
+const SUITS = ['spade', 'diamond', 'club', 'heart'];
+const SYM = { spade: '♠', diamond: '♦', club: '♣', heart: '♥' };
+const CALL = { spade: 'スペ！', club: 'ゲジ！', heart: 'バートル！', diamond: 'ダイヤン！' };
+let code = null, token = null, state = null, source = null;
+let selected = null, hiddenPick = null, soundOn = true, lastEventSeq = 0, lastRound = 0;
+
+const params = new URLSearchParams(location.search);
+if (params.get('room')) $('#codeInput').value = params.get('room').toUpperCase();
+$('#nameInput').value = localStorage.getItem('dobotiyon-name') || '';
+
+async function post(path, body) {
+  const r = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error || '通信エラー');
+  return data;
+}
+function saveSession() {
+  localStorage.setItem('dobotiyon-name', $('#nameInput').value.trim());
+  if (code && token) localStorage.setItem('dobotiyon-' + code, token);
+}
+function connect() {
+  if (source) source.close();
+  source = new EventSource(`/api/events?code=${encodeURIComponent(code)}&token=${encodeURIComponent(token)}`);
+  source.onmessage = (e) => { state = JSON.parse(e.data); render(); };
+  source.onerror = () => { $('#status').textContent = '接続が切れました。再接続を試みています…（切断中はCPUが代行します）'; };
+}
+async function enter(data) {
+  code = data.code; token = data.token; saveSession();
+  $('#roomBox').hidden = false;
+  $('#roomCode').textContent = code;
+  $('#inviteLink').value = `${location.origin}${location.pathname}?room=${code}`;
+  connect();
+}
+$('#createBtn').onclick = async () => {
+  try { enter(await post('/api/create', { name: $('#nameInput').value.trim() || 'ホスト' })); }
+  catch (e) { $('#lobbyError').textContent = e.message; }
+};
+$('#joinBtn').onclick = async () => {
+  const c = $('#codeInput').value.trim().toUpperCase();
+  try {
+    enter(await post('/api/join', { code: c, name: $('#nameInput').value.trim() || 'ゲスト', token: localStorage.getItem('dobotiyon-' + c) || undefined }));
+  } catch (e) { $('#lobbyError').textContent = e.message; }
+};
+$('#copyBtn').onclick = async () => {
+  try { await navigator.clipboard.writeText($('#inviteLink').value); $('#copyBtn').textContent = 'コピーしました'; }
+  catch (_) { $('#inviteLink').select(); document.execCommand('copy'); }
+};
+async function act(body) {
+  try { await post('/api/action', { code, token, ...body }); }
+  catch (e) { $('#status').textContent = e.message; }
+}
+$('#startBtn').onclick = () => act({ action: 'start', dealCount: Number($('#dealCount').value) });
+$('#nextBtn').onclick = () => act({ action: 'next', dealCount: Number($('#nextDealCount').value) });
+$('#reachBtn').onclick = () => act({ action: 'reach' });
+$('#drawBtn').onclick = () => act({ action: 'draw' });
+$('#deckBtn').onclick = () => act({ action: 'draw' });
+$('#passBtn').onclick = () => act({ action: 'pass' });
+$('#soundBtn').onclick = () => {
+  soundOn = !soundOn;
+  $('#soundBtn').textContent = soundOn ? '音声 ON' : '音声 OFF';
+  if (!soundOn && window.speechSynthesis) speechSynthesis.cancel();
+};
+
+/* ---------- カード描画（本物のピップ配置） ---------- */
+const PIPS = {
+  '2': [[50, 18], [50, 82, 1]],
+  '3': [[50, 18], [50, 50], [50, 82, 1]],
+  '4': [[32, 18], [68, 18], [32, 82, 1], [68, 82, 1]],
+  '5': [[32, 18], [68, 18], [50, 50], [32, 82, 1], [68, 82, 1]],
+  '6': [[32, 18], [68, 18], [32, 50], [68, 50], [32, 82, 1], [68, 82, 1]],
+  '7': [[32, 16], [68, 16], [50, 33], [32, 50], [68, 50], [32, 84, 1], [68, 84, 1]],
+  '8': [[32, 16], [68, 16], [50, 33], [32, 50], [68, 50], [50, 67, 1], [32, 84, 1], [68, 84, 1]],
+  '9': [[32, 15], [68, 15], [32, 38], [68, 38], [50, 50], [32, 62, 1], [68, 62, 1], [32, 85, 1], [68, 85, 1]],
+  '10': [[32, 14], [68, 14], [50, 26], [32, 38], [68, 38], [32, 62, 1], [68, 62, 1], [50, 74, 1], [32, 86, 1], [68, 86, 1]],
+};
+const TAG = { A: 'リバース', '2': 'ドロー2', '7': 'ワイルド', Q: '隠して出せる' };
+function cardEl(card, opts = {}) {
+  const el = document.createElement(opts.button ? 'button' : 'div');
+  el.className = 'pcard' + ((card.suit === 'diamond' || card.suit === 'heart') ? ' red' : '');
+  if (opts.button) el.type = 'button';
+  const sym = SYM[card.suit];
+  let inner = `<span class="idx">${card.rank}<small>${sym}</small></span><span class="idx br">${card.rank}<small>${sym}</small></span>`;
+  if (card.rank === 'A') inner += `<span class="ace">${sym}</span>`;
+  else if (['J', 'Q', 'K'].includes(card.rank)) {
+    const crown = card.rank === 'K' ? '♛' : card.rank === 'Q' ? '♕' : '♞';
+    inner += `<span class="face"><span>${crown}${card.rank}</span><span>${sym}</span><span class="flip">${crown}${card.rank}</span></span>`;
+  } else {
+    inner += (PIPS[card.rank] || []).map(([x, y, f]) =>
+      `<span class="pip${f ? ' flip' : ''}" style="left:${x}%;top:${y}%">${sym}</span>`).join('');
+  }
+  if (TAG[card.rank]) inner += `<span class="tag">${TAG[card.rank]}</span>`;
+  el.innerHTML = inner;
+  el.setAttribute('aria-label', sym + card.rank);
+  return el;
+}
+const sortHand = (hand) => hand.map((c, i) => ({ c, i }))
+  .sort((a, b) => SUITS.indexOf(a.c.suit) - SUITS.indexOf(b.c.suit)
+    || 'AKQJ1098765432'.indexOf(a.c.rank) - 'AKQJ1098765432'.indexOf(b.c.rank));
+
+/* ---------- 音声（候補: Web Speech API + WebAudio合成） ---------- */
+let audioCtx = null;
+function speak(text, seat) {
+  if (!soundOn || !window.speechSynthesis) return;
+  const u = new SpeechSynthesisUtterance(text + '！');
+  u.lang = 'ja-JP';
+  u.rate = 1.05;
+  u.pitch = [1.0, 0.8, 1.25, 0.65, 1.45][seat % 5];
+  const ja = speechSynthesis.getVoices().find((v) => v.lang && v.lang.startsWith('ja'));
+  if (ja) u.voice = ja;
+  speechSynthesis.speak(u);
+}
+function qSound(times) {
+  if (!soundOn) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const t0 = audioCtx.currentTime;
+    for (let k = 0; k < times; k++) {
+      const base = 880 * (k ? 1.122 : 1); // 2回目は少し高く
+      [[base, 0], [base * 1.122, 0.14]].forEach(([f, off]) => {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = 'square';
+        o.frequency.setValueAtTime(f, t0 + k * 0.34 + off);
+        o.frequency.exponentialRampToValueAtTime(f * 2, t0 + k * 0.34 + off + 0.11);
+        g.gain.setValueAtTime(0.0001, t0 + k * 0.34 + off);
+        g.gain.exponentialRampToValueAtTime(0.12, t0 + k * 0.34 + off + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + k * 0.34 + off + 0.16);
+        o.connect(g).connect(audioCtx.destination);
+        o.start(t0 + k * 0.34 + off); o.stop(t0 + k * 0.34 + off + 0.18);
+      });
+    }
+  } catch (_) { /* 音が出なくても進行に影響なし */ }
+}
+function playEvents() {
+  for (const ev of state.events) {
+    if (ev.seq <= lastEventSeq) continue;
+    lastEventSeq = ev.seq;
+    if (ev.type === 'voice' || ev.type === 'dobotiyon') speak(ev.text, ev.seat || 0);
+    if (ev.type === 'q') qSound(ev.text === '2' ? 2 : 1);
+  }
+}
+
+/* ---------- 配札モーション ---------- */
+function dealAnimation() {
+  const layer = $('#dealLayer');
+  layer.innerHTML = '';
+  const targets = [[50, 88], [12, 45], [50, 14], [88, 45], [88, 82]];
+  const n = state.players.length, total = n * state.dealCount;
+  for (let i = 0; i < total; i++) {
+    const seat = (state.dealerIndex + (i % n) - state.me.seat + n) % n;
+    const [tx, ty] = seat === 0 ? targets[0] : targets[Math.min(seat, 4)];
+    const d = document.createElement('div');
+    d.className = 'fly';
+    d.style.setProperty('--tx', tx + '%');
+    d.style.setProperty('--ty', ty + '%');
+    d.style.setProperty('--rot', (Math.random() * 24 - 12) + 'deg');
+    d.style.animationDelay = (i * 90) + 'ms';
+    layer.appendChild(d);
+  }
+  setTimeout(() => { layer.innerHTML = ''; }, total * 90 + 700);
+}
+
+/* ---------- 表示 ---------- */
+function stonesHtml(p) {
+  return '<span class="stones">' + [0, 1, 2].map((i) =>
+    `<span class="${i < p.stones ? '' : 'off'}">●</span>`).join('') + '</span>';
+}
+function seatHtml(p) {
+  const badges = [
+    p.cpu ? '<span class="badge cpu">CPU代行中</span>' : (!p.connected ? '<span class="badge">切断中</span>' : ''),
+    p.reach ? '<span class="badge reach">リーチ</span>' : '',
+    p.finished ? '<span class="badge reach">上がり</span>' : '',
+  ].join('');
+  const open = p.openHand ? '<div>' + p.openHand.map((c) => SYM[c.suit] + c.rank).join(' ') + '</div>' : '';
+  return `<div class="nm">${escapeHtml(p.name)}${badges}</div>
+    <div class="meta">手札${p.handCount}枚 ${stonesHtml(p)} ${p.points}pt</div>${open}`;
+}
+const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function render() {
+  if (!state || !state.me) return;
+  playEvents();
+  const me = state.players[state.me.seat];
+  const inLobby = state.phase === 'lobby';
+  $('#lobby').hidden = !inLobby;
+  $('#game').hidden = inLobby;
+  if (inLobby) {
+    $('#roomBox').hidden = false;
+    $('#lobbyPlayers').innerHTML = state.players.map((p) =>
+      `<li>${escapeHtml(p.name)}${p.id === state.hostId ? '（ホスト）' : ''}${p.connected ? '' : '（接続待ち）'}</li>`).join('');
+    const isHost = state.me.id === state.hostId;
+    $('#hostBox').hidden = !isHost;
+    $('#waitText').hidden = isHost;
+    $('#startBtn').disabled = state.players.length < 2;
+    $('#waitText').textContent = state.players.length < 2 ? '招待リンクを送って、2人以上集まるのを待っています…' : 'ホストの開始を待っています…';
+    return;
+  }
+  if (state.phase === 'dealing' && state.round !== lastRound) { lastRound = state.round; dealAnimation(); }
+
+  // 相手の席（自分の次の人から順に 左・上・右・右下）
+  const n = state.players.length;
+  const pos = ['pos-left', 'pos-top', 'pos-right', 'pos-bottomright'];
+  $('#seats').innerHTML = '';
+  for (let k = 1; k < n; k++) {
+    const p = state.players[(state.me.seat + k) % n];
+    const d = document.createElement('div');
+    d.className = 'seat ' + (n === 2 ? 'pos-top' : pos[k - 1]) + (state.turnIndex === p.seat && state.phase === 'playing' ? ' turn' : '');
+    d.innerHTML = seatHtml(p);
+    $('#seats').appendChild(d);
+  }
+  $('#mySeat').innerHTML = `${escapeHtml(me.name)}（あなた）${me.cpu ? '<span class="badge cpu">CPU代行中</span>' : ''} ${stonesHtml(me)} ${me.points}pt`;
+  $('#deckMark').textContent = SYM[state.effectiveSuit] || '♠';
+  $('#deckCount').textContent = state.deckCount;
+  $('#fieldCard').innerHTML = '';
+  if (state.field) $('#fieldCard').appendChild(cardEl(state.field));
+  const wildShown = state.field && state.field.rank === '7' && state.phase === 'playing';
+  $('#suitBadge').hidden = !wildShown;
+  if (wildShown) $('#suitBadge').textContent = SYM[state.effectiveSuit];
+  $('#direction').textContent = state.direction === 1 ? '↻ 時計回り' : '↺ 反時計回り';
+
+  renderHand();
+  const myTurn = state.phase === 'playing' && state.turnIndex === state.me.seat && !me.cpu;
+  $('#reachBtn').disabled = !myTurn || state.me.reachDeclared;
+  $('#reachBtn').textContent = state.me.reachDeclared ? 'リーーチ宣言済み' : 'リーーチ！';
+  $('#playBtn').disabled = !myTurn || selected == null;
+  $('#drawBtn').disabled = !myTurn || state.afterDraw || (state.deckCount === 0 && state.pendingDraw === 0);
+  $('#deckBtn').disabled = $('#drawBtn').disabled;
+  $('#passBtn').textContent = state.afterDraw ? '出さない' : 'パス';
+  $('#passBtn').disabled = !myTurn || (!state.afterDraw && state.deckCount > 0 && state.pendingDraw === 0);
+  const roundOver = state.phase === 'roundEnd' || state.phase === 'setEnd';
+  $('#nextBox').hidden = !roundOver;
+  $('#nextBtn').textContent = state.phase === 'setEnd' ? 'もう1セット遊ぶ' : '次の回へ';
+
+  const turnName = state.players[state.turnIndex] ? state.players[state.turnIndex].name : '';
+  $('#status').textContent =
+    state.phase === 'dealing' ? 'トランプを配っています…' :
+    roundOver ? (state.phase === 'setEnd' ? 'セット終了。勝った人は+100ポイントです。' : '回が終了しました。') :
+    myTurn ? (state.pendingDraw > 0 ? `ドロー2を受けています（累計${state.pendingDraw}枚）。2を重ねるか引いてください。`
+      : state.afterDraw ? '引いたカードも他の出せるカードも出せます。出さない場合は「出さない」を押してください。'
+      : 'あなたの番です。') :
+    `${turnName}の番です${state.players[state.turnIndex] && state.players[state.turnIndex].cpu ? '（CPU代行中）' : ''}。`;
+  const logEl = $('#log');
+  logEl.innerHTML = state.log.map((l) => `<li>${escapeHtml(l)}</li>`).join('');
+  logEl.scrollTop = logEl.scrollHeight;
+}
+
+function renderHand() {
+  const handEl = $('#hand');
+  const hand = state.me.hand;
+  const playable = new Set(state.me.playable);
+  if (selected != null && !hand[selected]) { selected = null; hiddenPick = null; }
+  const qSelected = selected != null && hand[selected] && hand[selected].rank === 'Q' && hand.length > 1;
+  handEl.className = qSelected ? 'spread' : '';
+  handEl.innerHTML = '';
+  const sorted = sortHand(hand);
+  sorted.forEach(({ c, i }, order) => {
+    const el = cardEl(c, { button: true });
+    if (!qSelected && order > 0) el.style.marginLeft = 'calc(var(--card-w) * -0.66)'; // 2/3重ねる
+    if (playable.has(i)) el.classList.add('playable');
+    if (i === selected) el.classList.add('selected');
+    if (i === hiddenPick) el.classList.add('hiddenPick');
+    el.onclick = () => {
+      if (qSelected && i !== selected) {
+        hiddenPick = hiddenPick === i ? null : i; // 隠すカードの選択・変更・取り消し
+      } else if (selected != null && hand[selected] && hand[selected].rank !== 'Q' && c.rank === 'Q' && playable.has(i)) {
+        hiddenPick = selected; selected = i; // 隠すカードを先に選んでからQ
+      } else {
+        selected = selected === i ? null : i;
+        if (!hand[selected] || hand[selected].rank !== 'Q') hiddenPick = null;
+      }
+      render();
+    };
+    handEl.appendChild(el);
+  });
+  if (!hand.length) handEl.textContent = '上がり';
+}
+$('#playBtn').onclick = () => {
+  const card = state.me.hand[selected];
+  if (!card) return;
+  if (card.rank === '7' && state.me.hand.length > 1) { showWild(); return; }
+  submitPlay(null);
+};
+function submitPlay(suit) {
+  const body = { action: 'play', cardIdx: selected };
+  if (hiddenPick != null) body.hiddenIdx = hiddenPick;
+  if (suit) body.suit = suit;
+  selected = null; hiddenPick = null;
+  act(body);
+}
+function showWild() {
+  const box = $('#wildButtons');
+  box.innerHTML = '';
+  for (const suit of SUITS) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = SYM[suit] + ' ' + (suit === state.effectiveSuit ? 'ゾク！（変更なし）' : CALL[suit]);
+    b.onclick = () => { $('#wildModal').hidden = true; submitPlay(suit); };
+    box.appendChild(b);
+  }
+  $('#wildModal').hidden = false;
+}
+$('#wildBack').onclick = () => { $('#wildModal').hidden = true; };

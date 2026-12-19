@@ -1,0 +1,71 @@
+*{box-sizing:border-box}
+:root{--card-w:106px;--field-w:118px;--deck-w:64px}
+body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:radial-gradient(circle at 50% 30%,#1d7a4f,#0d4d30 75%);color:#fff;min-height:100dvh}
+main{max-width:980px;margin:0 auto;padding:10px 12px calc(12px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between}
+h1{font-size:26px;margin:4px 0;letter-spacing:.08em}
+button{font:inherit;border:1px solid #ffffff66;background:#ffffff22;color:#fff;border-radius:10px;padding:9px 14px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button.primary{background:#f5b921;color:#231a00;border-color:#f5b921;font-weight:700}
+input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;color:#111}
+#lobby{background:#ffffff14;border-radius:16px;padding:18px;max-width:560px;margin:18px auto}
+#lobby label{display:block;margin:12px 0}#lobby input{width:100%;margin-top:5px}
+.row{display:flex;gap:10px}.invite{display:flex;gap:8px}.invite input{flex:1}
+.error{color:#ffd2d2;min-height:1.2em}.rules{line-height:1.7}
+#seats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;min-height:74px}
+.seat{background:#00000038;border:2px solid transparent;border-radius:12px;padding:6px 10px;text-align:center;min-width:104px}
+.seat.turn{border-color:#f5b921;box-shadow:0 0 0 2px #f5b92155}
+.seat .nm{font-weight:700}.seat .meta{font-size:12px;opacity:.92}
+.badge{display:inline-block;background:#b91c1c;border-radius:999px;padding:1px 7px;font-size:11px;margin-left:4px}
+.badge.cpu{background:#6d28d9}.badge.reach{background:#f5b921;color:#231a00}
+.stones{letter-spacing:2px}.stones .off{opacity:.25}
+#table{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:34px;padding:12px 0 4px;min-height:190px}
+.pileWrap{text-align:center}
+#deckBtn{width:var(--deck-w);height:calc(var(--deck-w)*1.42);border-radius:8px;background:repeating-linear-gradient(45deg,#274690 0 6px,#1b3268 6px 12px);position:relative;font-size:30px}
+#deckCount{position:absolute;right:-8px;top:-8px;background:#111;border-radius:999px;font-size:12px;padding:2px 7px}
+.pileLabel{font-size:12px;margin-top:4px}
+.fieldWrap{text-align:center}
+#suitBadge{display:inline-block;margin-top:5px;background:linear-gradient(#ffe082,#f5b921);color:#231a00;font-weight:800;border-radius:999px;padding:2px 14px;font-size:20px}
+#direction{position:absolute;right:6px;bottom:2px;font-weight:700}
+#mySeat{text-align:center;font-weight:700;margin-top:4px}
+#hand{display:flex;justify-content:center;align-items:flex-start;min-height:158px;padding:8px 4px 2px;overflow:visible}
+#hand.spread{flex-wrap:wrap;gap:8px}
+#hand.spread .pcard{margin-left:0!important;width:72px;height:102px}
+.pcard{position:relative;flex:0 0 auto;width:var(--card-w);height:calc(var(--card-w)*1.42);background:#fff;color:#111;border:1px solid #999;border-radius:9px;padding:0;box-shadow:0 2px 6px #0006;opacity:1}
+.pcard.red{color:#c81e1e}.pcard.selected{outline:4px solid #f5b921;transform:translateY(-12px)}
+.pcard.hiddenPick{outline:4px solid #38bdf8;transform:translateY(-12px)}
+.pcard.playable{box-shadow:0 0 0 3px #f5b921aa,0 2px 6px #0006}
+.pcard .idx{position:absolute;left:5px;top:3px;font-weight:800;line-height:1.02;text-align:center;font-size:17px}
+.pcard .idx small{display:block;font-size:15px}
+.pcard .idx.br{left:auto;top:auto;right:5px;bottom:3px;transform:rotate(180deg)}
+.pcard .pip{position:absolute;transform:translate(-50%,-50%);font-size:24px;line-height:1}
+.pcard .pip.flip{transform:translate(-50%,-50%) rotate(180deg)}
+.pcard .ace{position:absolute;inset:0;display:grid;place-items:center;font-size:72px}
+.pcard .face{position:absolute;inset:16px 18px;border:2px solid currentColor;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:3px 0;font-size:34px;font-weight:900}
+.pcard .face .flip{transform:rotate(180deg)}
+.pcard .tag{position:absolute;left:2px;bottom:24px;background:#111;color:#fff;font-size:10px;border-radius:4px;padding:1px 4px;writing-mode:vertical-rl}
+#fieldCard .pcard{width:var(--field-w);height:calc(var(--field-w)*1.42);cursor:default}
+#controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+#status{text-align:center;min-height:1.4em;font-weight:700}
+#log{max-height:118px;overflow:auto;background:#00000030;border-radius:10px;padding:8px 14px 8px 34px;font-size:13px;line-height:1.55}
+#wildModal{position:fixed;inset:0;background:#0009;display:grid;place-items:center;z-index:30}
+#wildModal[hidden]{display:none}
+.modalCard{background:#fff;color:#111;border-radius:16px;padding:20px;text-align:center;max-width:92vw}
+#wildButtons{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+#wildButtons button{color:#111;background:#f3f4f6;border-color:#ccc;font-size:18px}
+#wildBack{color:#111;background:#eee}
+#dealLayer{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.fly{position:absolute;width:54px;height:76px;border-radius:6px;background:repeating-linear-gradient(45deg,#274690 0 6px,#1b3268 6px 12px);border:1px solid #fff;animation:fly .55s ease forwards}
+@keyframes fly{from{left:50%;top:42%;transform:translate(-50%,-50%) rotate(0)}to{left:var(--tx);top:var(--ty);transform:translate(-50%,-50%) rotate(var(--rot))}}
+@media (max-width:560px){:root{--card-w:96px;--field-w:104px;--deck-w:56px}#table{min-height:168px;gap:22px}#hand{min-height:142px}}
+@media (orientation:landscape) and (max-height:560px){
+  :root{--card-w:82px;--field-w:92px;--deck-w:50px}
+  main{max-width:none;padding:4px 10px}h1{font-size:19px}
+  #game{position:relative;height:calc(100dvh - 44px)}
+  #seats{position:absolute;inset:0;pointer-events:none;min-height:0}
+  .seat{position:absolute;min-width:92px;padding:4px 7px}
+  .seat.pos-left{left:0;top:38%}.seat.pos-top{left:50%;top:0;transform:translateX(-50%)}
+  .seat.pos-right{right:0;top:38%}.seat.pos-bottomright{right:0;bottom:24%}
+  #table{min-height:132px;padding-top:34px}
+  #hand{min-height:122px}#log{display:none}#status{margin:2px}
+}

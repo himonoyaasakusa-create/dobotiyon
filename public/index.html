@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ドボチョン 招待対戦</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <h1>ドボチョン</h1>
+    <button id="soundBtn" type="button">音声 ON</button>
+  </header>
+
+  <section id="lobby">
+    <p class="lead">招待した2〜5人だけで対戦できます。</p>
+    <label>名前<input id="nameInput" maxlength="12" placeholder="名前" autocomplete="name"></label>
+    <div class="row">
+      <button id="createBtn" class="primary" type="button">部屋を作る</button>
+    </div>
+    <hr>
+    <label>部屋コード<input id="codeInput" maxlength="6" placeholder="ABC123" autocapitalize="characters"></label>
+    <div class="row">
+      <button id="joinBtn" type="button">部屋に参加</button>
+    </div>
+    <div id="roomBox" hidden>
+      <p>部屋コード：<strong id="roomCode"></strong></p>
+      <p class="invite"><input id="inviteLink" readonly><button id="copyBtn" type="button">招待リンクをコピー</button></p>
+      <ul id="lobbyPlayers"></ul>
+      <div id="hostBox" hidden>
+        <label>配る枚数（親が決定）
+          <select id="dealCount"><option>3</option><option>4</option><option>5</option></select>
+        </label>
+        <button id="startBtn" class="primary" type="button">対戦スタート</button>
+      </div>
+      <p id="waitText">ホストの開始を待っています…</p>
+    </div>
+    <p id="lobbyError" class="error" role="alert"></p>
+    <details>
+      <summary>ルール</summary>
+      <ul class="rules">
+        <li>52枚・ジョーカーなし。親が3〜5枚を決め、親から時計回りに配ります。</li>
+        <li>場のカードとマークか数字が同じカードを出すか、山札から1枚引きます。引いた後は、引いたカードも他の出せるカードも出せます（出さない選択も可）。パスは山札がなく出せるカードもない時だけです。</li>
+        <li>A＝リバース「バクシン！」（連続は「ガヤシン！」）／2＝ドロー2「発射！」（重ね可能・最大8枚）／7＝ワイルド（同マークのみ、指定はスペ・ゲジ・バートル・ダイヤン、変更なしは「ゾク！」）／Q＝不要なカード1枚を下に隠して一緒に出せます。</li>
+        <li>手札が最後の1枚になる時は「リーーチ！」宣言が必要です（宣言ミスは1枚引き）。上がると自動で「ドボチョン！」。</li>
+        <li>最後に残った人に黒碁石1つ。3つ揃った人が負けで、勝った人は+100ポイント。負けた人が次の親です。</li>
+        <li>山札がなくなり手詰まりの時は全員の手札をオープンし、手札が多い人（同数なら強いカードを持つ人）が負けです。</li>
+        <li>電話などで抜けた席はCPUが代行し、戻れば本人の操作に戻ります。</li>
+      </ul>
+    </details>
+  </section>
+
+  <section id="game" hidden>
+    <div id="seats"></div>
+    <div id="table">
+      <div class="pileWrap">
+        <button id="deckBtn" type="button" aria-label="山札から引く"><span id="deckMark">♠</span><span id="deckCount"></span></button>
+        <div class="pileLabel">山札</div>
+      </div>
+      <div class="fieldWrap">
+        <div id="fieldCard"></div>
+        <div id="suitBadge" hidden></div>
+      </div>
+      <div id="direction"></div>
+    </div>
+    <div id="mySeat"></div>
+    <div id="hand"></div>
+    <div id="controls">
+      <button id="reachBtn" type="button">リーーチ！</button>
+      <button id="playBtn" class="primary" type="button">出す</button>
+      <button id="drawBtn" type="button">山札から引く</button>
+      <button id="passBtn" type="button">パス</button>
+      <span id="nextBox" hidden>
+        <select id="nextDealCount" aria-label="配る枚数"><option>3</option><option>4</option><option>5</option></select>
+        <button id="nextBtn" class="primary" type="button">次の回へ</button>
+      </span>
+    </div>
+    <p id="status"></p>
+    <ol id="log" aria-live="polite"></ol>
+  </section>
+</main>
+
+<div id="wildModal" hidden role="dialog" aria-label="マーク指定">
+  <div class="modalCard">
+    <p>マークを指定してください</p>
+    <div id="wildButtons"></div>
+    <button id="wildBack" type="button">戻る</button>
+  </div>
+</div>
+<div id="dealLayer" aria-hidden="true"></div>
+<script src="app.js"></script>
+</body>
+</html>
