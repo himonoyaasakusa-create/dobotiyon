@@ -20,14 +20,14 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
 .badge{display:inline-block;background:#b91c1c;border-radius:999px;padding:1px 7px;font-size:11px;margin-left:4px}
 .badge.cpu{background:#6d28d9}.badge.reach{background:#f5b921;color:#231a00}
 .stones{letter-spacing:2px}.stones .off{opacity:.25}
-#table{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:34px;padding:12px 0 4px;min-height:190px}
+#table{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:34px;padding:12px 0 4px;min-height:190px;background:#f2c14e;border-radius:16px}
 .pileWrap{text-align:center}
 #deckBtn{width:var(--deck-w);height:calc(var(--deck-w)*1.42);border-radius:8px;background:repeating-linear-gradient(45deg,#274690 0 6px,#1b3268 6px 12px);position:relative;font-size:30px}
 #deckCount{position:absolute;right:-8px;top:-8px;background:#111;border-radius:999px;font-size:12px;padding:2px 7px}
-.pileLabel{font-size:12px;margin-top:4px}
+.pileLabel{font-size:12px;margin-top:4px;color:#3a2a00;font-weight:700}
 .fieldWrap{text-align:center}
 #suitBadge{display:inline-block;margin-top:5px;background:linear-gradient(#ffe082,#f5b921);color:#231a00;font-weight:800;border-radius:999px;padding:2px 14px;font-size:20px}
-#direction{position:absolute;right:6px;bottom:2px;font-weight:700}
+#direction{position:absolute;right:6px;bottom:2px;font-weight:700;color:#3a2a00}
 #mySeat{text-align:center;font-weight:700;margin-top:4px}
 #hand{display:flex;justify-content:center;align-items:flex-start;min-height:158px;padding:8px 4px 2px;overflow:visible}
 #hand.spread{flex-wrap:wrap;gap:8px}
