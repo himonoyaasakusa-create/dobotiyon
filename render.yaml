@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: dobotiyon
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "20"

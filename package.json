@@ -1,0 +1,1 @@
+{"description":"招待制オンライン対戦カードゲーム「ドボチョン」","engines":{"node":">=18"},"main":"server.js","name":"dobotiyon-multiplayer","private":true,"scripts":{"start":"node server.js","test":"node test/simulate.mjs"},"type":"commonjs","version":"1.0.0"}
