@@ -53,7 +53,17 @@ async function act(body) {
 }
 $('#startBtn').onclick = () => act({ action: 'start', dealCount: Number($('#dealCount').value) });
 $('#nextBtn').onclick = () => act({ action: 'next', dealCount: Number($('#nextDealCount').value) });
-$('#reachBtn').onclick = () => act({ action: 'reach' });
+let localReachAt = 0;
+$('#reachBtn').onclick = () => {
+  // サーバー応答を待たず、押した瞬間に赤くして声を出す（体感ラグ対策）
+  const btn = $('#reachBtn');
+  btn.classList.add('declared');
+  btn.textContent = 'リーーチ宣言済み';
+  btn.disabled = true;
+  localReachAt = Date.now();
+  speak('リーーチ', state && state.me ? state.me.seat : 0);
+  act({ action: 'reach' });
+};
 $('#drawBtn').onclick = () => act({ action: 'draw' });
 $('#deckBtn').onclick = () => act({ action: 'draw' });
 $('#passBtn').onclick = () => act({ action: 'pass' });
@@ -136,7 +146,11 @@ function playEvents() {
   for (const ev of state.events) {
     if (ev.seq <= lastEventSeq) continue;
     lastEventSeq = ev.seq;
-    if (ev.type === 'voice' || ev.type === 'dobotiyon') speak(ev.text, ev.seat || 0);
+    if (ev.type === 'voice' || ev.type === 'dobotiyon') {
+      // 自分のリーチは押した瞬間に再生済みなので、サーバー経由の分は二重に鳴らさない
+      const mine = state.me && ev.seat === state.me.seat && ev.text === 'リーーチ' && Date.now() - localReachAt < 5000;
+      if (!mine) speak(ev.text, ev.seat || 0);
+    }
     if (ev.type === 'q') qSound(ev.text === '2' ? 2 : 1);
   }
 }
@@ -222,6 +236,7 @@ function render() {
   renderHand();
   const myTurn = state.phase === 'playing' && state.turnIndex === state.me.seat && !me.cpu;
   $('#reachBtn').disabled = !myTurn || state.me.reachDeclared;
+  $('#reachBtn').classList.toggle('declared', !!state.me.reachDeclared);
   $('#reachBtn').textContent = state.me.reachDeclared ? 'リーーチ宣言済み' : 'リーーチ！';
   $('#playBtn').disabled = !myTurn || selected == null;
   $('#drawBtn').disabled = !myTurn || state.afterDraw || (state.deckCount === 0 && state.pendingDraw === 0);
