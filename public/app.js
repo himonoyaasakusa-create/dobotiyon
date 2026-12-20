@@ -57,6 +57,8 @@ $('#resetBtn').onclick = async () => {
   localStorage.removeItem('dobotiyon-' + code);
   location.reload();
 };
+$('#addCpuBtn').onclick = () => act({ action: 'addCpu' });
+$('#removeCpuBtn').onclick = () => act({ action: 'removeCpu' });
 $('#startBtn').onclick = () => act({ action: 'start', dealCount: Number($('#dealCount').value) });
 $('#nextBtn').onclick = () => act({ action: 'next', dealCount: Number($('#nextDealCount').value) });
 $('#menuBtn').onclick = async () => {
@@ -226,7 +228,7 @@ function render() {
   if (inLobby) {
     $('#roomBox').hidden = false;
     $('#lobbyPlayers').innerHTML = state.players.map((p) =>
-      `<li>${escapeHtml(p.name)}${p.id === state.hostId ? '（ホスト）' : ''}${p.connected ? '' : '（接続待ち）'}</li>`).join('');
+      `<li>${escapeHtml(p.name)}${p.id === state.hostId ? '（ホスト）' : ''}${p.cpuSeat ? '（CPU）' : p.connected ? '' : '（接続待ち）'}</li>`).join('');
     const isHost = state.me.id === state.hostId;
     $('#hostBox').hidden = !isHost;
     $('#waitText').hidden = isHost;
