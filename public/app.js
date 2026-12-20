@@ -75,7 +75,7 @@ $('#reachBtn').onclick = () => {
   btn.textContent = 'リーーチ宣言済み';
   btn.disabled = true;
   localReachAt = Date.now();
-  speak('りりーち', state && state.me ? state.me.seat : 0);
+  speak('リーリーリーチ', state && state.me ? state.me.seat : 0);
   act({ action: 'reach' });
 };
 $('#drawBtn').onclick = () => act({ action: 'draw' });
@@ -162,7 +162,7 @@ function playEvents() {
     lastEventSeq = ev.seq;
     if (ev.type === 'voice' || ev.type === 'dobotiyon') {
       // 自分のリーチは押した瞬間に再生済みなので、サーバー経由の分は二重に鳴らさない
-      const mine = state.me && ev.seat === state.me.seat && ev.text === 'りりーち' && Date.now() - localReachAt < 5000;
+      const mine = state.me && ev.seat === state.me.seat && ev.text === 'リーリーリーチ' && Date.now() - localReachAt < 5000;
       if (!mine) speak(ev.text, ev.seat || 0);
     }
     if (ev.type === 'q') qSound(ev.text === '2' ? 2 : 1);
