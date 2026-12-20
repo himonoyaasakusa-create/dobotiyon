@@ -274,7 +274,8 @@ function render() {
   $('#passBtn').disabled = !myTurn || (!state.afterDraw && state.deckCount > 0 && state.pendingDraw === 0);
   const roundOver = state.phase === 'roundEnd' || state.phase === 'setEnd';
   $('#nextBox').hidden = !roundOver;
-  $('#nextBtn').textContent = 'このメンバーで続ける';
+  $('#nextBtn').textContent = state.phase === 'setEnd' ? 'このメンバーで続ける' : '次へ';
+  $('#menuBtn').textContent = state.phase === 'setEnd' ? 'メインメニューに戻る' : 'メインメニューへ';
 
   $('#cpuBtn').textContent = me.cpuManual ? 'CPU代行中（戻る）' : 'CPU代行';
   const turnName = state.players[state.turnIndex] ? state.players[state.turnIndex].name : '';
