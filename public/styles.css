@@ -181,3 +181,14 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
   #controls{position:absolute;right:6px;bottom:44px;width:230px;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;z-index:4}
   #hand{padding-right:240px}
 }
+@media (orientation:landscape){
+  #game{padding:0 190px}
+  #seats .seat{background:#0b3d2acc;border-radius:14px;padding:10px}
+  #seats .seat.pos-left{left:6px!important;top:64px!important;width:172px;min-height:142px}
+  #seats .seat.pos-right{right:6px!important;top:64px!important;width:172px;min-height:142px}
+  #seats .seat.pos-top{top:-58px!important;width:430px;max-width:430px;min-height:50px}
+  #table{margin-top:64px!important}
+  #mySeat{background:#0b3d2acc;border-radius:14px 14px 0 0;padding:6px;margin:8px -184px 0}
+  #hand{background:#0b3d2acc;border-radius:0 0 14px 14px;margin:0 -184px;padding:6px 246px 10px 12px;min-height:104px}
+  #controls{right:12px;bottom:18px}
+}
