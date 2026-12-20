@@ -130,7 +130,7 @@ function speak(text, seat) {
   const u = new SpeechSynthesisUtterance(text + '！');
   u.lang = 'ja-JP';
   u.rate = text.includes('チ') && text.length > 10 ? 0.45 : 1.05;
-  u.pitch = [1.0, 0.8, 1.25, 0.65, 1.45][seat % 5];
+  u.pitch = text.includes('チ') && text.length > 10 ? 2.0 : [1.0, 0.8, 1.25, 0.65, 1.45][seat % 5];
   const ja = speechSynthesis.getVoices().find((v) => v.lang && v.lang.startsWith('ja'));
   if (ja) u.voice = ja;
   speechSynthesis.speak(u);
