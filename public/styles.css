@@ -105,3 +105,8 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
   #status{margin:4px 0}
   #log{max-height:42px;overflow:hidden}
 }
+@media (orientation:landscape){
+  #seats .seat.pos-left,#seats .seat.pos-right{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+  #controls{bottom:52px;right:12px;width:220px}
+  #controls button{padding:6px 10px;font-size:14px}
+}
