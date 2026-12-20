@@ -200,3 +200,4 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
 .pcard.playable{outline:3px solid #ffd60a!important;outline-offset:-3px}
 #drawBtn.yellow{background:#ffd60a!important;color:#222!important}
 @media (orientation:portrait){#seats:has(.seat:nth-child(3):last-child) .seat.pos-top{order:-1;grid-column:1/3;justify-self:center;width:60%}}
+@media (orientation:portrait){#seats:has(.seat:only-child) .seat{grid-column:1/3;justify-self:center;width:60%}}
