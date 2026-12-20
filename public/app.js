@@ -398,3 +398,24 @@ setInterval(() => {
     } catch (e) {} }, 900); }
   lastFieldKey = k;
 }, 200);
+// 配札の「シャシャシャシャ」音
+let lastDealPhase = '';
+setInterval(() => {
+  if (!state || !soundOn) return;
+  if (state.phase === 'dealing' && lastDealPhase !== 'dealing') {
+    try {
+      const ctx = audioCtx || (audioCtx = new (window.AudioContext || window.webkitAudioContext)());
+      for (let i = 0; i < 16; i++) {
+        const t = ctx.currentTime + i * 0.09;
+        const buf = ctx.createBuffer(1, ctx.sampleRate * 0.06, ctx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let j = 0; j < d.length; j++) d[j] = (Math.random() * 2 - 1) * (1 - j / d.length);
+        const src = ctx.createBufferSource(); src.buffer = buf;
+        const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 3500; f.Q.value = 0.8;
+        const g = ctx.createGain(); g.gain.value = 0.18;
+        src.connect(f).connect(g).connect(ctx.destination); src.start(t);
+      }
+    } catch (e) {}
+  }
+  lastDealPhase = state.phase;
+}, 200);
