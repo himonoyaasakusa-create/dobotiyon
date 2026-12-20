@@ -75,7 +75,7 @@ $('#reachBtn').onclick = () => {
   btn.textContent = 'リーーチ宣言済み';
   btn.disabled = true;
   localReachAt = Date.now();
-  speak('リーーチ', state && state.me ? state.me.seat : 0);
+  speak('リーーーーチ', state && state.me ? state.me.seat : 0);
   act({ action: 'reach' });
 };
 $('#drawBtn').onclick = () => act({ action: 'draw' });
@@ -162,7 +162,7 @@ function playEvents() {
     lastEventSeq = ev.seq;
     if (ev.type === 'voice' || ev.type === 'dobotiyon') {
       // 自分のリーチは押した瞬間に再生済みなので、サーバー経由の分は二重に鳴らさない
-      const mine = state.me && ev.seat === state.me.seat && ev.text === 'リーーチ' && Date.now() - localReachAt < 5000;
+      const mine = state.me && ev.seat === state.me.seat && ev.text === 'リーーーーチ' && Date.now() - localReachAt < 5000;
       if (!mine) speak(ev.text, ev.seat || 0);
     }
     if (ev.type === 'q') qSound(ev.text === '2' ? 2 : 1);
@@ -378,3 +378,22 @@ document.addEventListener('pointerdown', () => {
   try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); } catch (e) {}
   if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(''); u.volume = 0; speechSynthesis.speak(u); }
 }, { once: true });
+let lastFieldKey = '';
+setInterval(() => {
+  if (!state || !state.field || state.phase !== 'playing') return;
+  const k = state.field.suit + state.field.rank + ':' + (state.turnIndex ?? '');
+  if (lastFieldKey && k !== lastFieldKey && soundOn) {
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const t = audioCtx.currentTime, len = audioCtx.sampleRate * 0.07;
+      const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+      const src = audioCtx.createBufferSource(); src.buffer = buf;
+      const f = audioCtx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2500;
+      const g = audioCtx.createGain(); g.gain.setValueAtTime(0.5, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
+      src.connect(f).connect(g).connect(audioCtx.destination); src.start(t);
+    } catch (e) {}
+  }
+  lastFieldKey = k;
+}, 200);
