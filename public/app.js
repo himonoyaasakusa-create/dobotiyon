@@ -431,6 +431,5 @@ function unlockAudio() {
     o.start(); o.stop(audioCtx.currentTime + 0.05);
   } catch (e) {}
   try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {}
-  try { const a = new Audio('reach.mp3?v=202612202155'); a.volume = 0; a.play().then(() => a.pause()).catch(() => {}); } catch (e) {}
 }
 document.addEventListener('pointerdown', unlockAudio, { once: true });
