@@ -433,3 +433,4 @@ function unlockAudio() {
   try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {}
 }
 document.addEventListener('pointerdown', unlockAudio, { once: true });
+setInterval(()=>{try{const b=document.querySelector('#drawBtn');if(!b)return;const any=document.querySelector('#hand .pcard.playable');b.classList.toggle('yellow',!any&&!b.disabled);}catch(e){}},300);

@@ -197,3 +197,5 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
 #startBtn{margin-top:24px}
 @media (orientation:portrait){#seats{gap:10px!important;margin-top:12px}#table{margin-top:12px!important}}
 @media (orientation:landscape){#hand{flex-wrap:nowrap!important}#controls{bottom:-96px!important}}
+.pcard.playable{outline:3px solid #ffd60a!important;outline-offset:-3px}
+#drawBtn.yellow{background:#ffd60a!important;color:#222!important}
