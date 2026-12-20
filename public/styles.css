@@ -195,3 +195,4 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
 #hostBox{position:relative}#startBtn{margin-top:150px}
 #startBtn{margin-top:108px}
 #startBtn{margin-top:24px}
+@media (orientation:portrait){#seats{gap:10px!important;margin-top:12px}#table{margin-top:12px!important}}
