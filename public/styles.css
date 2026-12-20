@@ -137,3 +137,4 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
 @media (orientation:landscape){#soundBtn{right:8px!important;top:8px}#cpuBtn{right:8px!important;top:56px!important}}
 @media (orientation:landscape){#game{transform:scale(.76);margin-right:120px}}
 @media (orientation:landscape){#game{transform:scale(.78);margin-right:auto}}
+@media (orientation:landscape){#game{transform:scale(.74);margin-top:36px}}
