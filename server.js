@@ -525,7 +525,7 @@ function auth(room, token) {
 async function handleAction(room, player, body) {
   const action = body.action;
   if (action === 'reset') {
-    if (room.phase !== 'lobby') return '対戦中はリセットできません';
+    if (room.phase === 'playing' || room.phase === 'dealing') return '対戦中はリセットできません';
     room.phase = 'reset';
     broadcast(room);
     rooms.delete(room.code);
