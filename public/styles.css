@@ -184,3 +184,4 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
 @media (orientation:landscape){#controls{bottom:18px!important;top:auto!important}#reachBtn{white-space:nowrap;font-size:20px!important}}
 @media (orientation:landscape){:root{--field-w:118px}}
 @media (orientation:landscape){#table{height:144px!important;min-height:144px!important;max-height:144px!important;overflow:visible!important}}
+@media (orientation:landscape){#table{height:176px!important;min-height:176px!important;max-height:176px!important;margin-top:60px!important}}
