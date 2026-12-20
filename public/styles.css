@@ -209,3 +209,4 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
   #game{padding:0 162px}
   #mySeat,#hand{margin-left:-156px;margin-right:-156px}
 }
+@media (orientation:landscape){#game{transform:scale(.9);transform-origin:top center}}
