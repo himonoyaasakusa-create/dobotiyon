@@ -150,3 +150,4 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
 @media (orientation:landscape){#seats .seat.pos-left,#seats .seat.pos-right{min-height:252px}}
 @media (orientation:landscape){#seats .seat.pos-left,#seats .seat.pos-right{min-height:282px}}
 @media (orientation:landscape){#seats .seat.pos-left,#seats .seat.pos-right{min-height:267px}}
+@media (orientation:landscape){#seats .seat.pos-left,#seats .seat.pos-right{min-height:272px}}
