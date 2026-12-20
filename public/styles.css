@@ -122,3 +122,9 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
   #table{margin-top:44px;min-height:138px}
   #hand{min-height:104px}
 }
+@media (orientation:landscape){
+  #table{margin-top:88px;min-height:126px}
+  .seat.pos-top{top:2px}
+  #hand{min-height:92px}
+  #mySeat{margin-top:2px}
+}
