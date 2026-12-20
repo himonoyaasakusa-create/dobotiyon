@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ドボチョン 招待対戦</title>
-<link rel="stylesheet" href="styles.css?v=202612201822">
+<link rel="stylesheet" href="styles.css?v=202612201827">
 </head>
 <body>
 <main id="app">
   <header>
     <h1>ドボチョン</h1>
-    <button id="soundBtn" type="button">音声 ON</button>
+    <div class="topBtns"><button id="soundBtn" type="button">音声 ON</button><button id="cpuBtn" type="button">CPU代行</button></div>
   </header>
 
   <section id="lobby">
@@ -74,7 +74,6 @@
       <button id="playBtn" class="primary" type="button">出す</button>
       <button id="drawBtn" type="button">山札から引く</button>
       <button id="passBtn" type="button">出さない</button>
-      <button id="cpuBtn" type="button">CPU代行</button>
       <span id="nextBox" hidden>
         <select id="nextDealCount" aria-label="配る枚数"><option>3</option><option>4</option><option>5</option></select>
         <button id="nextBtn" class="primary" type="button">このメンバーで続ける</button>
@@ -94,6 +93,6 @@
   </div>
 </div>
 <div id="dealLayer" aria-hidden="true"></div>
-<script src="app.js?v=202612201822"></script>
+<script src="app.js?v=202612201827"></script>
 </body>
 </html>
