@@ -112,3 +112,6 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
 }
 .pcard.recommended{outline:1.5px solid rgba(240,128,128,.5)!important;outline-offset:-1.5px}
 @media (orientation:landscape){#controls{bottom:44px!important}}
+.pcard{overflow:hidden}
+.pcard .face{inset:14px 16px;font-size:27px;line-height:1;padding:2px 0;overflow:hidden}
+@media (orientation:landscape){#game{transform:scale(.84)}#controls{bottom:30px!important}}
