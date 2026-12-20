@@ -59,7 +59,7 @@ $('#resetBtn').onclick = async () => {
 };
 $('#addCpuBtn').onclick = () => act({ action: 'addCpu' });
 $('#removeCpuBtn').onclick = () => act({ action: 'removeCpu' });
-$('#startBtn').onclick = () => act({ action: 'start', dealCount: Number($('#dealCount').value) });
+$('#startBtn').onclick = () => { unlockAudio(); act({ action: 'start', dealCount: Number($('#dealCount').value) }); };
 $('#nextBtn').onclick = () => act({ action: 'next', dealCount: Number($('#nextDealCount').value) });
 $('#menuBtn').onclick = async () => {
   if (!confirm('メインメニューに戻りますか？（全員退出します）')) return;
@@ -419,3 +419,17 @@ setInterval(() => {
   }
   lastDealPhase = state.phase;
 }, 200);
+
+// ゲーム開始時の音声アンロック
+function unlockAudio() {
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    g.gain.value = 0.0001; o.connect(g).connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + 0.05);
+  } catch (e) {}
+  try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {}
+  try { const a = new Audio('reach.mp3?v=202612202155'); a.volume = 0; a.play().then(() => a.pause()).catch(() => {}); } catch (e) {}
+}
+document.addEventListener('pointerdown', unlockAudio, { once: true });
