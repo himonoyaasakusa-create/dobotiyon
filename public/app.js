@@ -51,6 +51,12 @@ async function act(body) {
   try { await post('/api/action', { code, token, ...body }); }
   catch (e) { $('#status').textContent = e.message; }
 }
+$('#resetBtn').onclick = async () => {
+  if (!confirm('部屋をリセットして全員退出しますか？')) return;
+  await act({ action: 'reset' });
+  localStorage.removeItem('dobotiyon-' + code);
+  location.reload();
+};
 $('#startBtn').onclick = () => act({ action: 'start', dealCount: Number($('#dealCount').value) });
 $('#nextBtn').onclick = () => act({ action: 'next', dealCount: Number($('#nextDealCount').value) });
 let localReachAt = 0;
@@ -194,6 +200,7 @@ const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', 
 
 function render() {
   if (!state || !state.me) return;
+  if (state.phase === 'reset') { localStorage.removeItem('dobotiyon-' + code); location.reload(); return; }
   playEvents();
   const me = state.players[state.me.seat];
   const inLobby = state.phase === 'lobby';
