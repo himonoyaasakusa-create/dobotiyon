@@ -211,3 +211,19 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
 }
 @media (orientation:landscape){#game{transform:scale(.9);transform-origin:top center}}
 @media (orientation:landscape){#game{transform:scale(.82)}}
+@media (orientation:landscape){
+  #game{display:grid!important;grid-template-columns:150px 430px 150px;grid-template-rows:54px 150px 128px 42px;gap:6px;justify-content:center;padding:0;transform:scale(.92);transform-origin:top center}
+  #seats{display:contents!important}
+  #seats .seat{position:static!important;transform:none!important;width:auto!important;min-width:0!important;min-height:0!important;margin:0!important}
+  #seats .seat.pos-left{grid-column:1;grid-row:1/3}
+  #seats .seat.pos-top{grid-column:2;grid-row:1}
+  #seats .seat.pos-right{grid-column:3;grid-row:1/3}
+  #seats .seat.pos-bottomright{grid-column:3;grid-row:3}
+  #table{grid-column:2;grid-row:2;width:430px!important;max-width:430px!important;margin:0!important;min-height:0}
+  #usedMarks{grid-column:2;grid-row:2;align-self:end;z-index:2}
+  #mySeat{grid-column:1/4;grid-row:3;margin:0!important;padding:6px 250px 0 12px;text-align:left;background:#0b3d2acc;border-radius:14px 14px 0 0}
+  #hand{grid-column:1/4;grid-row:3;margin:28px 0 0!important;padding:0 250px 6px 170px;min-height:96px;background:transparent}
+  #controls{grid-column:3;grid-row:3;position:static!important;width:auto;align-self:center;justify-content:flex-end;padding-right:10px}
+  #status{grid-column:1/3;grid-row:4;margin:0}
+  #log{grid-column:3;grid-row:4;margin:0;max-height:42px;overflow:hidden}
+}
