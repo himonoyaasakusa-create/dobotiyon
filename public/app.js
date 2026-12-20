@@ -72,7 +72,7 @@ $('#reachBtn').onclick = () => {
   // サーバー応答を待たず、押した瞬間に赤くして声を出す（体感ラグ対策）
   const btn = $('#reachBtn');
   btn.classList.add('declared');
-  btn.textContent = 'リーーチ宣言済み';
+  btn.textContent = 'リーチ宣言済み';
   btn.disabled = true;
   localReachAt = Date.now();
   speak('リーチ', state && state.me ? state.me.seat : 0);
@@ -265,7 +265,7 @@ function render() {
   const myTurn = state.phase === 'playing' && state.turnIndex === state.me.seat && !me.cpu;
   $('#reachBtn').disabled = !myTurn || state.me.reachDeclared;
   $('#reachBtn').classList.toggle('declared', !!state.me.reachDeclared);
-  $('#reachBtn').textContent = state.me.reachDeclared ? 'リーーチ宣言済み' : 'リーーチ！';
+  $('#reachBtn').textContent = state.me.reachDeclared ? 'リーチ宣言済み' : 'リーチ';
   $('#playBtn').disabled = !myTurn || selected == null;
   $('#drawBtn').disabled = !myTurn || state.afterDraw || (state.deckCount === 0 && state.pendingDraw === 0);
   $('#deckBtn').disabled = $('#drawBtn').disabled;
