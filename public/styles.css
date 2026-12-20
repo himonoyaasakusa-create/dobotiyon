@@ -162,3 +162,9 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
   #seats .seat.pos-top{top:0!important}
 }
 @media (orientation:landscape){#table{max-width:430px;margin-left:auto;margin-right:auto}}
+@media (orientation:portrait){
+  #seats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+  #seats .seat.pos-left{grid-column:1}
+  #seats .seat.pos-top{grid-column:2}
+  #seats .seat.pos-right{grid-column:3}
+}
