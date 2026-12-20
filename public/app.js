@@ -127,7 +127,7 @@ const sortHand = (hand) => hand.map((c, i) => ({ c, i }))
 let audioCtx = null;
 function speak(text, seat) {
   if (!soundOn) return;
-  if (text === 'リーチ') { try { new Audio('reach.mp3?v=202612202139').play(); } catch (_) {} return; }
+  if (text === 'リーチ') { try { new Audio('reach.mp3?v=202612202155').play(); } catch (_) {} return; }
   if (!window.speechSynthesis) return;
   const u = new SpeechSynthesisUtterance(text + '！');
   u.lang = 'ja-JP';
@@ -165,7 +165,7 @@ function playEvents() {
     if (ev.type === 'voice' || ev.type === 'dobotiyon') {
       // 自分のリーチは押した瞬間に再生済みなので、サーバー経由の分は二重に鳴らさない
       const mine = state.me && ev.seat === state.me.seat && ev.text === 'リーチ' && Date.now() - localReachAt < 5000;
-      if (!mine) speak(ev.text, ev.seat || 0);
+      if (!mine) { if (ev.type === 'dobotiyon' && window.speechSynthesis) speechSynthesis.cancel(); speak(ev.text, ev.seat || 0); }
     }
     if (ev.type === 'q') qSound(ev.text === '2' ? 2 : 1);
   }
