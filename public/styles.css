@@ -168,3 +168,10 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
   #seats .seat.pos-top{grid-column:2}
   #seats .seat.pos-right{grid-column:3}
 }
+@media (orientation:landscape){#table{margin-top:118px!important}}
+@media (orientation:landscape){
+  .pcard .pip{font-size:17px}
+  .pcard .face{font-size:20px;inset:11px 13px}
+  .pcard .idx{font-size:13px}
+  .pcard .idx small{font-size:11px}
+}
