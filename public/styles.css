@@ -182,3 +182,4 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
 @media (orientation:landscape){#controls{right:-24px!important}}
 @media (orientation:landscape){#controls{grid-template-columns:.8fr .5fr!important;right:6px!important;width:204px!important}}
 @media (orientation:landscape){#controls{bottom:18px!important;top:auto!important}#reachBtn{white-space:nowrap;font-size:20px!important}}
+@media (orientation:landscape){:root{--field-w:118px}}
