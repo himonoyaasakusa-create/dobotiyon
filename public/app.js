@@ -126,7 +126,9 @@ const sortHand = (hand) => hand.map((c, i) => ({ c, i }))
 /* ---------- 音声（候補: Web Speech API + WebAudio合成） ---------- */
 let audioCtx = null;
 function speak(text, seat) {
-  if (!soundOn || !window.speechSynthesis) return;
+  if (!soundOn) return;
+  if (text === 'リーチ') { try { new Audio('reach.mp3?v=202612202139').play(); } catch (_) {} return; }
+  if (!window.speechSynthesis) return;
   const u = new SpeechSynthesisUtterance(text + '！');
   u.lang = 'ja-JP';
   u.rate = 1.05;
