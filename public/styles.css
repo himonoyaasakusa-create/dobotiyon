@@ -107,3 +107,6 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
 }
 .pcard.selected,.pcard.hiddenPick{transform:none}
 #hand{align-items:flex-start}
+.pcard{overflow:hidden}
+.pcard .face{inset:14px 16px;font-size:27px;line-height:1;padding:2px 0;overflow:hidden}
+.pcard .face span{line-height:1}
