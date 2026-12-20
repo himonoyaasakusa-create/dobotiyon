@@ -154,3 +154,10 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
   #mySeat,#hand,#controls,#status{text-align:center}
   #controls{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 }
+#seats{margin-bottom:12px}
+#table{margin-top:12px}
+@media (orientation:landscape){
+  #table{margin-top:92px!important}
+  #seats .seat.pos-left,#seats .seat.pos-right{top:20%!important}
+  #seats .seat.pos-top{top:0!important}
+}
