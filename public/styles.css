@@ -179,3 +179,4 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
 @media (orientation:landscape){#controls{grid-template-columns:1fr .5fr!important}}
 @media (orientation:landscape){#controls{width:155px!important}}
 @media (orientation:landscape){#controls{width:232px!important}}
+@media (orientation:landscape){#controls{right:-24px!important}}
