@@ -155,6 +155,8 @@ function startRound(room, dealCount) {
     }
   }
   room.field = deck.pop(); // 開始の1枚（特殊効果なし）
+  room.usedSpecials = [];
+  if (['2','7','Q'].includes(room.field.rank)) room.usedSpecials.push(room.field.rank + ':' + room.field.suit);
   room.effectiveSuit = room.field.suit;
   room.deck = deck;
   room.discardCount = 1;
@@ -247,10 +249,12 @@ function afterPlay(room, player, card, opts) {
   } else {
     room.reverseStreak = 0;
   }
-  if (card.rank === '2') {
+  if (card.rank === '2' && room.deck.length > 0) {
     room.pendingDraw = Math.min(8, room.pendingDraw + 2);
     emit(room, 'voice', '発射', room.players.indexOf(player));
     log(room, `${player.name}のドロー2。「発射！」（累計${room.pendingDraw}枚）`);
+  } else if (card.rank === '2') {
+    log(room, '山札がないためドロー2は効力がありません。');
   }
   if (card.rank === '7' && !finishedNow) {
     const suit = SUITS.includes(opts.suit) ? opts.suit : card.suit;
@@ -289,6 +293,9 @@ function playCard(room, player, cardIdx, opts = {}) {
   room.field = card;
   if (card.rank !== '7') room.effectiveSuit = card.suit;
   room.discardCount += hidden ? 2 : 1;
+  room.usedSpecials = room.usedSpecials || [];
+  if (['2','7','Q'].includes(card.rank)) room.usedSpecials.push(card.rank + ':' + card.suit);
+  if (hidden && ['2','7','Q'].includes(hidden.rank)) room.usedSpecials.push(hidden.rank + ':' + hidden.suit);
   room.passStreak = 0;
   room.afterDraw = false;
   room.drawnCard = null;
@@ -466,6 +473,7 @@ function viewFor(room, me) {
     turnIndex: room.turnIndex,
     dealerIndex: room.dealerIndex,
     hostId: room.hostId,
+    usedSpecials: me && me.id === room.hostId ? (room.usedSpecials || []) : null,
     deckCount: room.deck.length,
     field: room.field,
     effectiveSuit: room.effectiveSuit,
