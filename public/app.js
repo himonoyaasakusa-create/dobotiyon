@@ -75,7 +75,7 @@ $('#reachBtn').onclick = () => {
   btn.textContent = 'リーーチ宣言済み';
   btn.disabled = true;
   localReachAt = Date.now();
-  speak('リーリーリーチ', state && state.me ? state.me.seat : 0);
+  speak('リーチ', state && state.me ? state.me.seat : 0);
   act({ action: 'reach' });
 };
 $('#drawBtn').onclick = () => act({ action: 'draw' });
@@ -129,7 +129,7 @@ function speak(text, seat) {
   if (!soundOn || !window.speechSynthesis) return;
   const u = new SpeechSynthesisUtterance(text + '！');
   u.lang = 'ja-JP';
-  u.rate = text.includes('チ') && text.length > 10 ? 0.45 : 1.05;
+  u.rate = 1.05;
   u.pitch = [1.0, 0.8, 1.25, 0.65, 1.45][seat % 5];
   const ja = speechSynthesis.getVoices().find((v) => v.lang && v.lang.startsWith('ja'));
   if (ja) u.voice = ja;
@@ -162,7 +162,7 @@ function playEvents() {
     lastEventSeq = ev.seq;
     if (ev.type === 'voice' || ev.type === 'dobotiyon') {
       // 自分のリーチは押した瞬間に再生済みなので、サーバー経由の分は二重に鳴らさない
-      const mine = state.me && ev.seat === state.me.seat && ev.text === 'リーリーリーチ' && Date.now() - localReachAt < 5000;
+      const mine = state.me && ev.seat === state.me.seat && ev.text === 'リーチ' && Date.now() - localReachAt < 5000;
       if (!mine) speak(ev.text, ev.seat || 0);
     }
     if (ev.type === 'q') qSound(ev.text === '2' ? 2 : 1);
