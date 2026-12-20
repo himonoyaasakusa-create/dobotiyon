@@ -139,3 +139,6 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
   #controls{grid-column:1;grid-row:3;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
   #status{grid-column:1/4;grid-row:4}
 }
+@media (orientation:landscape){
+  #seats .seat{position:static!important;transform:none!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important}
+}
