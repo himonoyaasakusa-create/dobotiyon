@@ -128,3 +128,4 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
   #cpuBtn{position:fixed;right:12px;bottom:12px;font-size:16px;padding:8px 14px;z-index:20}
 }
 @media (orientation:landscape){#cpuBtn{top:64px;bottom:auto!important;right:12px}}
+@media (orientation:landscape){#cpuBtn{top:52px;font-size:14px;padding:6px 12px}}
