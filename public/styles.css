@@ -128,3 +128,14 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
   #hand{min-height:92px}
   #mySeat{margin-top:2px}
 }
+@media (orientation:landscape){
+  #game{display:grid;grid-template-columns:1fr 1.15fr .72fr;grid-template-rows:auto auto auto auto;column-gap:8px;padding:0}
+  #seats{grid-column:3;grid-row:1/5;position:static;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+  .seat{position:static;transform:none;max-width:none;min-width:0}
+  #table{grid-column:2;grid-row:2;margin-top:6px}
+  #usedMarks{grid-column:2;grid-row:3}
+  #mySeat{grid-column:1;grid-row:1}
+  #hand{grid-column:1;grid-row:2}
+  #controls{grid-column:1;grid-row:3;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+  #status{grid-column:1/4;grid-row:4}
+}
