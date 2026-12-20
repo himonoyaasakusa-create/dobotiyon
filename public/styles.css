@@ -198,3 +198,8 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
   #table{width:auto;max-width:none}
   #mySeat,#hand{margin-left:-178px;margin-right:-178px}
 }
+@media (orientation:landscape){
+  #seats .seat.pos-left,#seats .seat.pos-right{top:54px!important;min-height:108px}
+  #seats .seat.pos-top{top:-66px!important}
+  #table{margin-top:72px!important}
+}
