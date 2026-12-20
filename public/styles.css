@@ -12,6 +12,9 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
 #lobby{background:#ffffff14;border-radius:16px;padding:18px;max-width:560px;margin:18px auto}
 #lobby label{display:block;margin:12px 0}#lobby input{width:100%;margin-top:5px}
 .row{display:flex;gap:10px}.invite{display:flex;gap:8px}.invite input{flex:1}
+#hostBox{margin-top:12px}
+#startBtn{display:block;margin-top:10px}
+#resetBtn{display:block;margin-top:16px}
 .error{color:#ffd2d2;min-height:1.2em}.rules{line-height:1.7}
 #seats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;min-height:74px}
 .seat{background:#00000038;border:2px solid transparent;border-radius:12px;padding:6px 10px;text-align:center;min-width:104px}
