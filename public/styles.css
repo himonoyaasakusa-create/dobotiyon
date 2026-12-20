@@ -153,3 +153,4 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
 @media (orientation:landscape){#seats .seat.pos-left,#seats .seat.pos-right{min-height:272px}}
 @media (orientation:landscape){#cpuBtn{right:-150px!important;top:120px!important}}
 @media (orientation:landscape){#mySeat,#hand{margin-left:-18px!important;margin-right:-18px!important}}
+@media (orientation:landscape){#cpuBtn{right:-150px!important;top:64px!important}}
