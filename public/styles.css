@@ -88,3 +88,4 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
 #usedMarks .um.used{opacity:0}
 .pcard.recommended{box-shadow:0 0 0 1.5px rgba(240,128,128,.5),0 2px 6px #0006}
 #deckBtn.recommended{box-shadow:0 0 0 1.5px rgba(240,128,128,.5)}
+#hostBox .row{margin-top:12px}
