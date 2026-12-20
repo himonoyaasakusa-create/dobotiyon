@@ -175,3 +175,4 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
   .pcard .idx{font-size:13px}
   .pcard .idx small{font-size:11px}
 }
+@media (orientation:landscape){#table{margin-top:152px!important}#seats .seat.pos-top{top:-6px!important}}
