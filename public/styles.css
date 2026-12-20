@@ -248,3 +248,7 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
   #seats .seat.pos-top{grid-column:2!important;grid-row:1!important}
   #seats .seat.pos-right{grid-column:3!important;grid-row:1/3!important}
 }
+@media (orientation:landscape){
+  #seats{width:782px!important;justify-self:center}
+  #seats .seat{width:auto!important;max-width:none!important}
+}
