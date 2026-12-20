@@ -59,6 +59,12 @@ $('#resetBtn').onclick = async () => {
 };
 $('#startBtn').onclick = () => act({ action: 'start', dealCount: Number($('#dealCount').value) });
 $('#nextBtn').onclick = () => act({ action: 'next', dealCount: Number($('#nextDealCount').value) });
+$('#menuBtn').onclick = async () => {
+  if (!confirm('メインメニューに戻りますか？（全員退出します）')) return;
+  await act({ action: 'reset' });
+  localStorage.removeItem('dobotiyon-' + code);
+  location.reload();
+};
 let localReachAt = 0;
 $('#reachBtn').onclick = () => {
   // サーバー応答を待たず、押した瞬間に赤くして声を出す（体感ラグ対策）
@@ -253,7 +259,7 @@ function render() {
   $('#passBtn').disabled = !myTurn || (!state.afterDraw && state.deckCount > 0 && state.pendingDraw === 0);
   const roundOver = state.phase === 'roundEnd' || state.phase === 'setEnd';
   $('#nextBox').hidden = !roundOver;
-  $('#nextBtn').textContent = state.phase === 'setEnd' ? 'もう1セット遊ぶ' : '次の回へ';
+  $('#nextBtn').textContent = 'このメンバーで続ける';
 
   const turnName = state.players[state.turnIndex] ? state.players[state.turnIndex].name : '';
   $('#status').textContent =
