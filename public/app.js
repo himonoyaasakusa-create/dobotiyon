@@ -75,7 +75,7 @@ $('#reachBtn').onclick = () => {
   btn.textContent = 'リーーチ宣言済み';
   btn.disabled = true;
   localReachAt = Date.now();
-  speak('リーーーーチ', state && state.me ? state.me.seat : 0);
+  speak('リーーーーーーーーチ', state && state.me ? state.me.seat : 0);
   act({ action: 'reach' });
 };
 $('#drawBtn').onclick = () => act({ action: 'draw' });
@@ -162,7 +162,7 @@ function playEvents() {
     lastEventSeq = ev.seq;
     if (ev.type === 'voice' || ev.type === 'dobotiyon') {
       // 自分のリーチは押した瞬間に再生済みなので、サーバー経由の分は二重に鳴らさない
-      const mine = state.me && ev.seat === state.me.seat && ev.text === 'リーーーーチ' && Date.now() - localReachAt < 5000;
+      const mine = state.me && ev.seat === state.me.seat && ev.text === 'リーーーーーーーーチ' && Date.now() - localReachAt < 5000;
       if (!mine) speak(ev.text, ev.seat || 0);
     }
     if (ev.type === 'q') qSound(ev.text === '2' ? 2 : 1);
@@ -382,7 +382,7 @@ let lastFieldKey = '';
 setInterval(() => {
   if (!state || !state.field || state.phase !== 'playing') return;
   const k = state.field.suit + state.field.rank + ':' + (state.turnIndex ?? '');
-  if (lastFieldKey && k !== lastFieldKey && soundOn) {
+  if (lastFieldKey && k !== lastFieldKey && soundOn) { setTimeout(() => {
     try {
       audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -393,7 +393,6 @@ setInterval(() => {
       const f = audioCtx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2500;
       const g = audioCtx.createGain(); g.gain.setValueAtTime(0.5, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
       src.connect(f).connect(g).connect(audioCtx.destination); src.start(t);
-    } catch (e) {}
-  }
+    } catch (e) {} }, 900); }
   lastFieldKey = k;
 }, 200);
