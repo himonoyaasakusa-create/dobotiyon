@@ -161,3 +161,4 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
 @media (orientation:landscape){#hand{padding-bottom:42px!important}}
 @media (orientation:landscape){:root{--card-w:92px}}
 @media (orientation:landscape){:root{--card-w:110px}}
+@media (orientation:landscape){header h1{margin-left:48px}}
