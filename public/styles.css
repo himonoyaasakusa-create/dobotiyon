@@ -192,3 +192,4 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
 #lobbyPlayers{float:right;margin:-8px 24px 0 0}
 #lobbyPlayers{margin-right:0}#startBtn{clear:both}
 #hostBox{min-height:190px}
+#hostBox{position:relative}#startBtn{margin-top:150px}
