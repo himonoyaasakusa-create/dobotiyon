@@ -269,7 +269,8 @@ function render() {
   $('#playBtn').disabled = !myTurn || selected == null;
   $('#drawBtn').disabled = !myTurn || state.afterDraw || (state.deckCount === 0 && state.pendingDraw === 0);
   $('#deckBtn').disabled = $('#drawBtn').disabled;
-  $('#passBtn').textContent = '出さない'; $('#passBtn').style.display = state.afterDraw ? '' : 'none';
+  const stuck = myTurn && state.deckCount === 0 && (!state.playable || state.playable.length === 0);
+  $('#passBtn').textContent = stuck ? '相手の番へ' : '出さない'; $('#passBtn').style.display = (state.afterDraw || stuck) ? '' : 'none';
   $('#passBtn').disabled = !myTurn || (!state.afterDraw && state.deckCount > 0 && state.pendingDraw === 0);
   const roundOver = state.phase === 'roundEnd' || state.phase === 'setEnd';
   $('#nextBox').hidden = !roundOver;
