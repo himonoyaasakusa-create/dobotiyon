@@ -440,7 +440,7 @@ function refreshPresence(room) {
     const connected = p.conns.size > 0;
     if (connected !== p.connected) { p.connected = connected; changed = true; }
     if (connected) {
-      if (p.cpu) { p.cpu = false; log(room, `${p.name}が戻りました。本人の操作に戻ります。`); changed = true; }
+      if (p.cpu && !p.cpuManual) { p.cpu = false; log(room, `${p.name}が戻りました。本人の操作に戻ります。`); changed = true; }
       p.disconnectedAt = null;
     } else if (room.phase !== 'lobby') {
       if (!p.disconnectedAt) p.disconnectedAt = now;
@@ -499,7 +499,7 @@ function viewFor(room, me) {
       id: p.id, seat: i, name: p.name,
       handCount: p.hand.length,
       finished: p.finished, stones: p.stones, points: p.points,
-      connected: p.connected, cpu: p.cpu, cpuSeat: !!p.cpuSeat,
+      connected: p.connected, cpu: p.cpu, cpuSeat: !!p.cpuSeat, cpuManual: !!p.cpuManual,
       reach: p.hand.length === 1 && !p.finished && room.phase === 'playing',
       openHand: room.stallOpen && !p.finished ? p.hand : null,
     })),
@@ -538,6 +538,13 @@ async function handleAction(room, player, body) {
     room.phase = 'reset';
     broadcast(room);
     rooms.delete(room.code);
+    return null;
+  }
+  if (action === 'toggleCpu') {
+    player.cpuManual = !player.cpuManual;
+    player.cpu = player.cpuManual;
+    log(room, player.cpuManual ? `${player.name}の席をCPUが代行します。` : `${player.name}が操作に戻りました。`);
+    broadcast(room); maybeCpu(room);
     return null;
   }
   if (action === 'addCpu' || action === 'removeCpu') {
