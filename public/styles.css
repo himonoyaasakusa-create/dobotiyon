@@ -105,3 +105,5 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
   .seat{position:static;transform:none;flex:0 1 auto;min-width:110px}
   #table{min-height:140px}
 }
+.pcard.selected,.pcard.hiddenPick{transform:none}
+#hand{align-items:flex-start}
