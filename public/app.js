@@ -273,6 +273,7 @@ function render() {
   $('#nextBox').hidden = !roundOver;
   $('#nextBtn').textContent = 'このメンバーで続ける';
 
+  $('#cpuBtn').textContent = me.cpuManual ? 'CPU代行中（戻る）' : 'CPU代行';
   const turnName = state.players[state.turnIndex] ? state.players[state.turnIndex].name : '';
   $('#status').textContent =
     state.phase === 'dealing' ? 'トランプを配っています…' :
@@ -346,6 +347,7 @@ function renderHand() {
   });
   if (!hand.length) handEl.textContent = '上がり';
 }
+$('#cpuBtn').onclick = () => act({ action: 'toggleCpu' });
 $('#playBtn').onclick = () => {
   const card = state.me.hand[selected];
   if (!card) return;
