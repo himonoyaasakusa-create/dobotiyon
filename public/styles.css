@@ -242,3 +242,9 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
   #seats .seat.pos-left{grid-column:1!important}
   #seats .seat.pos-top{grid-column:2!important}
 }
+@media (orientation:landscape){
+  #seats{display:grid!important;grid-column:1/4!important;grid-row:1/3!important;grid-template-columns:170px 430px 170px;grid-template-rows:54px 150px;gap:6px;position:static!important}
+  #seats .seat.pos-left{grid-column:1!important;grid-row:1/3!important}
+  #seats .seat.pos-top{grid-column:2!important;grid-row:1!important}
+  #seats .seat.pos-right{grid-column:3!important;grid-row:1/3!important}
+}
