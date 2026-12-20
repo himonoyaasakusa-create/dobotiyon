@@ -43,7 +43,7 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
 .pcard{position:relative;flex:0 0 auto;width:var(--card-w);height:calc(var(--card-w)*1.42);background:#fff;color:#111;border:1px solid #999;border-radius:9px;padding:0;box-shadow:0 2px 6px #0006;opacity:1}
 .pcard.red{color:#c81e1e}.pcard.selected{outline:4px solid #f5b921;transform:translateY(-12px)}
 .pcard.hiddenPick{outline:4px solid #38bdf8;transform:translateY(-12px)}
-.pcard.playable{box-shadow:0 0 0 3px #f5b921aa,0 2px 6px #0006}
+.pcard.playable{box-shadow:0 0 0 1.5px #f08080,0 2px 6px #0006}
 .pcard .idx{position:absolute;left:5px;top:3px;font-weight:800;line-height:1.02;text-align:center;font-size:17px}
 .pcard .idx small{display:block;font-size:15px}
 .pcard .idx.br{left:auto;top:auto;right:5px;bottom:3px;transform:rotate(180deg)}
@@ -81,3 +81,10 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
 .backs{display:inline-flex;vertical-align:middle;margin-right:2px}
 .backs .back{width:14px;height:20px;margin-left:-6px;border-radius:2px;background:repeating-linear-gradient(45deg,#7a1f2b,#7a1f2b 3px,#5c1620 3px,#5c1620 6px);border:1px solid rgba(255,255,255,.25)}
 .backs .back:first-child{margin-left:0}
+
+#usedMarks{text-align:center;min-height:14px;line-height:14px}
+#usedMarks .umGroup{margin:0 14px}
+#usedMarks .um{opacity:.06;margin:0 2px;font-size:13px;color:#fff}
+#usedMarks .um.used{opacity:0}
+.pcard.recommended{box-shadow:0 0 0 1.5px rgba(240,128,128,.5),0 2px 6px #0006}
+#deckBtn.recommended{box-shadow:0 0 0 1.5px rgba(240,128,128,.5)}

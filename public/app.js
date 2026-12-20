@@ -4,7 +4,7 @@ const SUITS = ['spade', 'diamond', 'club', 'heart'];
 const SYM = { spade: '♠', diamond: '♦', club: '♣', heart: '♥' };
 const CALL = { spade: 'スペ！', club: 'ゲジ！', heart: 'バートル！', diamond: 'ダイヤン！' };
 let code = null, token = null, state = null, source = null;
-let selected = null, hiddenPick = null, soundOn = true, lastEventSeq = 0, lastRound = 0;
+let selected = null, hiddenPick = null, soundOn = true, lastEventSeq = 0, lastRound = 0, wasMyTurn = false;
 
 const params = new URLSearchParams(location.search);
 if (params.get('room')) $('#codeInput').value = params.get('room').toUpperCase();
@@ -210,6 +210,16 @@ function render() {
   if (state.phase === 'reset') { localStorage.removeItem('dobotiyon-' + code); location.reload(); return; }
   playEvents();
   const me = state.players[state.me.seat];
+  const myTurnVoice = state.phase === 'playing' && state.turnIndex === state.me.seat && !me.finished;
+  if (myTurnVoice && !wasMyTurn) speak('あなたの番', state.me.seat);
+  wasMyTurn = myTurnVoice;
+  const marksEl = $('#usedMarks');
+  if (state.usedSpecials && state.phase !== 'lobby' && state.phase !== 'dealing') {
+    const used = new Set(state.usedSpecials);
+    marksEl.innerHTML = ['2','7','Q'].map((r) =>
+      '<span class="umGroup">' + SUITS.map((su) =>
+        `<span class="um${used.has(r + ':' + su) ? ' used' : ''}">${SYM[su]}</span>`).join('') + '</span>').join('');
+  } else marksEl.innerHTML = '';
   const inLobby = state.phase === 'lobby';
   $('#lobby').hidden = !inLobby;
   $('#game').hidden = inLobby;
@@ -274,6 +284,28 @@ function render() {
   logEl.scrollTop = logEl.scrollHeight;
 }
 
+function recommend(hand, playable, myTurnNow) {
+  if (!myTurnNow || !state.usedSpecials) return -1; // ホスト（私）だけ
+  if (!playable.size) { $('#deckBtn').classList.add('recommended'); return -1; }
+  $('#deckBtn').classList.remove('recommended');
+  const n = state.players.length;
+  const nextP = state.players[(state.me.seat + state.direction + n) % n];
+  let best = -1, bestScore = -1e9;
+  for (const i of playable) {
+    const c = hand[i];
+    let score = 0;
+    const left = hand.length - (c.rank === 'Q' && hand.length > 1 ? 2 : 1);
+    if (left === 0) score += 1000;
+    score += (hand.length - left) * 10;
+    if (c.rank === '2' && state.deckCount > 0) score += nextP && nextP.handCount <= 2 ? 60 : 25;
+    if (c.rank === 'A') score += nextP && nextP.handCount === 1 ? 70 : 15;
+    if (c.rank === '7') score -= hand.length > 2 ? 20 : 0;
+    if (c.rank === 'Q') score += 20;
+    score += hand.filter((h) => h.suit === c.suit).length * 3;
+    if (score > bestScore) { bestScore = score; best = i; }
+  }
+  return best;
+}
 function renderHand() {
   const handEl = $('#hand');
   const hand = state.me.hand;
@@ -285,6 +317,7 @@ function renderHand() {
   handEl.className = ((qSelected || (myTurnNow && state.afterDraw)) ? 'spread' : '') + (hand.length >= 5 ? ' narrow' : '');
   handEl.style.setProperty('--n', Math.max(1, hand.length));
   handEl.innerHTML = '';
+  const recommendedIdx = recommend(hand, playable, myTurnNow);
   const sorted = sortHand(hand);
   sorted.forEach(({ c, i }, order) => {
     const el = cardEl(c, { button: true });
@@ -293,6 +326,7 @@ function renderHand() {
       el.style.marginLeft = hand.length >= 5 ? 'calc(var(--card-w) * -0.8)' : 'calc(var(--card-w) * -0.66)';
     }
     if (playable.has(i)) el.classList.add('playable');
+    if (i === recommendedIdx) el.classList.add('recommended');
     if (i === selected) el.classList.add('selected');
     if (i === hiddenPick) el.classList.add('hiddenPick');
     el.onclick = () => {
