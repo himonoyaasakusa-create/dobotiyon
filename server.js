@@ -524,6 +524,13 @@ function auth(room, token) {
 
 async function handleAction(room, player, body) {
   const action = body.action;
+  if (action === 'reset') {
+    if (room.phase !== 'lobby') return '対戦中はリセットできません';
+    room.phase = 'reset';
+    broadcast(room);
+    rooms.delete(room.code);
+    return null;
+  }
   if (action === 'start') {
     if (room.phase !== 'lobby') return 'すでに開始しています';
     if (player.id !== room.hostId) return '開始できるのはホストだけです';
