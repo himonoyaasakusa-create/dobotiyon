@@ -122,3 +122,4 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
   #controls button{font-size:24px;padding:12px 18px;border-radius:14px}
   #hand{padding-right:330px}
 }
+@media (orientation:landscape){#controls{bottom:-34px!important}}
