@@ -129,3 +129,6 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
 }
 @media (orientation:landscape){#cpuBtn{top:64px;bottom:auto!important;right:12px}}
 @media (orientation:landscape){#cpuBtn{top:52px;font-size:14px;padding:6px 12px}}
+@media (orientation:landscape){#cpuBtn{top:8px;right:150px}}
+
+@media (orientation:landscape){#controls{bottom:-34px!important}}
