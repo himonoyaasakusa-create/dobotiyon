@@ -413,7 +413,7 @@ function cpuPlay(room, player, card) {
   const remaining = player.hand.length - (opts.hiddenIdx != null ? 2 : 1);
   if (remaining === 1) {
     player.reachDeclared = true;
-    emit(room, 'voice', 'リーリーリーチ', room.players.indexOf(player));
+    emit(room, 'voice', 'リーチ', room.players.indexOf(player));
     log(room, `${player.name}（CPU代行）がリーチ宣言。`);
   }
   playCard(room, player, idx, opts);
@@ -581,7 +581,7 @@ async function handleAction(room, player, body) {
   if (action === 'reach') {
     if (player !== current) return '自分の番ではありません';
     player.reachDeclared = true;
-    emit(room, 'voice', 'リーリーリーチ', room.players.indexOf(player));
+    emit(room, 'voice', 'リーチ', room.players.indexOf(player));
     log(room, `${player.name}がリーチ宣言。`);
     broadcast(room);
     return null;
