@@ -99,3 +99,9 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
   #status{margin:2px}
   .pcard{--card-w:64px}
 }
+@media (orientation:landscape){
+  #game{position:relative}
+  #seats{position:static;display:flex;justify-content:center;gap:6px;min-height:0;pointer-events:auto}
+  .seat{position:static;transform:none;flex:0 1 auto;min-width:110px}
+  #table{min-height:140px}
+}
