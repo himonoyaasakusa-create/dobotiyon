@@ -177,3 +177,7 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
 }
 @media (orientation:landscape){#table{margin-top:152px!important}#seats .seat.pos-top{top:-6px!important}}
 @media (orientation:landscape){#seats .seat.pos-top{top:-118px!important}}
+@media (orientation:landscape){
+  #controls{position:absolute;right:6px;bottom:44px;width:230px;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;z-index:4}
+  #hand{padding-right:240px}
+}
