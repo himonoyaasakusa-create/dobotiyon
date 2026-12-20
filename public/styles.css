@@ -202,3 +202,4 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
 @media (orientation:portrait){#seats:has(.seat:nth-child(3):last-child) .seat.pos-top{order:-1;grid-column:1/3;justify-self:center;width:60%}}
 @media (orientation:portrait){#seats:has(.seat:only-child) .seat{grid-column:1/3;justify-self:center;width:60%}}
 @media (orientation:portrait){#seats:has(.seat:nth-child(3):last-child) .seat.pos-left{order:2}#seats:has(.seat:nth-child(3):last-child) .seat.pos-right{order:3}}
+@media (orientation:landscape){#seats:not(:has(.seat.pos-bottomright)) .seat.pos-right{height:272px!important;min-height:272px!important}}
