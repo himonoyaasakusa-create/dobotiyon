@@ -123,3 +123,7 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
   #hand{padding-right:330px}
 }
 @media (orientation:landscape){#controls{bottom:-34px!important}}
+@media (orientation:landscape){
+  #controls{bottom:-70px!important}
+  #cpuBtn{position:fixed;right:12px;bottom:12px;font-size:16px;padding:8px 14px;z-index:20}
+}
