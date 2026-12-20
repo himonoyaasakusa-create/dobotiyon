@@ -240,7 +240,7 @@ function render() {
 
   // 相手の席（自分の次の人から順に 左・上・右・右下）
   const n = state.players.length;
-  const pos = ['pos-right', 'pos-top', 'pos-left', 'pos-bottomright'];
+  const pos = ['pos-left', 'pos-top', 'pos-right', 'pos-bottomright'];
   $('#seats').innerHTML = '';
   for (let k = 1; k < n; k++) {
     const p = state.players[(state.me.seat + k) % n];
