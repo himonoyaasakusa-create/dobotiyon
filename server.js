@@ -310,10 +310,6 @@ function playCard(room, player, cardIdx, opts = {}) {
       const n = drawCards(room, player, 1);
       emit(room, 'voice', '宣言ミス', room.players.indexOf(player));
       log(room, `${player.name}はリーチ宣言がなかったため山札から${n}枚引きました。`);
-    } else if (player.hand.length !== 1 && player.hand.length !== 0 && player.reachDeclared) {
-      const n = drawCards(room, player, 1);
-      emit(room, 'voice', '宣言ミス', room.players.indexOf(player));
-      log(room, `${player.name}は宣言ミスのため山札から${n}枚引きました。`);
     }
   }
   if (player.hand.length !== 1) player.reachDeclared = false;
