@@ -159,3 +159,4 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
 @media (orientation:landscape){#cpuBtn{width:118px!important;right:-190px!important;top:52px!important}}
 .topBtns{display:flex;flex-direction:column;gap:6px;align-items:stretch}body:has(#game[hidden]) #cpuBtn{display:none}@media (orientation:landscape){.topBtns{position:fixed;top:8px;right:8px;z-index:30}.topBtns button{position:static!important;width:auto!important;white-space:nowrap;margin:0}}
 @media (orientation:landscape){#hand{padding-bottom:42px!important}}
+@media (orientation:landscape){:root{--card-w:92px}}
