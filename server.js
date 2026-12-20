@@ -178,6 +178,15 @@ function endTurn(room) {
   room.drawnCard = null;
   if (room.phase !== 'playing') return;
   room.turnIndex = nextIndex(room, room.turnIndex);
+  // 山札がなく出せるカードもない場合は自動で次の人へ
+  let guard = 0;
+  while (room.deck.length === 0 && room.pendingDraw === 0 && guard++ < 10) {
+    const cur = room.players[room.turnIndex];
+    if (!cur || cur.finished || playableCards(room, cur).length > 0) break;
+    log(room, `${cur.name}は出せるカードがないため自動で次の番へ進みました。`);
+    if (checkStall(room)) return;
+    room.turnIndex = nextIndex(room, room.turnIndex);
+  }
   broadcast(room);
   maybeCpu(room);
 }
