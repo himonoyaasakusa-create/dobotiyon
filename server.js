@@ -436,6 +436,7 @@ function refreshPresence(room) {
   const now = Date.now();
   let changed = false;
   for (const p of room.players) {
+    if (p.cpuSeat) { p.connected = true; p.cpu = true; continue; }
     const connected = p.conns.size > 0;
     if (connected !== p.connected) { p.connected = connected; changed = true; }
     if (connected) {
@@ -498,7 +499,7 @@ function viewFor(room, me) {
       id: p.id, seat: i, name: p.name,
       handCount: p.hand.length,
       finished: p.finished, stones: p.stones, points: p.points,
-      connected: p.connected, cpu: p.cpu,
+      connected: p.connected, cpu: p.cpu, cpuSeat: !!p.cpuSeat,
       reach: p.hand.length === 1 && !p.finished && room.phase === 'playing',
       openHand: room.stallOpen && !p.finished ? p.hand : null,
     })),
@@ -537,6 +538,23 @@ async function handleAction(room, player, body) {
     room.phase = 'reset';
     broadcast(room);
     rooms.delete(room.code);
+    return null;
+  }
+  if (action === 'addCpu' || action === 'removeCpu') {
+    if (room.phase !== 'lobby') return '対戦中は変更できません';
+    if (player.id !== room.hostId) return 'ホストだけが変更できます';
+    if (action === 'addCpu') {
+      if (room.players.length >= 5) return '満員です（5人まで）';
+      const cpu = addPlayer(room, 'CPU' + (room.players.filter((p) => p.cpuSeat).length + 1));
+      cpu.cpuSeat = true; cpu.cpu = true; cpu.connected = true; cpu.token = null;
+      log(room, `${cpu.name}を追加しました。`);
+    } else {
+      const idx = room.players.map((p, i) => (p.cpuSeat ? i : -1)).filter((i) => i >= 0).pop();
+      if (idx == null) return 'CPUがいません';
+      log(room, `${room.players[idx].name}を外しました。`);
+      room.players.splice(idx, 1);
+    }
+    broadcast(room);
     return null;
   }
   if (action === 'start') {
