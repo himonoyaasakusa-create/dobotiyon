@@ -115,3 +115,4 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
 .pcard{overflow:hidden}
 .pcard .face{inset:14px 16px;font-size:27px;line-height:1;padding:2px 0;overflow:hidden}
 @media (orientation:landscape){#game{transform:scale(.84)}#controls{bottom:30px!important}}
+@media (orientation:landscape){#controls{bottom:18px!important}}
