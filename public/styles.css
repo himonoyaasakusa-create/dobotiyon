@@ -140,3 +140,4 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
 @media (orientation:landscape){#game{transform:scale(.74);margin-top:36px}}
 @media (orientation:landscape){#game{margin-top:0}#seats .seat{top:-36px!important}#seats .seat.pos-bottomright{top:174px!important}}
 @media (orientation:landscape){#seats .seat.pos-top{top:-72px!important}}
+@media (orientation:landscape){#seats .seat.pos-top{top:-54px!important}}
