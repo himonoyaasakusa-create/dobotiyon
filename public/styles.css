@@ -142,3 +142,5 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
 @media (orientation:landscape){#seats .seat.pos-top{top:-72px!important}}
 @media (orientation:landscape){#seats .seat.pos-top{top:-54px!important}}
 @media (orientation:landscape){#seats .seat.pos-top{top:-36px!important}}
+@media (orientation:landscape){#seats .seat.pos-top{top:-48px!important}}
+@media (orientation:landscape){#seats .seat.pos-top{top:-36px!important}}
