@@ -161,3 +161,4 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
   #seats .seat.pos-left,#seats .seat.pos-right{top:20%!important}
   #seats .seat.pos-top{top:0!important}
 }
+@media (orientation:landscape){#table{max-width:430px;margin-left:auto;margin-right:auto}}
