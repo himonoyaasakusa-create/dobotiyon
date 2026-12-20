@@ -172,3 +172,4 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
 @media (orientation:landscape){#seats .seat.pos-bottomright{top:96px!important;height:132px!important;min-height:132px!important}}
 @media (orientation:portrait){#seats .seat.pos-top{order:1;grid-column:auto;width:auto;justify-self:stretch}#seats .seat.pos-right{order:2;grid-column:auto;width:auto;justify-self:stretch}#seats .seat.pos-left{order:3}#seats .seat.pos-bottomright{order:4}}
 @media (orientation:landscape){#seats .seat.pos-right{top:-18px!important;height:118px!important;min-height:118px!important}#seats .seat.pos-bottomright{top:108px!important;height:118px!important;min-height:118px!important}}
+@media (orientation:landscape){#seats .seat.pos-right,#seats .seat.pos-bottomright{right:-18px!important;width:170px!important;box-sizing:border-box!important}}
