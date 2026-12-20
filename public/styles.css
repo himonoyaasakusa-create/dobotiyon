@@ -34,7 +34,10 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
 #mySeat{text-align:center;font-weight:700;margin-top:4px}
 #hand{display:flex;justify-content:center;align-items:flex-start;min-height:158px;padding:8px 4px 2px;overflow:visible}
 #hand.spread{flex-wrap:wrap;gap:4px}
-#hand.spread .pcard{margin-left:0!important;width:min(72px,calc((100vw - 72px)/13));aspect-ratio:1/1.42;height:auto}
+#hand.spread .pcard{margin-left:0!important;width:min(72px,calc((100vw - 24px - (var(--n,13) - 1)*4px)/var(--n,13)));aspect-ratio:1/1.42;height:auto;overflow:hidden}
+#hand.spread .pcard .pip,#hand.spread .pcard .face,#hand.spread .pcard .ace,#hand.spread .pcard .tag,#hand.spread .pcard .idx.br{display:none}
+#hand.spread .pcard .idx{left:50%;top:6px;transform:translateX(-50%);font-size:18px}
+#hand.spread .pcard .idx small{font-size:16px}
 #hand.narrow .pcard .idx{left:2px;font-size:13px}
 #hand.narrow .pcard .idx small{font-size:11px}
 .pcard{position:relative;flex:0 0 auto;width:var(--card-w);height:calc(var(--card-w)*1.42);background:#fff;color:#111;border:1px solid #999;border-radius:9px;padding:0;box-shadow:0 2px 6px #0006;opacity:1}

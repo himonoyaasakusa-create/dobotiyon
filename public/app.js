@@ -276,6 +276,7 @@ function renderHand() {
   // 引いた直後も手札全体を横に並べ、全て見えるようにする
   const myTurnNow = state.phase === 'playing' && state.turnIndex === state.me.seat;
   handEl.className = ((qSelected || (myTurnNow && state.afterDraw)) ? 'spread' : '') + (hand.length >= 5 ? ' narrow' : '');
+  handEl.style.setProperty('--n', Math.max(1, hand.length));
   handEl.innerHTML = '';
   const sorted = sortHand(hand);
   sorted.forEach(({ c, i }, order) => {
