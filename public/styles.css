@@ -178,3 +178,4 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
 @media (orientation:landscape){#controls{grid-template-columns:1fr 1fr!important}#seats .seat.pos-bottomright{display:flex!important;flex-direction:column;justify-content:center;align-items:center;text-align:center}}
 @media (orientation:landscape){#controls{grid-template-columns:1fr .5fr!important}}
 @media (orientation:landscape){#controls{width:155px!important}}
+@media (orientation:landscape){#controls{width:232px!important}}
