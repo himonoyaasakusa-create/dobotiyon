@@ -162,3 +162,4 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
 @media (orientation:landscape){:root{--card-w:92px}}
 @media (orientation:landscape){:root{--card-w:110px}}
 @media (orientation:landscape){header h1{margin-left:48px}}
+@media (orientation:landscape){#hand.spread .pcard{width:min(110px,calc((100vw - 560px)/var(--n,13)))}#hand.spread .pcard .pip,#hand.spread .pcard .face,#hand.spread .pcard .ace,#hand.spread .pcard .tag,#hand.spread .pcard .idx.br{display:block}#hand.spread .pcard .idx{left:5px;top:3px;transform:none;font-size:20px}}
