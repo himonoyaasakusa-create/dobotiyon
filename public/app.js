@@ -374,3 +374,7 @@ function showWild() {
   $('#wildModal').hidden = false;
 }
 $('#wildBack').onclick = () => { $('#wildModal').hidden = true; };
+document.addEventListener('pointerdown', () => {
+  try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); } catch (e) {}
+  if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(''); u.volume = 0; speechSynthesis.speak(u); }
+}, { once: true });
