@@ -78,3 +78,6 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
   #table{min-height:132px;padding-top:34px}
   #hand{min-height:122px}#log{display:none}#status{margin:2px}
 }
+.backs{display:inline-flex;vertical-align:middle;margin-right:2px}
+.backs .back{width:14px;height:20px;margin-left:-6px;border-radius:2px;background:repeating-linear-gradient(45deg,#7a1f2b,#7a1f2b 3px,#5c1620 3px,#5c1620 6px);border:1px solid rgba(255,255,255,.25)}
+.backs .back:first-child{margin-left:0}

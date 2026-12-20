@@ -193,8 +193,9 @@ function seatHtml(p) {
     p.finished ? '<span class="badge reach">上がり</span>' : '',
   ].join('');
   const open = p.openHand ? '<div>' + p.openHand.map((c) => SYM[c.suit] + c.rank).join(' ') + '</div>' : '';
+  const backs = '<span class="backs">' + Array.from({ length: Math.min(p.handCount, 13) }, () => '<span class="back"></span>').join('') + '</span>';
   return `<div class="nm">${escapeHtml(p.name)}${badges}</div>
-    <div class="meta">手札${p.handCount}枚 ${stonesHtml(p)} ${p.points}pt</div>${open}`;
+    <div class="meta">${backs} 手札${p.handCount}枚 ${stonesHtml(p)} ${p.points}pt</div>${open}`;
 }
 const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
