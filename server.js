@@ -261,7 +261,7 @@ function afterPlay(room, player, card, opts) {
   if (card.rank === '2' && room.deck.length > 0) {
     room.pendingDraw = Math.min(8, room.pendingDraw + 2);
     if (!finishedNow) emit(room, 'voice', 'ハッ、シャ', room.players.indexOf(player));
-    log(room, `${player.name}のドロー2。「発射！」（累計${room.pendingDraw}枚）`);
+    log(room, `${player.name}のドロー2。「ハッ、シャ！」（累計${room.pendingDraw}枚）`);
   } else if (card.rank === '2') {
     log(room, '山札がないためドロー2は効力がありません。');
   }
