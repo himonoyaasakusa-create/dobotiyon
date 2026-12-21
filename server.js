@@ -246,14 +246,14 @@ function afterPlay(room, player, card, opts) {
   const finishedNow = player.hand.length === 0;
   if (finishedNow) {
     player.finished = true;
-    emit(room, 'dobotiyon', card.rank === '2' ? 'ウン、ドボ' : 'ドボチョン', room.players.indexOf(player));
+    emit(room, 'dobotiyon', card.rank === '2' ? 'ウン、ドボ' : card.rank === 'A' ? 'バク、ドン' : 'ドボチョン', room.players.indexOf(player));
     log(room, `${player.name}がドボチョン！上がりです。`);
   }
   if (card.rank === 'A') {
     room.direction *= -1;
     room.reverseStreak += 1;
     const call = room.reverseStreak >= 2 ? 'ガヤシン' : 'バクシン';
-    emit(room, 'voice', call, room.players.indexOf(player));
+    if (!finishedNow) emit(room, 'voice', call, room.players.indexOf(player));
     log(room, `${player.name}のリバース。「${call}！」`);
   } else {
     room.reverseStreak = 0;
@@ -270,7 +270,7 @@ function afterPlay(room, player, card, opts) {
     const unchanged = suit === room.effectiveSuitBefore;
     room.effectiveSuit = suit;
     const call = unchanged ? 'ゾク' : WILD_CALL[suit];
-    emit(room, 'voice', call, room.players.indexOf(player));
+    if (!finishedNow) emit(room, 'voice', call, room.players.indexOf(player));
     log(room, `${player.name}のワイルド。マークは${SUIT_SYMBOL[suit]}「${call}！」`);
   }
   const act = activePlayers(room);
