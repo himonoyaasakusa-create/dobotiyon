@@ -127,8 +127,8 @@ const sortHand = (hand) => hand.map((c, i) => ({ c, i }))
 let audioCtx = null;
 function speak(text, seat) {
   if (!soundOn) return;
-  if (text === 'ハッ、シャ') { try { new Audio('hassha.mp3?v=202612211732').play(); } catch (_) {} return; }
-  if (text === 'リーチ') { try { new Audio('reach.mp3?v=202612202155').play(); } catch (_) {} return; }
+  if (text === 'ハッ、シャ') { playClip('hassha.mp3?v=202612211737'); return; }
+  if (text === 'リーチ') { playClip('reach.mp3?v=202612202155'); return; }
   if (!window.speechSynthesis) return;
   const u = new SpeechSynthesisUtterance(text + '！');
   u.lang = 'ja-JP';
@@ -461,3 +461,8 @@ window.addEventListener('pageshow', unlockAudio);
 setInterval(() => { try { if (typeof selected !== 'undefined' && selected != null && state && state.hand && state.hand[selected] && state.hand[selected].rank === 'Q') document.querySelector('#status').textContent = '隠すカードを選んでください。'; } catch (e) {} }, 300);
 // 隠すカードの表示
 setInterval(() => { try { document.querySelectorAll('#hand .pcard .hideLabel').forEach(e => e.remove()); if (typeof hiddenPick !== 'undefined' && hiddenPick != null) { const el = document.querySelectorAll('#hand .pcard')[hiddenPick]; if (el) { const s = document.createElement('span'); s.className = 'hideLabel'; s.textContent = '隠すカード'; s.style.cssText = 'position:absolute;left:50%;bottom:6px;transform:translateX(-50%);background:#111;color:#fff;font-size:12px;border-radius:6px;padding:2px 8px;white-space:nowrap;z-index:6'; el.appendChild(s); } } } catch (e) {} }, 300);
+
+// 録音音声の再生
+const clipBufs = {};
+function playClip(url) { try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); const go = () => { const src = audioCtx.createBufferSource(); src.buffer = clipBufs[url]; src.connect(audioCtx.destination); src.start(); }; if (clipBufs[url]) go(); else fetch(url).then(r => r.arrayBuffer()).then(b => audioCtx.decodeAudioData(b)).then(buf => { clipBufs[url] = buf; go(); }).catch(() => {}); } catch (e) {} }
+['hassha.mp3?v=202612211737','reach.mp3?v=202612202155'].forEach(u => fetch(u).then(r => r.arrayBuffer()).then(b => { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); return audioCtx.decodeAudioData(b); }).then(buf => { clipBufs[u] = buf; }).catch(() => {}));
