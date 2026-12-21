@@ -218,3 +218,4 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
 #hand.spread .pcard .idx{font-size:15px!important}
 @media (orientation:landscape){:root{--card-w:125px}}
 @media (orientation:portrait){#hand.spread .pcard .face{inset:14px 10px!important;font-size:16px!important;overflow:hidden}}
+@media (orientation:landscape){.topBtns{right:8px!important;max-width:150px}.topBtns button{font-size:15px!important;padding:8px 10px!important}#controls{bottom:-40px!important}}
