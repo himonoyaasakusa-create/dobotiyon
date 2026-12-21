@@ -246,7 +246,7 @@ function afterPlay(room, player, card, opts) {
   const finishedNow = player.hand.length === 0;
   if (finishedNow) {
     player.finished = true;
-    emit(room, 'dobotiyon', 'ドボチョン', room.players.indexOf(player));
+    emit(room, 'dobotiyon', card.rank === '2' ? 'ウン、ドボ' : 'ドボチョン', room.players.indexOf(player));
     log(room, `${player.name}がドボチョン！上がりです。`);
   }
   if (card.rank === 'A') {
