@@ -127,7 +127,7 @@ const sortHand = (hand) => hand.map((c, i) => ({ c, i }))
 let audioCtx = null;
 function speak(text, seat) {
   if (!soundOn) return;
-  if (text === 'ハッ、シャ') { playClip('hassha.mp3?v=202612211737'); return; }
+  if (text === 'ハッ、シャ') { playClip('hassha.mp3?v=202612211749'); return; }
   if (text === 'リーチ') { playClip('reach.mp3?v=202612202155'); return; }
   if (!window.speechSynthesis) return;
   const u = new SpeechSynthesisUtterance(text + '！');
@@ -465,4 +465,4 @@ setInterval(() => { try { document.querySelectorAll('#hand .pcard .hideLabel').f
 // 録音音声の再生
 const clipBufs = {};
 function playClip(url) { try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); const go = () => { const src = audioCtx.createBufferSource(); src.buffer = clipBufs[url]; src.connect(audioCtx.destination); src.start(); }; if (clipBufs[url]) go(); else fetch(url).then(r => r.arrayBuffer()).then(b => audioCtx.decodeAudioData(b)).then(buf => { clipBufs[url] = buf; go(); }).catch(() => {}); } catch (e) {} }
-['hassha.mp3?v=202612211737','reach.mp3?v=202612202155'].forEach(u => fetch(u).then(r => r.arrayBuffer()).then(b => { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); return audioCtx.decodeAudioData(b); }).then(buf => { clipBufs[u] = buf; }).catch(() => {}));
+['hassha.mp3?v=202612211749','reach.mp3?v=202612202155'].forEach(u => fetch(u).then(r => r.arrayBuffer()).then(b => { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); return audioCtx.decodeAudioData(b); }).then(buf => { clipBufs[u] = buf; }).catch(() => {}));
