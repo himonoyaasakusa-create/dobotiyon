@@ -139,7 +139,7 @@ function speak(text, seat) {
 }
 function qSound(times) {
   if (!soundOn) return;
-  try { const a = new Audio('shakiin.mp3?v=202612211503'); a.play(); if (times === 2) setTimeout(() => { try { new Audio('shakiin.mp3?v=202612211503').play(); } catch (e) {} }, 350); } catch (e) {}
+  try { const a = new Audio('shakiin.mp3?v=202612211503'); a.play(); } catch (e) {}
 }
 function playEvents() {
   for (const ev of state.events) {
