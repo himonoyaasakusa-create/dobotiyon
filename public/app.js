@@ -449,3 +449,5 @@ document.querySelector('#playBtn').addEventListener('click', playPashi);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) unlockAudio(); });
 document.addEventListener('pointerdown', () => { if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume(); });
 window.addEventListener('pageshow', unlockAudio);
+// Q選択時の案内
+setInterval(() => { try { if (typeof selected !== 'undefined' && selected != null && state && state.hand && state.hand[selected] && state.hand[selected].rank === 'Q') document.querySelector('#status').textContent = '隠すカードを選んでください。'; } catch (e) {} }, 300);
