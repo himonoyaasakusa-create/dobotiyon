@@ -462,3 +462,7 @@ function playPashi() {
   } catch (e) {}
 }
 document.querySelector('#playBtn').addEventListener('click', playPashi);
+// 復帰時の音声再開
+document.addEventListener('visibilitychange', () => { if (!document.hidden) unlockAudio(); });
+document.addEventListener('pointerdown', () => { if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume(); });
+window.addEventListener('pageshow', unlockAudio);
