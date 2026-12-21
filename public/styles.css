@@ -222,3 +222,4 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
 @media (orientation:landscape){.topBtns{width:140px!important}.topBtns button{width:140px!important;box-sizing:border-box!important;overflow:hidden}}
 @media (orientation:landscape){.topBtns{align-items:stretch!important}.topBtns button{width:100%!important}}
 @media (orientation:landscape){.topBtns{width:140px!important}.topBtns button{width:140px!important;box-sizing:border-box!important;font-size:14px!important;padding:8px 4px!important;white-space:nowrap!important;overflow:hidden}}
+@media (orientation:landscape){#controls{bottom:-70px!important}#controls button{white-space:nowrap!important}}
