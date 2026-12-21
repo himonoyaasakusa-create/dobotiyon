@@ -283,7 +283,7 @@ function render() {
       const lose = p.stones >= 3;
       return `<div class="sumRow${lose ? ' lose' : ''}"><span>${rank}位</span><span class="sumName">${escapeHtml(p.name)}</span><span>${'⚫️'.repeat(p.stones)}</span><span>${p.points}pt</span>${lose ? '<span class="sumLose">負け</span>' : ''}</div>`;
     }).join('');
-    sum.hidden = false;
+    if (sum.hidden) { sum.hidden = false; sum.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   } else sum.hidden = true;
   $('#nextBtn').textContent = state.phase === 'setEnd' ? 'このメンバーで続ける' : '次へ';
   $('#menuBtn').textContent = state.phase === 'setEnd' ? 'メインメニューに戻る' : 'メインメニューへ';
