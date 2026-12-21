@@ -139,24 +139,7 @@ function speak(text, seat) {
 }
 function qSound(times) {
   if (!soundOn) return;
-  try {
-    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-    const t0 = audioCtx.currentTime;
-    for (let k = 0; k < times; k++) {
-      const base = 880 * (k ? 1.122 : 1); // 2回目は少し高く
-      [[base, 0], [base * 1.122, 0.14]].forEach(([f, off]) => {
-        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-        o.type = 'square';
-        o.frequency.setValueAtTime(f, t0 + k * 0.34 + off);
-        o.frequency.exponentialRampToValueAtTime(f * 2, t0 + k * 0.34 + off + 0.11);
-        g.gain.setValueAtTime(0.0001, t0 + k * 0.34 + off);
-        g.gain.exponentialRampToValueAtTime(0.12, t0 + k * 0.34 + off + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.0001, t0 + k * 0.34 + off + 0.16);
-        o.connect(g).connect(audioCtx.destination);
-        o.start(t0 + k * 0.34 + off); o.stop(t0 + k * 0.34 + off + 0.18);
-      });
-    }
-  } catch (_) { /* 音が出なくても進行に影響なし */ }
+  try { const a = new Audio('shakiin.mp3?v=202612211503'); a.play(); if (times === 2) setTimeout(() => { try { new Audio('shakiin.mp3?v=202612211503').play(); } catch (e) {} }, 350); } catch (e) {}
 }
 function playEvents() {
   for (const ev of state.events) {
