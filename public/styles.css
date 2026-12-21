@@ -213,3 +213,4 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
 .sumRow.lose{color:#ffb3b3}
 .sumLose{background:#c0392b;color:#fff;border-radius:8px;padding:2px 10px;font-weight:700}
 .pcard .tag{text-orientation:upright}
+#suitBadge{display:none!important}
