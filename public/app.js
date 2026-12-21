@@ -279,7 +279,7 @@ function render() {
   $('#nextBtn').textContent = state.phase === 'setEnd' ? 'このメンバーで続ける' : '次へ';
   $('#menuBtn').textContent = state.phase === 'setEnd' ? 'メインメニューに戻る' : 'メインメニューへ';
 
-  $('#cpuBtn').textContent = me.cpuManual ? 'CPU代行中（戻る）' : 'CPU代行';
+  $('#cpuBtn').textContent = me.cpuManual ? '戻る' : 'CPU代行';
   const turnName = state.players[state.turnIndex] ? state.players[state.turnIndex].name : '';
   $('#status').textContent =
     state.phase === 'dealing' ? 'トランプを配っています…' :
