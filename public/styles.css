@@ -216,3 +216,4 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
 #suitBadge{display:none!important}
 #hand.spread .pcard .pip{font-size:12px!important}
 #hand.spread .pcard .idx{font-size:15px!important}
+@media (orientation:landscape){:root{--card-w:125px}}
