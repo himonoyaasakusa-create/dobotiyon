@@ -458,3 +458,5 @@ document.addEventListener('pointerdown', () => { if (audioCtx && audioCtx.state 
 window.addEventListener('pageshow', unlockAudio);
 // Q選択時の案内
 setInterval(() => { try { if (typeof selected !== 'undefined' && selected != null && state && state.hand && state.hand[selected] && state.hand[selected].rank === 'Q') document.querySelector('#status').textContent = '隠すカードを選んでください。'; } catch (e) {} }, 300);
+// 隠すカードの表示
+setInterval(() => { try { document.querySelectorAll('#hand .pcard .hideLabel').forEach(e => e.remove()); if (typeof hiddenPick !== 'undefined' && hiddenPick != null) { const el = document.querySelectorAll('#hand .pcard')[hiddenPick]; if (el) { const s = document.createElement('span'); s.className = 'hideLabel'; s.textContent = '隠すカード'; s.style.cssText = 'position:absolute;left:50%;bottom:6px;transform:translateX(-50%);background:#111;color:#fff;font-size:12px;border-radius:6px;padding:2px 8px;white-space:nowrap;z-index:6'; el.appendChild(s); } } } catch (e) {} }, 300);
