@@ -137,9 +137,16 @@ function speak(text, seat) {
   if (ja) u.voice = ja;
   speechSynthesis.speak(u);
 }
+let shakiinBuf = null;
+fetch('shakiin.mp3?v=202612211522').then(r => r.arrayBuffer()).then(b => { const ctx = audioCtx || (audioCtx = new (window.AudioContext || window.webkitAudioContext)()); return ctx.decodeAudioData(b); }).then(buf => { shakiinBuf = buf; }).catch(() => {});
 function qSound(times) {
   if (!soundOn) return;
-  try { const a = new Audio('shakiin.mp3?v=202612211503'); a.play(); } catch (e) {}
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    if (shakiinBuf) { const src = audioCtx.createBufferSource(); src.buffer = shakiinBuf; src.connect(audioCtx.destination); src.start(); }
+    else new Audio('shakiin.mp3?v=202612211522').play();
+  } catch (e) {}
 }
 function playEvents() {
   for (const ev of state.events) {
