@@ -257,7 +257,7 @@ function render() {
   $('#fieldCard').innerHTML = '';
   if (state.field) $('#fieldCard').appendChild(cardEl(state.field));
   const wildShown = state.field && state.field.rank === '7' && state.phase === 'playing';
-  $('#suitBadge').hidden = !wildShown;
+  $('#suitBadge').hidden = true;
   if (wildShown) $('#suitBadge').textContent = SYM[state.effectiveSuit];
   $('#direction').textContent = state.direction === 1 ? '↻ 時計回り' : '↺ 反時計回り';
 
