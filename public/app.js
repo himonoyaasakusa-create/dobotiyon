@@ -274,6 +274,17 @@ function render() {
   $('#passBtn').disabled = !myTurn || (!state.afterDraw && state.deckCount > 0 && state.pendingDraw === 0);
   const roundOver = state.phase === 'roundEnd' || state.phase === 'setEnd';
   $('#nextBox').hidden = !roundOver;
+  const sum = $('#summary');
+  if (state.phase === 'setEnd') {
+    const sorted = [...state.players].sort((a, b) => a.stones - b.stones || b.points - a.points);
+    let rank = 0, prev = null;
+    sum.innerHTML = '<h2>🏆 勝敗結果</h2>' + sorted.map((p, i) => {
+      if (prev === null || p.stones !== prev) { rank = i + 1; prev = p.stones; }
+      const lose = p.stones >= 3;
+      return `<div class="sumRow${lose ? ' lose' : ''}"><span>${rank}位</span><span class="sumName">${escapeHtml(p.name)}</span><span>${'⚫️'.repeat(p.stones)}</span><span>${p.points}pt</span>${lose ? '<span class="sumLose">負け</span>' : ''}</div>`;
+    }).join('');
+    sum.hidden = false;
+  } else sum.hidden = true;
   $('#nextBtn').textContent = state.phase === 'setEnd' ? 'このメンバーで続ける' : '次へ';
   $('#menuBtn').textContent = state.phase === 'setEnd' ? 'メインメニューに戻る' : 'メインメニューへ';
 
