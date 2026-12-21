@@ -127,6 +127,7 @@ const sortHand = (hand) => hand.map((c, i) => ({ c, i }))
 let audioCtx = null;
 function speak(text, seat) {
   if (!soundOn) return;
+  if (text === 'ハッ、シャ') { try { new Audio('hassha.mp3?v=202612211732').play(); } catch (_) {} return; }
   if (text === 'リーチ') { try { new Audio('reach.mp3?v=202612202155').play(); } catch (_) {} return; }
   if (!window.speechSynthesis) return;
   const u = new SpeechSynthesisUtterance(text + '！');
