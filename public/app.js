@@ -406,9 +406,9 @@ setInterval(() => {
       for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
       const src = audioCtx.createBufferSource(); src.buffer = buf;
       const f = audioCtx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2500;
-      const g = audioCtx.createGain(); g.gain.setValueAtTime(0.5, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
+      const g = audioCtx.createGain(); g.gain.setValueAtTime(1.0, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
       src.connect(f).connect(g).connect(audioCtx.destination); src.start(t);
-    } catch (e) {} }, 900); }
+    } catch (e) {} }, 500); }
   lastFieldKey = k;
 }, 200);
 // 配札の「シャシャシャシャ」音
@@ -446,3 +446,19 @@ function unlockAudio() {
 }
 document.addEventListener('pointerdown', unlockAudio, { once: true });
 setInterval(()=>{try{const b=document.querySelector('#drawBtn');if(!b)return;const any=document.querySelector('#hand .pcard.playable');b.classList.toggle('yellow',!any&&!b.disabled);}catch(e){}},300);
+// カードを出した瞬間の「パシっ」
+function playPashi() {
+  if (!soundOn) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const t = audioCtx.currentTime, len = audioCtx.sampleRate * 0.12;
+    const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    const src = audioCtx.createBufferSource(); src.buffer = buf;
+    const f = audioCtx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2500;
+    const g = audioCtx.createGain(); g.gain.setValueAtTime(0.8, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+    src.connect(f).connect(g).connect(audioCtx.destination); src.start(t);
+  } catch (e) {}
+}
+document.querySelector('#playBtn').addEventListener('click', playPashi);
