@@ -272,7 +272,7 @@ function render() {
     sum.innerHTML = '<h2>🏆 勝敗結果</h2>' + sorted.map((p, i) => {
       if (prev === null || p.stones !== prev) { rank = i + 1; prev = p.stones; }
       const lose = p.stones >= 3;
-      return `<div class="sumRow${lose ? ' lose' : ''}"><span>${rank}位</span><span class="sumName">${escapeHtml(p.name)}</span><span>${'⚫️'.repeat(p.stones)}</span><span>${p.points}pt</span>${lose ? '<span class="sumLose">負け</span>' : ''}</div>`;
+      return `<div class="sumRow${lose ? ' lose' : ''}"><span>${rank}位</span><span class="sumName">${escapeHtml(p.name)}</span><span>${p.points}pt</span>${lose ? '<span class="sumLose">負け</span>' : ''}<span class="sumStones">${'⚫️'.repeat(p.stones)}</span></div>`;
     }).join('');
     if (sum.hidden) { sum.hidden = false; sum.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   } else sum.hidden = true;
