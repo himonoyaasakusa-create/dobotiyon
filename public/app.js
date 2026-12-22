@@ -279,7 +279,7 @@ function render() {
   $('#nextBtn').textContent = state.phase === 'setEnd' ? 'このメンバーで続ける' : '次へ';
   $('#menuBtn').textContent = state.phase === 'setEnd' ? 'メインメニューに戻る' : 'メインメニューへ';
 
-  $('#cpuBtn').textContent = me.cpuManual ? 'CPU代行中（戻る）' : 'CPU代行';
+  $('#cpuBtn').textContent = me.cpuManual ? 'CPU代行中' : 'CPU代行';
   const turnName = state.players[state.turnIndex] ? state.players[state.turnIndex].name : '';
   $('#status').textContent =
     state.phase === 'dealing' ? 'トランプを配っています…' :
@@ -471,7 +471,6 @@ let nextCount = null;
 setInterval(() => { try { const b = document.querySelector('#nextBtn'); const vis = b && b.offsetParent !== null && state && (state.phase === 'roundEnd' || state.phase === 'setEnd'); if (!vis) { nextCount = null; return; } if (nextCount === null) nextCount = 19; b.textContent = (state.phase === 'setEnd' ? 'このメンバーで続ける' : '次へ') + '（' + nextCount + '）'; if (nextCount <= 0) { nextCount = null; b.click(); } else nextCount--; } catch (e) {} }, 1000);
 
 let tiltOn=false;
-function setForce(v){document.body.classList.toggle('forceLandscape',v);$('#rotateBtn').textContent=v?'縦向き':'横向き'}
-$('#rotateBtn').onclick=async()=>{try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch(e){} setForce(!document.body.classList.contains('forceLandscape'))};
+function setForce(v){document.body.classList.toggle('forceLandscape',v)}
 window.addEventListener('deviceorientation',e=>{if(e.gamma==null)return;const g=Math.abs(e.gamma);if(g>50&&!tiltOn){tiltOn=true;setForce(true)}else if(g<25&&tiltOn){tiltOn=false;setForce(false)}});
 document.addEventListener('pointerdown',async()=>{try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch(e){}},{once:true});
