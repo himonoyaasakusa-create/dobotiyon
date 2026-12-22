@@ -470,7 +470,7 @@ function playClip(url) { try { audioCtx = audioCtx || new (window.AudioContext |
 ['hassha.mp3?v=202612211749','reach.mp3?v=202612202155'].forEach(u => fetch(u).then(r => r.arrayBuffer()).then(b => { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); return audioCtx.decodeAudioData(b); }).then(buf => { clipBufs[u] = buf; }).catch(() => {}));
 // 次へ自動移行カウントダウン
 let nextCount = null;
-setInterval(() => { try { const b = document.querySelector('#nextBtn'); const vis = b && b.offsetParent !== null && state && (state.phase === 'roundEnd' || state.phase === 'setEnd'); if (!vis) { nextCount = null; return; } if (nextCount === null) nextCount = 19; b.textContent = (state.phase === 'setEnd' ? 'このメンバーで続ける' : '次へ') + '（' + nextCount + '）'; if (nextCount <= 0) { nextCount = null; b.click(); } else nextCount--; } catch (e) {} }, 1000);
+setInterval(() => { try { const b = document.querySelector('#nextBtn'); const vis = b && b.offsetParent !== null && state && state.phase === 'roundEnd'; if (!vis) { nextCount = null; return; } if (nextCount === null) nextCount = 19; b.textContent = (state.phase === 'setEnd' ? 'このメンバーで続ける' : '次へ') + '（' + nextCount + '）'; if (nextCount <= 0) { nextCount = null; b.click(); } else nextCount--; } catch (e) {} }, 1000);
 
 let tiltOn=false;
 function setForce(v){document.body.classList.toggle('forceLandscape',v)}
