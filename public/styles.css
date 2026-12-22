@@ -315,3 +315,5 @@ body.forceLandscape main{transform:rotate(90deg);transform-origin:center;width:1
 #table{align-items:center!important}
 @media (orientation:landscape){:root{--field-w:84px}}
 body.forceLandscape{--field-w:84px}
+
+.fieldWrap{transform:translateY(-16px)}
