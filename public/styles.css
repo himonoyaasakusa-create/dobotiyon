@@ -331,3 +331,6 @@ body.forceLandscape{--field-w:84px}
 
 #hand .pcard .idx{font-size:20px!important}
 #hand .pcard .idx small{font-size:16px!important}
+
+#fieldCard .pcard.rank-A .idx small,#fieldCard .pcard.rank-10 .idx small,#fieldCard .pcard.rank-J .idx small,#fieldCard .pcard.rank-Q .idx small,#fieldCard .pcard.rank-K .idx small{font-size:12px!important}
+#fieldCard .pcard.rank-A .ace{font-size:44px!important}

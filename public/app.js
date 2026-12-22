@@ -102,7 +102,7 @@ const PIPS = {
 const TAG = { A: 'リバース', '2': 'ドロー2', '7': 'ワイルド', Q: '隠して出せる' };
 function cardEl(card, opts = {}) {
   const el = document.createElement(opts.button ? 'button' : 'div');
-  el.className = 'pcard' + ((card.suit === 'diamond' || card.suit === 'heart') ? ' red' : '');
+  el.className = 'pcard rank-' + card.rank + ((card.suit === 'diamond' || card.suit === 'heart') ? ' red' : '');
   if (opts.button) el.type = 'button';
   const sym = SYM[card.suit];
   let inner = `<span class="idx">${card.rank}<small>${sym}</small></span><span class="idx br">${card.rank}<small>${sym}</small></span>`;
