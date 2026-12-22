@@ -250,6 +250,8 @@ function render() {
   const wildShown = state.field && state.field.rank === '7' && state.phase === 'playing';
   $('#suitBadge').hidden = true;
   if (wildShown) $('#suitBadge').textContent = SYM[state.effectiveSuit];
+  { const es=$('#edgeStones'); es.innerHTML=''; const n2=state.players.length; const cls=['es-bottom','es-left','es-top','es-right','es-bottomright'];
+    for(let k=0;k<n2;k++){const p=state.players[(state.me.seat+k)%n2];const d=document.createElement('div');d.className='es '+(n2===2&&k===1?'es-top':cls[k]);d.textContent='⚫️'.repeat(p.stones);es.appendChild(d);} }
   $('#direction').textContent = state.direction === 1 ? '↻ 時計回り' : '↺ 反時計回り';
 
   renderHand();

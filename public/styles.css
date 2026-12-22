@@ -304,3 +304,14 @@ body.forceLandscape .topBtns{align-items:stretch!important}body.forceLandscape .
 body.forceLandscape .topBtns{width:140px!important}body.forceLandscape .topBtns button{width:140px!important;box-sizing:border-box!important;font-size:14px!important;padding:8px 4px!important;white-space:nowrap!important;overflow:hidden}
 body.forceLandscape #controls{bottom:-70px!important}body.forceLandscape #controls button{white-space:nowrap!important}
 body.forceLandscape main{transform:rotate(90deg);transform-origin:center;width:100dvh;height:100dvw;position:fixed;left:calc(50% - 50dvh);top:calc(50% - 50dvw);overflow:hidden}
+
+#edgeStones{position:absolute;inset:0;pointer-events:none;z-index:4}
+#edgeStones .es{position:absolute;font-size:15px;line-height:1;letter-spacing:2px}
+#edgeStones .es-left{left:6px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl}
+#edgeStones .es-right{right:6px;top:38%;transform:translateY(-50%);writing-mode:vertical-rl}
+#edgeStones .es-bottomright{right:6px;bottom:14px;writing-mode:vertical-rl}
+#edgeStones .es-top{top:5px;left:50%;transform:translateX(-50%)}
+#edgeStones .es-bottom{bottom:5px;left:50%;transform:translateX(-50%)}
+#table{align-items:center!important}
+@media (orientation:landscape){:root{--field-w:84px}}
+body.forceLandscape{--field-w:84px}
