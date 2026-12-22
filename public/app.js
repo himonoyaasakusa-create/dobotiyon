@@ -265,7 +265,7 @@ function render() {
   $('#passBtn').disabled = !myTurn || (!state.afterDraw && state.deckCount > 0 && state.pendingDraw === 0);
   const roundOver = state.phase === 'roundEnd' || state.phase === 'setEnd';
   $('#nextBox').hidden = !roundOver;
-  const sum = $('#summary');
+  const sum = $('#summary'); $('#table').appendChild(sum);
   if (state.phase === 'setEnd') {
     const sorted = [...state.players].sort((a, b) => a.stones - b.stones || b.points - a.points);
     let rank = 0, prev = null;

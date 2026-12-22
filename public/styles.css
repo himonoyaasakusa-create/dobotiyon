@@ -225,3 +225,6 @@ input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid #ccc;co
 @media (orientation:landscape){#controls{bottom:-70px!important}#controls button{white-space:nowrap!important}}
 
 .sumStones{margin-left:auto;text-align:right}
+
+#table #summary{position:absolute;inset:0;margin:0;max-width:none;background:#f2c14e;border:none;color:#222;overflow:auto;z-index:5;padding:10px 16px}
+#table #summary .sumRow{border-top:1px solid #00000033}
