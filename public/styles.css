@@ -336,3 +336,5 @@ body.forceLandscape{--field-w:84px}
 #fieldCard .pcard.rank-A .ace{font-size:44px!important}
 
 @media (orientation:portrait){#hand .pcard .idx{font-size:18px!important}#hand .pcard .idx small{font-size:13px!important}}
+
+#table #summary{padding:6px 14px!important}#table #summary h2{margin:2px 0;font-size:18px}#table #summary .sumRow{padding:3px 0;font-size:15px}
