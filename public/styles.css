@@ -341,3 +341,5 @@ body.forceLandscape{--field-w:84px}
 
 #fieldCard .pcard.rank-10 .idx{font-size:15px!important}
 #fieldCard .pcard.rank-10 .pip{font-size:20px!important}
+
+#table #summary .sumRow.lose{color:#8b0000!important;font-weight:800}
