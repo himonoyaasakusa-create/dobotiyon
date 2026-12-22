@@ -325,3 +325,9 @@ body.forceLandscape{--field-w:84px}
 @media (orientation:portrait){#table{align-items:center!important}.fieldWrap{transform:none!important}}
 
 @media (orientation:portrait){:root{--field-w:88px}#table{min-height:196px!important;padding:24px 0!important}}
+
+#hand .pcard .idx{font-size:22px!important}
+#hand .pcard .idx small{font-size:18px!important}
+
+#hand .pcard .idx{font-size:20px!important}
+#hand .pcard .idx small{font-size:16px!important}
