@@ -229,7 +229,7 @@ function finishRound(room, loserIndex, reason) {
   room.dealerIndex = loserIndex; // 負けた人が次の親
   const setOver = loser.stones >= 3;
   if (setOver) {
-    for (const p of room.players) if (p !== loser) p.points += 100; loser.points -= 300;
+    for (const p of room.players) if (p !== loser) p.points += 100; loser.points -= (room.players.length - 1) * 100;
     room.phase = 'setEnd';
     log(room, `${loser.name}に黒碁石が3つ揃いました。${loser.name}の負け。勝った人は+100ポイント。`);
     emit(room, 'setEnd', '', loserIndex);
