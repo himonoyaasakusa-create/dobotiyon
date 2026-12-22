@@ -321,3 +321,5 @@ body.forceLandscape{--field-w:84px}
 #edgeStones .es-bottomright{bottom:30px!important}
 #hand .pcard .idx{font-size:26px!important}
 #hand .pcard .idx small{font-size:22px!important}
+
+@media (orientation:portrait){#table{align-items:center!important}.fieldWrap{transform:none!important}}
