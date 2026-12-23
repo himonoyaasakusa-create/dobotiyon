@@ -359,3 +359,7 @@ html,body{overflow-x:hidden!important;background:#0b5a38!important}
 @media (orientation:portrait){#hand .pcard .face{inset:16px 18px!important}}
 @media (orientation:portrait){#hand.spread .pcard{overflow:hidden!important}#hand.spread .pcard .pip{font-size:16px!important}#hand.spread .pcard.rank-9 .pip,#hand.spread .pcard.rank-10 .pip{font-size:14px!important}#hand.spread .pcard .face{inset:14px 10px!important;font-size:18px!important;overflow:hidden!important}#hand.spread .pcard .ace{font-size:30px!important}}
 #menuBtn{position:fixed;left:10px;bottom:10px;z-index:60;font-size:14px;padding:8px 14px;border-radius:999px}
+@media (orientation:portrait){.topBtns{flex-direction:row!important}}
+body:not(.forceLandscape) .topBtns{flex-direction:row}
+@media (orientation:landscape){.topBtns{flex-direction:column!important}}
+body.forceLandscape .topBtns{flex-direction:column!important}
