@@ -13,7 +13,7 @@ $('#nameInput').value = localStorage.getItem('dobotiyon-name') || '';
 async function post(path, body) {
   const r = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   const data = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(data.error || '通信エラー');
+  if (!r.ok) { const e = new Error(data.error || '通信エラー'); e.inUse = data.inUse; throw e; }
   return data;
 }
 function saveSession() {
@@ -33,15 +33,22 @@ async function enter(data) {
   $('#inviteLink').value = `${location.origin}${location.pathname}?room=${code}`;
   connect();
 }
+async function trySpectate(e) {
+  if (e.inUse && confirm('使用中のため観戦しますか？')) {
+    enter(await post('/api/spectate', { name: $('#nameInput').value.trim() || '観戦者' }));
+    return true;
+  }
+  return false;
+}
 $('#createBtn').onclick = async () => {
-  try { enter(await post('/api/create', { name: $('#nameInput').value.trim() || 'ホスト' })); }
-  catch (e) { $('#lobbyError').textContent = e.message; }
+  try { enter(await post('/api/create', { name: $('#nameInput').value.trim() || 'ホスト', token: localStorage.getItem('dobotiyon-3267') || undefined })); }
+  catch (e) { if (!(await trySpectate(e))) $('#lobbyError').textContent = e.message; }
 };
 $('#joinBtn').onclick = async () => {
   const c = $('#codeInput').value.trim().toUpperCase();
   try {
-    enter(await post('/api/join', { code: c, name: $('#nameInput').value.trim() || 'ゲスト', token: localStorage.getItem('dobotiyon-' + c) || undefined }));
-  } catch (e) { $('#lobbyError').textContent = e.message; }
+    enter(await post('/api/join', { code: '3267', name: $('#nameInput').value.trim() || 'ゲスト', token: localStorage.getItem('dobotiyon-3267') || undefined }));
+  } catch (e) { if (!(await trySpectate(e))) $('#lobbyError').textContent = e.message; }
 };
 $('#copyBtn').onclick = async () => {
   try { await navigator.clipboard.writeText($('#inviteLink').value); $('#copyBtn').textContent = 'コピーしました'; }
@@ -204,7 +211,7 @@ function render() {
   if (!state || !state.me) return;
   if (state.phase === 'reset') { localStorage.removeItem('dobotiyon-' + code); location.reload(); return; }
   playEvents();
-  const me = state.players[state.me.seat];
+  const isSpec = !!state.me.spectator; const baseSeat = isSpec ? 0 : state.me.seat; const me = isSpec ? { name: '観戦者', cpu: false, cpuManual: false, finished: true, stones: 0, points: 0 } : state.players[state.me.seat];
   const myTurnVoice = state.phase === 'playing' && state.turnIndex === state.me.seat && !me.finished;
   if (myTurnVoice && !wasMyTurn) speak('あなたの番', state.me.seat);
   wasMyTurn = myTurnVoice;
@@ -236,13 +243,13 @@ function render() {
   const pos = ['pos-left', 'pos-top', 'pos-right', 'pos-bottomright'];
   $('#seats').innerHTML = '';
   for (let k = 1; k < n; k++) {
-    const p = state.players[(state.me.seat + k) % n];
+    const p = state.players[(baseSeat + k) % n];
     const d = document.createElement('div');
     d.className = 'seat ' + (n === 2 ? 'pos-top' : pos[k - 1]) + (state.turnIndex === p.seat && state.phase === 'playing' ? ' turn' : '');
     d.innerHTML = seatHtml(p);
     $('#seats').appendChild(d);
   }
-  $('#mySeat').innerHTML = `${escapeHtml(me.name)}（あなた）${me.cpu ? '<span class="badge cpu">CPU代行中</span>' : ''} ${stonesHtml(me)} ${me.points}pt`;
+  $('#mySeat').innerHTML = isSpec ? `観戦中${state.spectatorCount ? `（観戦者${state.spectatorCount}人）` : ''}` : `${escapeHtml(me.name)}（あなた）${me.cpu ? '<span class="badge cpu">CPU代行中</span>' : ''} ${stonesHtml(me)} ${me.points}pt`;
   $('#deckMark').textContent = SYM[state.effectiveSuit] || '♠';
   $('#deckCount').textContent = state.deckCount;
   $('#fieldCard').innerHTML = '';
@@ -251,8 +258,8 @@ function render() {
   $('#suitBadge').hidden = true;
   if (wildShown) $('#suitBadge').textContent = SYM[state.effectiveSuit];
   { const es=$('#edgeStones'); es.innerHTML=''; const n2=state.players.length; const cls=['es-bottom','es-left','es-top','es-right','es-bottomright'];
-    for(let k=0;k<n2;k++){const p=state.players[(state.me.seat+k)%n2];const d=document.createElement('div');d.className='es '+(n2===2&&k===1?'es-top':cls[k]);d.textContent='⚫️'.repeat(p.stones);es.appendChild(d);} }
-  $('#direction').textContent = state.direction === 1 ? '↻ 時計回り' : '↺ 反時計回り';
+    for(let k=0;k<n2;k++){const p=state.players[(baseSeat+k)%n2];const d=document.createElement('div');d.className='es '+(n2===2&&k===1?'es-top':cls[k]);d.textContent='⚫️'.repeat(p.stones);es.appendChild(d);} }
+  $('#direction').textContent = (state.direction === 1 ? '↻ 時計回り' : '↺ 反時計回り') + (state.spectatorCount ? `　観戦者${state.spectatorCount}人` : '');
 
   renderHand();
   const myTurn = state.phase === 'playing' && state.turnIndex === state.me.seat && !me.cpu;
@@ -281,7 +288,7 @@ function render() {
   $('#nextBtn').textContent = state.phase === 'setEnd' ? 'このメンバーで続ける' : '次へ';
   $('#menuBtn').textContent = state.phase === 'setEnd' ? 'メインメニューに戻る' : 'メインメニューへ';
 
-  $('#cpuBtn').textContent = me.cpuManual ? 'CPU代行中（戻る）' : 'CPU代行';
+  $('#cpuBtn').style.display = isSpec ? 'none' : ''; $('#cpuBtn').textContent = me.cpuManual ? 'CPU代行中（戻る）' : 'CPU代行'; if (isSpec) { $('#nextBox').hidden = true; }
   const turnName = state.players[state.turnIndex] ? state.players[state.turnIndex].name : '';
   $('#status').textContent =
     state.phase === 'dealing' ? 'トランプを配っています…' :
