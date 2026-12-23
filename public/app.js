@@ -296,7 +296,7 @@ function render() {
     myTurn ? (state.pendingDraw > 0 ? `ドロー2を受けています（累計${state.pendingDraw}枚）。2を重ねるか引いてください。`
       : state.afterDraw ? '引いたカードも他の出せるカードも出せます。出さない場合は「出さない」を押してください。'
       : 'あなたの番です。') :
-    `${turnName}の番です${state.players[state.turnIndex] && state.players[state.turnIndex].cpu ? '（CPU代行中）' : ''}。`;
+    `${turnName}の番です${state.players[state.turnIndex] && state.players[state.turnIndex].cpu ? '（CPU代行中）' : ''}`;
   const logEl = $('#log');
   logEl.innerHTML = state.log.map((l) => `<li>${escapeHtml(l)}</li>`).join('');
   logEl.scrollTop = logEl.scrollHeight;
