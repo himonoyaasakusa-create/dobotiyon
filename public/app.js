@@ -535,7 +535,7 @@ setInterval(() => {
       '</div><div style="color:#fff;font-weight:800;font-size:20px">シャッフル中…</div><div id="dealPick" style="display:none;gap:12px"></div>';
     table.appendChild(layer);
     const cards = layer.querySelectorAll('.shuf'); let k = 0;
-    const iv = setInterval(() => { cards.forEach((c,i)=>{ c.style.transform = `translateX(${(k+i)%2?26:-26}px) rotate(${(k+i)%2?8:-8}deg)`; }); if (++k > 6) { clearInterval(iv); cards.forEach(c=>c.style.transform=''); showPick(); } }, 200);
+    const iv = setInterval(() => { if (k % 2 === 0) shakaLight(); cards.forEach((c,i)=>{ c.style.transition='transform .12s'; c.style.transform = k % 2 ? '' : `translateX(${i<3?-70:70}px)`; }); if (++k > 20) { clearInterval(iv); cards.forEach(c=>c.style.transform=''); showPick(); } }, 130);
     function showPick() {
       const box = layer.querySelector('#dealPick'); box.style.display = 'flex';
       const mine = state.me && (state.me.seat === state.dealerIndex || state.me.isHost);
