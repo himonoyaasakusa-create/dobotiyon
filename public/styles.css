@@ -403,3 +403,5 @@ body.forceLandscape #hand.spread .pcard .pip{font-size:11px!important}
 #hand .pcard .face{justify-content:center!important;gap:6px}
 #hand .pcard .face>span:nth-child(2){font-size:1.4em}
 #hand .pcard.rank-10 .pip{font-size:16px!important}
+#hand .pcard .face{font-size:24px!important;justify-content:space-between!important}
+#hand .pcard .face>span:nth-child(2){font-size:1.2em}
