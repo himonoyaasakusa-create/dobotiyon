@@ -666,12 +666,12 @@ const server = http.createServer(async (req, res) => {
       });
       res.write(`data: ${JSON.stringify(viewFor(room, player))}\n\n`);
       player.conns.add(res);
-      refreshPresence(room);
+      refreshPresence(room); broadcast(room);
       const ping = setInterval(() => { try { res.write(': ping\n\n'); } catch (_) { /* noop */ } }, 25000);
       req.on('close', () => {
         clearInterval(ping);
         player.conns.delete(res);
-        refreshPresence(room);
+        refreshPresence(room); broadcast(room);
       });
       return;
     }
