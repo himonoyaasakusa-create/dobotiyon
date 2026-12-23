@@ -353,3 +353,6 @@ body.forceLandscape{--field-w:84px}
 #hand.spread .pcard .face{inset:18px 20px!important;font-size:24px!important;overflow:visible!important}
 #hand .pcard .pip,#hand.spread .pcard .pip{font-size:22px!important}
 #hand .pcard.rank-9 .pip,#hand .pcard.rank-10 .pip,#hand.spread .pcard.rank-9 .pip,#hand.spread .pcard.rank-10 .pip{font-size:20px!important}
+html,body{overflow-x:hidden!important;background:#0b5a38!important}
+#table{overflow:hidden!important}
+@media (orientation:portrait){#hand .pcard .face{inset:16px 12px!important}#hand .pcard .ace{left:50%!important;transform:translate(-50%,-50%)!important}}
