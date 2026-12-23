@@ -165,7 +165,7 @@ function playEvents() {
       const mine = state.me && ev.seat === state.me.seat && ev.text === 'リーチ' && Date.now() - localReachAt < 5000;
       if (!mine) { if (ev.type === 'dobotiyon' && window.speechSynthesis) speechSynthesis.cancel(); speak(ev.text, ev.seat || 0); }
     }
-    if (ev.type === 'q') qSound(ev.text === '2' ? 2 : 1);
+    if (ev.type === 'q') { if (ev.text === '2') qMotion(); else qSound(1); }
   }
 }
 
@@ -486,3 +486,34 @@ setInterval(() => { try {
   if (sec >= 30 && sec < 35) document.querySelector('#status').textContent = '放置のためCPU代行まで ' + (35 - sec);
   if (sec >= 35) { idleSince = Date.now(); act({ action: 'toggleCpu' }); }
 } catch (e) {} }, 500);
+
+// Qで隠して出すモーション：重なり→左右→戻る→左右入れ替え→戻る（離れる時だけ軽いシャカ音）
+function shakaLight() {
+  if (!soundOn) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const t = audioCtx.currentTime, len = audioCtx.sampleRate * 0.035;
+    const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    const src = audioCtx.createBufferSource(); src.buffer = buf;
+    const f = audioCtx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 6500; f.Q.value = 1.2;
+    const g = audioCtx.createGain(); g.gain.value = 0.25;
+    src.connect(f).connect(g).connect(audioCtx.destination); src.start(t);
+  } catch (e) {}
+}
+function qMotion() {
+  const table = document.querySelector('#table'); if (!table || !state.field) return;
+  const layer = document.createElement('div');
+  layer.style.cssText = 'position:absolute;inset:0;z-index:20;pointer-events:none';
+  const mk = (html, z) => { const d = document.createElement('div'); d.innerHTML = html; d.style.cssText = `position:absolute;left:50%;top:50%;width:64px;height:92px;margin:-46px 0 0 -32px;transition:transform .11s;z-index:${z}`; layer.appendChild(d); return d; };
+  const back = mk('<div style="width:100%;height:100%;background:repeating-linear-gradient(45deg,#7f1d1d 0 6px,#991b1b 6px 12px);border:3px solid #fff;border-radius:8px;box-sizing:border-box"></div>', 1);
+  const q = mk('', 2); q.appendChild(cardEl(state.field));
+  table.appendChild(layer);
+  const move = (qx, bx) => { q.style.transform = `translateX(${qx}px)`; back.style.transform = `translateX(${bx}px)`; };
+  setTimeout(() => { shakaLight(); move(110, -110); }, 75);
+  setTimeout(() => move(0, 0), 300);
+  setTimeout(() => { shakaLight(); move(-110, 110); }, 525);
+  setTimeout(() => move(0, 0), 750);
+  setTimeout(() => layer.remove(), 950);
+}
