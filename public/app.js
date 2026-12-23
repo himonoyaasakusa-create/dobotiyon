@@ -546,3 +546,4 @@ setInterval(() => {
     const chk = setInterval(() => { if (!state || state.phase !== 'shuffle') { layer.remove(); clearInterval(chk); } }, 300);
   } catch (e) {}
 }, 300);
+document.querySelector('#menuBtn').onclick = () => { if (confirm('メインメニューに戻りますか？')) { try { localStorage.removeItem('dobotiyon-3267'); sessionStorage.clear(); } catch(e){} location.href = location.pathname; } };
