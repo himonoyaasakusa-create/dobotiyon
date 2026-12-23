@@ -631,7 +631,8 @@ const server = http.createServer(async (req, res) => {
           log(existing, `${player.name}が参加しました。`); broadcast(existing);
           return sendJson(res, 200, { code: existing.code, playerId: player.id, token: player.token });
         }
-        return sendJson(res, 409, { error: '使用中のため観戦しますか？', inUse: true });
+        if (!existing.players.some(pl => !pl.cpuSeat && pl.connected)) rooms.delete('3267');
+        else return sendJson(res, 409, { error: '使用中のため観戦しますか？', inUse: true });
       }
       const { room, player } = createRoom(body.name, body.seed);
       return sendJson(res, 200, { code: room.code, playerId: player.id, token: player.token });
