@@ -363,3 +363,5 @@ html,body{overflow-x:hidden!important;background:#0b5a38!important}
 body:not(.forceLandscape) .topBtns{flex-direction:row}
 @media (orientation:landscape){.topBtns{flex-direction:column!important}}
 body.forceLandscape .topBtns{flex-direction:column!important}
+#fieldCard .tag,.fieldWrap .tag{display:none!important}
+.qLayer .tag{display:none!important}

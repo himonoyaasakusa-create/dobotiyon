@@ -504,7 +504,7 @@ function shakaLight() {
 }
 function qMotion(hiddenCard, seat) {
   const table = document.querySelector('#table'); if (!table || !state.field) return;
-  const layer = document.createElement('div');
+  const layer = document.createElement('div'); layer.className='qLayer';
   const n = state.players.length, rel = state.me.spectator ? seat : (seat - state.me.seat + n) % n;
   const dirs = [[0,60,0],[-160,0,90],[0,-60,180],[160,0,-90],[160,60,-45]];
   const [dx, dy, rot] = n === 2 && rel === 1 ? dirs[2] : dirs[Math.min(rel,4)];
