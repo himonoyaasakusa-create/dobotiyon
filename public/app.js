@@ -520,3 +520,29 @@ function qMotion(hiddenCard, seat) {
   setTimeout(() => move(0, 0), 700);
   setTimeout(() => layer.remove(), 950);
 }
+
+// シャッフルモーション→配る枚数選択
+let shuffleShown = false;
+setInterval(() => {
+  try {
+    if (!state || state.phase !== 'shuffle') { shuffleShown = false; return; }
+    if (shuffleShown) return; shuffleShown = true;
+    const table = document.querySelector('#table'); if (!table) return;
+    const layer = document.createElement('div');
+    layer.style.cssText = 'position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(11,90,56,.55)';
+    layer.innerHTML = '<div style="position:relative;width:160px;height:110px">' +
+      [0,1,2,3,4,5].map(i => `<div class="shuf" style="position:absolute;left:${i*14}px;top:0;width:64px;height:92px;background:repeating-linear-gradient(45deg,#7f1d1d 0 6px,#991b1b 6px 12px);border:3px solid #fff;border-radius:8px;transition:transform .18s"></div>`).join('') +
+      '</div><div style="color:#fff;font-weight:800;font-size:20px">シャッフル中…</div><div id="dealPick" style="display:none;gap:12px"></div>';
+    table.appendChild(layer);
+    const cards = layer.querySelectorAll('.shuf'); let k = 0;
+    const iv = setInterval(() => { cards.forEach((c,i)=>{ c.style.transform = `translateX(${(k+i)%2?26:-26}px) rotate(${(k+i)%2?8:-8}deg)`; }); if (++k > 6) { clearInterval(iv); cards.forEach(c=>c.style.transform=''); showPick(); } }, 200);
+    function showPick() {
+      const box = layer.querySelector('#dealPick'); box.style.display = 'flex';
+      const mine = state.me && (state.me.seat === state.dealerIndex || state.me.isHost);
+      if (!mine) { box.innerHTML = '<span style="color:#fff;font-weight:700">親が配る枚数を選んでいます…</span>'; return; }
+      box.innerHTML = '<span style="color:#fff;font-weight:800;align-self:center">配る枚数</span>' + [3,4,5].map(n=>`<button data-n="${n}" style="font-size:20px;font-weight:800;padding:10px 22px;border-radius:999px;border:0;background:#f2c14e">${n}枚</button>`).join('');
+      box.querySelectorAll('button').forEach(b => b.onclick = () => { layer.remove(); act({action:'deal', dealCount:Number(b.dataset.n)}); });
+    }
+    const chk = setInterval(() => { if (!state || state.phase !== 'shuffle') { layer.remove(); clearInterval(chk); } }, 300);
+  } catch (e) {}
+}, 300);
