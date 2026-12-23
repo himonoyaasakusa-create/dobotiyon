@@ -483,3 +483,15 @@ let tiltOn=false;
 function setForce(v){document.body.classList.toggle('forceLandscape',v)}
 window.addEventListener('deviceorientation',e=>{if(e.gamma==null)return;const g=Math.abs(e.gamma);if(g>50&&!tiltOn){tiltOn=true;setForce(true)}else if(g<25&&tiltOn){tiltOn=false;setForce(false)}});
 document.addEventListener('pointerdown',async()=>{try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch(e){}},{once:true});
+
+// 30秒放置で5秒カウントダウン後にCPU代行
+let idleSince = Date.now(), idleTurnKey = '';
+document.addEventListener('pointerdown', () => { idleSince = Date.now(); }, true);
+setInterval(() => { try {
+  if (!state || !state.me || state.me.spectator || state.phase !== 'playing' || state.turnIndex !== state.me.seat) { idleSince = Date.now(); idleTurnKey=''; return; }
+  const key = state.round + ':' + state.turnIndex + ':' + state.log.length;
+  if (key !== idleTurnKey) { idleTurnKey = key; idleSince = Date.now(); return; }
+  const sec = Math.floor((Date.now() - idleSince) / 1000);
+  if (sec >= 30 && sec < 35) document.querySelector('#status').textContent = '放置のためCPU代行まで ' + (35 - sec);
+  if (sec >= 35) { idleSince = Date.now(); act({ action: 'toggleCpu' }); }
+} catch (e) {} }, 500);
