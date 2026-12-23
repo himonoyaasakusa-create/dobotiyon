@@ -55,7 +55,7 @@ const roomCode = () => {
 function createRoom(hostName, seed) {
   const room = {
     // 既定の部屋コードは 3267（使用中の場合のみランダム）
-    code: rooms.has('3267') ? roomCode() : '3267',
+    code: '3267',
     createdAt: Date.now(),
     rng: mulberry32(seed != null ? Number(seed) : crypto.randomInt(2 ** 31)),
     players: [],          // {id, token, name, hand, finished, stones, points, connected, cpu, disconnectedAt, reachDeclared, conns:Set}
@@ -82,6 +82,7 @@ function createRoom(hostName, seed) {
     roundEndReason: null,
     stallOpen: false,
     cpuTimer: null,
+    spectators: [],
     dealTimer: null,
   };
   rooms.set(room.code, room);
@@ -479,6 +480,7 @@ function viewFor(room, me) {
     turnIndex: room.turnIndex,
     dealerIndex: room.dealerIndex,
     hostId: room.hostId,
+    spectatorCount: room.spectators.filter((x) => x.conns.size > 0).length,
     usedSpecials: me && me.id === room.hostId ? (room.usedSpecials || []) : null,
     deckCount: room.deck.length,
     field: room.field,
@@ -496,7 +498,7 @@ function viewFor(room, me) {
       id: me.id,
       seat: room.players.indexOf(me),
       hand: me.hand,
-      reachDeclared: me.reachDeclared,
+      reachDeclared: me.reachDeclared, spectator: !!me.spectator,
       playable: room.phase === 'playing' && room.players[room.turnIndex] === me
         ? playableCards(room, me).map((c) => me.hand.indexOf(c)) : [],
     } : null,
@@ -511,7 +513,7 @@ function viewFor(room, me) {
   };
 }
 function broadcast(room) {
-  for (const p of room.players) {
+  for (const p of [...room.players, ...room.spectators]) {
     const data = `data: ${JSON.stringify(viewFor(room, p))}\n\n`;
     for (const res of p.conns) { try { res.write(data); } catch (_) { /* 切断済み */ } }
   }
@@ -533,7 +535,7 @@ function readBody(req) {
   });
 }
 function auth(room, token) {
-  return room ? room.players.find((p) => p.token === token) || null : null;
+  return room ? room.players.find((p) => p.token === token) || room.spectators.find((p) => p.token === token) || null : null;
 }
 
 async function handleAction(room, player, body) {
@@ -608,6 +610,17 @@ const server = http.createServer(async (req, res) => {
   try {
     if (req.method === 'POST' && url.pathname === '/api/create') {
       const body = await readBody(req);
+      const existing = rooms.get('3267');
+      if (existing) {
+        const returning = auth(existing, body.token);
+        if (returning) return sendJson(res, 200, { code: existing.code, playerId: returning.id, token: returning.token, rejoined: true });
+        if (existing.phase === 'lobby' && existing.players.length < 5) {
+          const player = addPlayer(existing, body.name);
+          log(existing, `${player.name}が参加しました。`); broadcast(existing);
+          return sendJson(res, 200, { code: existing.code, playerId: player.id, token: player.token });
+        }
+        return sendJson(res, 409, { error: '使用中のため観戦しますか？', inUse: true });
+      }
       const { room, player } = createRoom(body.name, body.seed);
       return sendJson(res, 200, { code: room.code, playerId: player.id, token: player.token });
     }
@@ -620,18 +633,26 @@ const server = http.createServer(async (req, res) => {
         broadcast(room);
         return sendJson(res, 200, { code: room.code, playerId: returning.id, token: returning.token, rejoined: true });
       }
-      if (room.phase !== 'lobby') return sendJson(res, 409, { error: '対戦が始まっているため参加できません' });
-      if (room.players.length >= 5) return sendJson(res, 409, { error: '満員です（5人まで）' });
+      if (room.phase !== 'lobby') return sendJson(res, 409, { error: '使用中のため観戦しますか？', inUse: true });
+      if (room.players.length >= 5) return sendJson(res, 409, { error: '使用中のため観戦しますか？', inUse: true });
       const player = addPlayer(room, body.name);
       log(room, `${player.name}が参加しました。`);
       broadcast(room);
       return sendJson(res, 200, { code: room.code, playerId: player.id, token: player.token });
     }
+    if (req.method === 'POST' && url.pathname === '/api/spectate') {
+      const body = await readBody(req);
+      const room = rooms.get('3267');
+      if (!room) return sendJson(res, 404, { error: '部屋が見つかりません' });
+      const spec = { id: id(6), token: id(16), name: String(body.name || '観戦者').slice(0, 12), hand: [], finished: true, stones: 0, points: 0, connected: true, cpu: false, reachDeclared: false, conns: new Set(), spectator: true };
+      room.spectators.push(spec); broadcast(room);
+      return sendJson(res, 200, { code: room.code, playerId: spec.id, token: spec.token, spectator: true });
+    }
     if (req.method === 'POST' && url.pathname === '/api/action') {
       const body = await readBody(req);
       const room = rooms.get(String(body.code || '').toUpperCase());
       const player = auth(room, body.token);
-      if (!room || !player) return sendJson(res, 404, { error: '部屋またはプレイヤーが見つかりません' });
+      if (!room || !player || player.spectator) return sendJson(res, 404, { error: '部屋またはプレイヤーが見つかりません' });
       const error = await handleAction(room, player, body);
       return sendJson(res, error ? 400 : 200, error ? { error } : { ok: true });
     }
