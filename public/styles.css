@@ -365,3 +365,12 @@ body:not(.forceLandscape) .topBtns{flex-direction:row}
 body.forceLandscape .topBtns{flex-direction:column!important}
 #fieldCard .tag,.fieldWrap .tag{display:none!important}
 .qLayer .tag{display:none!important}
+.qLayer .pcard{width:64px!important;height:92px!important;overflow:hidden}
+.qLayer .pcard .pip{font-size:16px!important}
+.qLayer .pcard .face{inset:14px 10px!important;font-size:18px!important;overflow:hidden}
+.qLayer .pcard .idx{font-size:16px!important}
+#hand.spread .pcard{overflow:hidden}
+#hand.spread .pcard .pip{font-size:14px!important}
+#hand.spread .pcard.rank-9 .pip,#hand.spread .pcard.rank-10 .pip{font-size:12px!important}
+#hand.spread .pcard .face{inset:14px 10px!important;font-size:18px!important;overflow:hidden}
+#hand.spread .pcard .ace{font-size:28px!important}
