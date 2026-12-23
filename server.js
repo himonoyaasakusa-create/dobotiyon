@@ -582,7 +582,6 @@ async function handleAction(room, player, body) {
   if (action === 'next') {
     if (room.phase !== 'roundEnd' && room.phase !== 'setEnd') return '次の回へ進めません';
     const dealer = room.players[room.dealerIndex];
-    if (player !== dealer && player.id !== room.hostId && !dealer.cpu) return '次の回は親が開始します';
     if (room.phase === 'setEnd') for (const p of room.players) p.stones = 0; // ポイントは引き継ぐ
     startRound(room, body.dealCount);
     return null;
