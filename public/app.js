@@ -514,9 +514,9 @@ function qMotion(hiddenCard, seat) {
   const q = mk('', 2); const qel = cardEl(state.field); qel.style.width='64px'; qel.style.height='92px'; q.appendChild(qel);
   table.appendChild(layer);
   const move = (qx, bx, fast) => { const tr = fast ? 'transform .06s' : 'transform .18s'; q.style.transition = tr; back.style.transition = tr; q.style.transform = `translateX(${qx}px)`; back.style.transform = `translateX(${bx}px)`; };
-  setTimeout(() => { shakaLight(); move(110, -110, true); }, 50);
+  setTimeout(() => { shakaLight(); move(70, -70, true); }, 50);
   setTimeout(() => move(0, 0), 250);
-  setTimeout(() => { shakaLight(); move(-110, 110, true); }, 500);
+  setTimeout(() => { shakaLight(); move(-70, 70, true); }, 500);
   setTimeout(() => move(0, 0), 700);
   setTimeout(() => layer.remove(), 950);
 }

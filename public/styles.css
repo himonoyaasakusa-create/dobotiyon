@@ -380,3 +380,7 @@ body.forceLandscape .topBtns{flex-direction:column!important}
 .pcard .face>span{white-space:nowrap;line-height:1}
 #hand .pcard .face{inset:16px 20px!important;font-size:20px!important}
 .qLayer .pcard .ace{font-size:34px!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important}
+.qLayer .pcard{width:52px!important;height:74px!important}
+.qLayer .pcard .face{inset:12px 8px!important;font-size:14px!important}
+.qLayer .pcard .idx{font-size:13px!important}
+.qLayer .pcard .pip{font-size:13px!important}
