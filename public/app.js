@@ -547,3 +547,4 @@ setInterval(() => {
   } catch (e) {}
 }, 300);
 document.querySelector('#menuBtn').onclick = () => { if (confirm('メインメニューに戻りますか？')) { try { localStorage.removeItem('dobotiyon-3267'); sessionStorage.clear(); } catch(e){} location.href = location.pathname; } };
+document.body.appendChild(document.querySelector('#menuBtn'));
