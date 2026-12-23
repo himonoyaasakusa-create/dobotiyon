@@ -165,7 +165,7 @@ function playEvents() {
       const mine = state.me && ev.seat === state.me.seat && ev.text === 'リーチ' && Date.now() - localReachAt < 5000;
       if (!mine) { if (ev.type === 'dobotiyon' && window.speechSynthesis) speechSynthesis.cancel(); speak(ev.text, ev.seat || 0); }
     }
-    if (ev.type === 'q') { if (ev.text === '2') qMotion(ev.seat === state.me.seat ? window.__myHiddenCard : null); else qSound(1); }
+    if (ev.type === 'q') { if (ev.text === '2') qMotion(ev.seat === state.me.seat ? window.__myHiddenCard : null, ev.seat); else qSound(1); }
   }
 }
 
@@ -502,10 +502,13 @@ function shakaLight() {
     src.connect(f).connect(g).connect(audioCtx.destination); src.start(t);
   } catch (e) {}
 }
-function qMotion(hiddenCard) {
+function qMotion(hiddenCard, seat) {
   const table = document.querySelector('#table'); if (!table || !state.field) return;
   const layer = document.createElement('div');
-  layer.style.cssText = 'position:absolute;inset:0;z-index:20;pointer-events:none';
+  const n = state.players.length, rel = state.me.spectator ? seat : (seat - state.me.seat + n) % n;
+  const dirs = [[0,60,0],[-160,0,90],[0,-60,180],[160,0,-90],[160,60,-45]];
+  const [dx, dy, rot] = n === 2 && rel === 1 ? dirs[2] : dirs[Math.min(rel,4)];
+  layer.style.cssText = `position:absolute;inset:0;z-index:20;pointer-events:none;transform:translate(${dx}px,${dy}px) rotate(${rot}deg)`;
   const mk = (html, z) => { const d = document.createElement('div'); d.innerHTML = html; d.style.cssText = `position:absolute;left:50%;top:50%;width:64px;height:92px;margin:-46px 0 0 -32px;transition:transform .06s;z-index:${z}`; layer.appendChild(d); return d; };
   const back = mk(hiddenCard ? '' : '<div style="width:100%;height:100%;background:repeating-linear-gradient(45deg,#7f1d1d 0 6px,#991b1b 6px 12px);border:3px solid #fff;border-radius:8px;box-sizing:border-box"></div>', 1); if (hiddenCard) back.appendChild(cardEl(hiddenCard));
   const q = mk('', 2); q.appendChild(cardEl(state.field));
