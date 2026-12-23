@@ -538,7 +538,7 @@ setInterval(() => {
     const iv = setInterval(() => { if (k % 2 === 0) shakaLight(); cards.forEach((c,i)=>{ c.style.transition='transform .12s'; c.style.transform = k % 2 ? '' : `translateX(${i<3?-70:70}px)`; }); if (++k > 20) { clearInterval(iv); cards.forEach(c=>c.style.transform=''); showPick(); } }, 130);
     function showPick() {
       const box = layer.querySelector('#dealPick'); box.style.display = 'flex';
-      const mine = state.me && (state.me.seat === state.dealerIndex || state.me.isHost);
+      const mine = state.me && (state.me.seat === state.dealerIndex || state.me.id === state.hostId);
       if (!mine) { box.innerHTML = '<span style="color:#fff;font-weight:700">親が配る枚数を選んでいます…</span>'; return; }
       box.innerHTML = '<span style="color:#fff;font-weight:800;align-self:center">配る枚数</span>' + [3,4,5].map(n=>`<button data-n="${n}" style="font-size:20px;font-weight:800;padding:10px 22px;border-radius:999px;border:0;background:#f2c14e">${n}枚</button>`).join('');
       box.querySelectorAll('button').forEach(b => b.onclick = () => { layer.remove(); act({action:'deal', dealCount:Number(b.dataset.n)}); });
