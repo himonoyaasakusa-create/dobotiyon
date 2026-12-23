@@ -165,7 +165,7 @@ function playEvents() {
       const mine = state.me && ev.seat === state.me.seat && ev.text === 'リーチ' && Date.now() - localReachAt < 5000;
       if (!mine) { if (ev.type === 'dobotiyon' && window.speechSynthesis) speechSynthesis.cancel(); speak(ev.text, ev.seat || 0); }
     }
-    if (ev.type === 'q') { if (ev.text === '2') qMotion(ev.seat === state.me.seat ? window.__myHiddenCard : null, ev.seat); else qSound(1); }
+    if (ev.type === 'q') { if (ev.text === '2') qMotion(state.myHiddenCard || null, ev.seat); else qSound(1); }
   }
 }
 
@@ -510,8 +510,8 @@ function qMotion(hiddenCard, seat) {
   const [dx, dy, rot] = n === 2 && rel === 1 ? dirs[2] : dirs[Math.min(rel,4)];
   layer.style.cssText = `position:absolute;inset:0;z-index:20;pointer-events:none;transform:translate(${dx}px,${dy}px) rotate(${rot}deg)`;
   const mk = (html, z) => { const d = document.createElement('div'); d.innerHTML = html; d.style.cssText = `position:absolute;left:50%;top:50%;width:64px;height:92px;margin:-46px 0 0 -32px;transition:transform .06s;z-index:${z}`; layer.appendChild(d); return d; };
-  const back = mk(hiddenCard ? '' : '<div style="width:100%;height:100%;background:repeating-linear-gradient(45deg,#7f1d1d 0 6px,#991b1b 6px 12px);border:3px solid #fff;border-radius:8px;box-sizing:border-box"></div>', 1); if (hiddenCard) back.appendChild(cardEl(hiddenCard));
-  const q = mk('', 2); q.appendChild(cardEl(state.field));
+  const back = mk(hiddenCard ? '' : '<div style="width:100%;height:100%;background:repeating-linear-gradient(45deg,#7f1d1d 0 6px,#991b1b 6px 12px);border:3px solid #fff;border-radius:8px;box-sizing:border-box"></div>', 1); if (hiddenCard) { const el = cardEl(hiddenCard); el.style.width='64px'; el.style.height='92px'; back.appendChild(el); }
+  const q = mk('', 2); const qel = cardEl(state.field); qel.style.width='64px'; qel.style.height='92px'; q.appendChild(qel);
   table.appendChild(layer);
   const move = (qx, bx, fast) => { const tr = fast ? 'transform .06s' : 'transform .18s'; q.style.transition = tr; back.style.transition = tr; q.style.transform = `translateX(${qx}px)`; back.style.transform = `translateX(${bx}px)`; };
   setTimeout(() => { shakaLight(); move(110, -110, true); }, 50);
