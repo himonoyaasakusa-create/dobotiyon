@@ -136,7 +136,7 @@ function playableCards(room, player) {
 
 function maybeCpuDeal(room) {
   const d = room.players[room.dealerIndex];
-  if (d && (d.isCpu || d.cpuManual)) setTimeout(() => { if (room.phase === 'shuffle') startRound(room, 3); }, 1800);
+  if (d && (d.cpuSeat || d.cpuManual || !d.connected)) setTimeout(() => { if (room.phase === 'shuffle') startRound(room, 3); }, 1800);
 }
 function startRound(room, dealCount) {
   room.dealCount = Math.min(5, Math.max(3, Number(dealCount) || 3));
