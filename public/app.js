@@ -249,7 +249,7 @@ function render() {
     d.innerHTML = seatHtml(p);
     $('#seats').appendChild(d);
   }
-  $('#mySeat').innerHTML = isSpec ? `観戦中${state.spectatorCount ? `（観戦者${state.spectatorCount}人）` : ''}` : `${escapeHtml(me.name)}（あなた）${me.cpu ? '<span class="badge cpu">CPU代行中</span>' : ''} ${stonesHtml(me)} ${me.points}pt <span class="badge">観戦者${state.spectatorCount || 0}人</span>`;
+  $('#mySeat').innerHTML = isSpec ? `観戦中${state.spectatorCount ? `（観戦者${state.spectatorCount}人）` : ''}` : `${escapeHtml(me.name)}（あなた）${me.cpu ? '<span class="badge cpu">CPU代行中</span>' : ''} ${stonesHtml(me)} ${me.points}pt${state.spectatorCount ? ` <span class="badge">観戦者${state.spectatorCount}人</span>` : ''}`;
   $('#deckMark').textContent = SYM[state.effectiveSuit] || '♠';
   $('#deckCount').textContent = state.deckCount;
   $('#fieldCard').innerHTML = '';
