@@ -312,6 +312,7 @@ function playCard(room, player, cardIdx, opts = {}) {
   log(room, hidden
     ? `${player.name}が${cardText(card)}を下に1枚隠して合計2枚出しました。`
     : `${player.name}が${cardText(card)}を出しました。`);
+  room.lastHidden = hidden ? { seat: room.players.indexOf(player), card: hidden } : null;
   if (card.rank === 'Q') emit(room, 'q', hidden ? '2' : '1', room.players.indexOf(player));
   // リーチ宣言の判定（Qで上がる場合は不要）
   const exempt = card.rank === 'Q' && player.hand.length === 0;
@@ -480,6 +481,7 @@ function viewFor(room, me) {
     turnIndex: room.turnIndex,
     dealerIndex: room.dealerIndex,
     hostId: room.hostId,
+    myHiddenCard: room.lastHidden && me && room.players.indexOf(me) === room.lastHidden.seat ? room.lastHidden.card : null,
     spectatorCount: room.spectators.filter((x) => x.conns.size > 0).length,
     usedSpecials: me && me.id === room.hostId ? (room.usedSpecials || []) : null,
     deckCount: room.deck.length,
