@@ -506,7 +506,7 @@ function qMotion(hiddenCard, seat) {
   const table = document.querySelector('#table'); if (!table || !state.field) return;
   const layer = document.createElement('div'); layer.className='qLayer';
   const n = state.players.length, rel = state.me.spectator ? seat : (seat - state.me.seat + n) % n;
-  const dirs = [[0,60,0],[-160,0,90],[0,-60,180],[160,0,-90],[160,60,-45]];
+  const dirs = [[0,40,0],[-100,0,90],[0,-40,180],[100,0,-90],[100,40,-45]];
   const [dx, dy, rot] = n === 2 && rel === 1 ? dirs[2] : dirs[Math.min(rel,4)];
   layer.style.cssText = `position:absolute;inset:0;z-index:20;pointer-events:none;transform:translate(${dx}px,${dy}px) rotate(${rot}deg)`;
   const mk = (html, z) => { const d = document.createElement('div'); d.innerHTML = html; d.style.cssText = `position:absolute;left:50%;top:50%;width:64px;height:92px;margin:-46px 0 0 -32px;transition:transform .06s;z-index:${z}`; layer.appendChild(d); return d; };
@@ -514,9 +514,9 @@ function qMotion(hiddenCard, seat) {
   const q = mk('', 2); const qel = cardEl(state.field); qel.style.width='64px'; qel.style.height='92px'; q.appendChild(qel);
   table.appendChild(layer);
   const move = (qx, bx, fast) => { const tr = fast ? 'transform .06s' : 'transform .18s'; q.style.transition = tr; back.style.transition = tr; q.style.transform = `translateX(${qx}px)`; back.style.transform = `translateX(${bx}px)`; };
-  setTimeout(() => { shakaLight(); move(70, -70, true); }, 50);
+  setTimeout(() => { shakaLight(); move(50, -50, true); }, 50);
   setTimeout(() => move(0, 0), 250);
-  setTimeout(() => { shakaLight(); move(-70, 70, true); }, 500);
+  setTimeout(() => { shakaLight(); move(-50, 50, true); }, 500);
   setTimeout(() => move(0, 0), 700);
   setTimeout(() => layer.remove(), 950);
 }
