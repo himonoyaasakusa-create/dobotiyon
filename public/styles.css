@@ -343,3 +343,5 @@ body.forceLandscape{--field-w:84px}
 #fieldCard .pcard.rank-10 .pip{font-size:20px!important}
 
 #table #summary .sumRow.lose{color:#8b0000!important;font-weight:800}
+
+.badge.finished{background:#374151;color:#d1d5db}

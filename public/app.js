@@ -198,7 +198,7 @@ function seatHtml(p) {
   const badges = [
     p.cpu ? '<span class="badge cpu">CPU代行中</span>' : (!p.connected ? '<span class="badge">切断中</span>' : ''),
     p.reach ? '<span class="badge reach">リーチ</span>' : '',
-    p.finished ? '<span class="badge reach">上がり</span>' : '',
+    p.finished ? '<span class="badge finished">上がり</span>' : '',
   ].join('');
   const open = p.openHand ? '<div>' + p.openHand.map((c) => SYM[c.suit] + c.rank).join(' ') + '</div>' : '';
   const backs = '<span class="backs">' + Array.from({ length: Math.min(p.handCount, 13) }, () => '<span class="back"></span>').join('') + '</span>';
@@ -259,7 +259,7 @@ function render() {
   if (wildShown) $('#suitBadge').textContent = SYM[state.effectiveSuit];
   { const es=$('#edgeStones'); es.innerHTML=''; const n2=state.players.length; const cls=['es-bottom','es-left','es-top','es-right','es-bottomright'];
     for(let k=0;k<n2;k++){const p=state.players[(baseSeat+k)%n2];const d=document.createElement('div');d.className='es '+(n2===2&&k===1?'es-top':cls[k]);d.textContent='⚫️'.repeat(p.stones);es.appendChild(d);} }
-  $('#direction').textContent = (state.direction === 1 ? '↻ 時計回り' : '↺ 反時計回り') + (state.spectatorCount ? `　観戦者${state.spectatorCount}人` : '');
+  $('#direction').textContent = state.direction === 1 ? '↻ 時計回り' : '↺ 反時計回り';
 
   renderHand();
   const myTurn = state.phase === 'playing' && state.turnIndex === state.me.seat && !me.cpu;
