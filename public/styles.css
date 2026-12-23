@@ -345,4 +345,6 @@ body.forceLandscape{--field-w:84px}
 #table #summary .sumRow.lose{color:#8b0000!important;font-weight:800}
 
 .badge.finished{background:#374151;color:#d1d5db}
-.pcard .tag{left:50%!important;bottom:4px!important;transform:translateX(-50%);writing-mode:horizontal-tb!important;white-space:nowrap;font-size:10px!important;padding:1px 6px!important;opacity:.85}
+#hand .pcard .pip{font-size:30px!important}
+#hand .pcard.rank-10 .pip{font-size:26px!important}
+#hand .pcard .face{inset:18px 20px!important;font-size:24px!important;overflow:visible!important}
