@@ -705,3 +705,4 @@ if (require.main === module) {
   server.listen(PORT, () => console.log(`ドボチョン招待対戦版: http://localhost:${PORT}`));
 }
 module.exports = { server, rooms };
+setInterval(() => { for (const room of rooms.values()) if (room.phase === 'playing') maybeCpu(room); }, 4000);
