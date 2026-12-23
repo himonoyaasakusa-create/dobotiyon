@@ -374,3 +374,9 @@ body.forceLandscape .topBtns{flex-direction:column!important}
 #hand.spread .pcard.rank-9 .pip,#hand.spread .pcard.rank-10 .pip{font-size:12px!important}
 #hand.spread .pcard .face{inset:14px 10px!important;font-size:18px!important;overflow:hidden}
 #hand.spread .pcard .ace{font-size:28px!important}
+#hand .pcard{overflow:hidden}
+#hand .pcard .ace{font-size:44px!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important}
+.pcard .face{display:flex!important;flex-direction:column;align-items:center;justify-content:space-between;overflow:hidden}
+.pcard .face>span{white-space:nowrap;line-height:1}
+#hand .pcard .face{inset:16px 20px!important;font-size:20px!important}
+.qLayer .pcard .ace{font-size:34px!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important}
