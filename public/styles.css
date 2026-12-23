@@ -345,3 +345,4 @@ body.forceLandscape{--field-w:84px}
 #table #summary .sumRow.lose{color:#8b0000!important;font-weight:800}
 
 .badge.finished{background:#374151;color:#d1d5db}
+.pcard .tag{left:50%!important;bottom:4px!important;transform:translateX(-50%);writing-mode:horizontal-tb!important;white-space:nowrap;font-size:10px!important;padding:1px 6px!important;opacity:.85}
