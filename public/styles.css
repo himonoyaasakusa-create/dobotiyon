@@ -384,3 +384,4 @@ body.forceLandscape .topBtns{flex-direction:column!important}
 .qLayer .pcard .face{inset:12px 8px!important;font-size:14px!important}
 .qLayer .pcard .idx{font-size:13px!important}
 .qLayer .pcard .pip{font-size:13px!important}
+#hand.spread .pcard .face{inset:16px 18px!important;font-size:18px!important}
