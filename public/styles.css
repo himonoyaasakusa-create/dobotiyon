@@ -397,3 +397,4 @@ body.forceLandscape #hand.spread .pcard .pip{font-size:11px!important}
 #hand .pcard .face,#hand.spread .pcard .face{inset:12% 16%!important}
 .pcard .face{padding:2px 0;box-sizing:border-box}
 #hand .pcard .face{font-size:16px!important}
+.pcard .face>span:nth-child(2){font-size:1.8em}
