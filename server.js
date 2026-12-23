@@ -134,6 +134,10 @@ function playableCards(room, player) {
   return player.hand.filter((c) => isPlayable(room, c));
 }
 
+function maybeCpuDeal(room) {
+  const d = room.players[room.dealerIndex];
+  if (d && (d.isCpu || d.cpuManual)) setTimeout(() => { if (room.phase === 'shuffle') startRound(room, 3); }, 1800);
+}
 function startRound(room, dealCount) {
   room.dealCount = Math.min(5, Math.max(3, Number(dealCount) || 3));
   room.round += 1;
@@ -579,13 +583,19 @@ async function handleAction(room, player, body) {
     if (player.id !== room.hostId) return '開始できるのはホストだけです';
     if (room.players.length < 2) return '2人以上で開始できます';
     room.dealerIndex = room.players.indexOf(player);
-    startRound(room, body.dealCount);
+    room.phase = 'shuffle'; broadcast(room); maybeCpuDeal(room);
     return null;
   }
   if (action === 'next') {
     if (room.phase !== 'roundEnd' && room.phase !== 'setEnd') return '次の回へ進めません';
     const dealer = room.players[room.dealerIndex];
     if (room.phase === 'setEnd') for (const p of room.players) p.stones = 0; // ポイントは引き継ぐ
+    room.phase = 'shuffle'; broadcast(room); maybeCpuDeal(room);
+    return null;
+  }
+  if (action === 'deal') {
+    if (room.phase !== 'shuffle') return '配る段階ではありません';
+    if (room.players.indexOf(player) !== room.dealerIndex && player.id !== room.hostId) return '親が枚数を決めます';
     startRound(room, body.dealCount);
     return null;
   }
