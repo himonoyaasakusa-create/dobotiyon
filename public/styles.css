@@ -390,3 +390,4 @@ body.forceLandscape .topBtns{flex-direction:column!important}
 @media (orientation:landscape){#hand.spread .pcard .tag{font-size:8px!important}#hand.spread .pcard .pip{font-size:11px!important}}
 body.forceLandscape #hand.spread .pcard .tag{font-size:8px!important}
 body.forceLandscape #hand.spread .pcard .pip{font-size:11px!important}
+@media (orientation:portrait){#hand .pcard .face{inset:14px 12px!important;font-size:18px!important}}
