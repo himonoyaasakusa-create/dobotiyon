@@ -387,3 +387,6 @@ body.forceLandscape .topBtns{flex-direction:column!important}
 #hand.spread .pcard .face{inset:16px 18px!important;font-size:18px!important}
 #hand .pcard.rank-10 .idx{font-size:15px!important}
 #hand.spread .pcard .face{inset:16px 24px!important}
+@media (orientation:landscape){#hand.spread .pcard .tag{font-size:8px!important}#hand.spread .pcard .pip{font-size:11px!important}}
+body.forceLandscape #hand.spread .pcard .tag{font-size:8px!important}
+body.forceLandscape #hand.spread .pcard .pip{font-size:11px!important}
