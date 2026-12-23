@@ -509,7 +509,7 @@ function qMotion(hiddenCard, seat) {
   const dirs = [[0,40,0],[-100,0,90],[0,-40,180],[100,0,-90],[100,40,-45]];
   const [dx, dy, rot] = n === 2 && rel === 1 ? dirs[2] : dirs[Math.min(rel,4)];
   layer.style.cssText = `position:absolute;inset:0;z-index:20;pointer-events:none;transform:translate(${dx}px,${dy}px) rotate(${rot}deg)`;
-  const mk = (html, z) => { const d = document.createElement('div'); d.innerHTML = html; d.style.cssText = `position:absolute;left:50%;top:50%;width:64px;height:92px;margin:-46px 0 0 -32px;transition:transform .06s;z-index:${z}`; layer.appendChild(d); return d; };
+  const mk = (html, z) => { const d = document.createElement('div'); d.innerHTML = html; d.style.cssText = `position:absolute;left:50%;top:50%;width:52px;height:74px;margin:-37px 0 0 -26px;transition:transform .06s;z-index:${z}`; layer.appendChild(d); return d; };
   const back = mk(hiddenCard ? '' : '<div style="width:100%;height:100%;background:repeating-linear-gradient(45deg,#7f1d1d 0 6px,#991b1b 6px 12px);border:3px solid #fff;border-radius:8px;box-sizing:border-box"></div>', 1); if (hiddenCard) { const el = cardEl(hiddenCard); el.style.width='64px'; el.style.height='92px'; back.appendChild(el); }
   const q = mk('', 2); const qel = cardEl(state.field); qel.style.width='64px'; qel.style.height='92px'; q.appendChild(qel);
   table.appendChild(layer);
