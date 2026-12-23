@@ -483,6 +483,7 @@ function viewFor(room, me) {
     spectatorCount: room.spectators.filter((x) => x.conns.size > 0).length,
     usedSpecials: me && me.id === room.hostId ? (room.usedSpecials || []) : null,
     deckCount: room.deck.length,
+    discardCount: room.discardCount,
     field: room.field,
     effectiveSuit: room.effectiveSuit,
     pendingDraw: room.pendingDraw,
