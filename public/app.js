@@ -422,7 +422,7 @@ setInterval(() => {
   if (!state) return;
   const dc = state.discardCount;
   if (dc == null) return;
-  if (lastDiscard >= 0 && dc > lastDiscard && state.field && dc - lastDiscard < 2) {
+  if (lastDiscard >= 0 && dc > lastDiscard && state.field && dc - lastDiscard < 2 && state.phase === 'playing' && dc > 1) {
     const n=state.players.length;
     const player=state.lastPlaySeat!=null?state.lastPlaySeat:((state.turnIndex-(state.direction||1))%n+n)%n;
     const rel=((player-state.me.seat)%n+n)%n;
