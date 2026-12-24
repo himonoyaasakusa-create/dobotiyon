@@ -443,3 +443,6 @@ body.forceLandscape #hand.spread .pcard .pip{font-size:11px!important}
 #game{position:relative}
 
 #menuBtn{z-index:200!important;pointer-events:auto!important}
+
+#hand.spread .pcard .face{inset:10% 14%!important;font-size:26cqw!important;justify-content:space-between!important}
+#hand.spread .pcard .face>span{line-height:.95!important}
