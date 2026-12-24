@@ -163,6 +163,7 @@ function playEvents() {
     if (ev.type === 'voice' || ev.type === 'dobotiyon') {
       // 自分のリーチは押した瞬間に再生済みなので、サーバー経由の分は二重に鳴らさない
       const mine = state.me && ev.seat === state.me.seat && ev.text === 'リーチ' && Date.now() - localReachAt < 5000;
+      if (ev.text === 'リーチ') reachSeat = ev.seat;
       if (!mine) { if (ev.type === 'dobotiyon' && window.speechSynthesis) speechSynthesis.cancel(); speak(ev.text, ev.seat || 0); }
     }
     if (ev.type === 'q') { if (ev.text === '2') { const fc=$('#fieldCard'); if(fc){fc.style.visibility='hidden'; setTimeout(()=>fc.style.visibility='',950);} qMotion(state.myHiddenCard || null, ev.seat); } else qSound(1); }
@@ -255,9 +256,9 @@ function render() {
   const fk = state.field ? state.field.suit + state.field.rank : '';
   if ($('#fieldCard').dataset.k !== fk) {
     if ($('#fieldCard').dataset.k && state.phase === 'playing' && Date.now() > fieldHoldUntil) {
-      fieldHoldUntil = Date.now() + 360;
+      fieldHoldUntil = Math.max(fieldHoldUntil, Date.now() + 360);
       const f = state.field;
-      setTimeout(() => { $('#fieldCard').dataset.k = fk; $('#fieldCard').innerHTML = ''; if (f) $('#fieldCard').appendChild(cardEl(f)); }, 360);
+      setTimeout(() => { $('#fieldCard').dataset.k = fk; $('#fieldCard').innerHTML = ''; if (f) $('#fieldCard').appendChild(cardEl(f)); }, Math.max(360, fieldHoldUntil - Date.now()));
     } else if (Date.now() > fieldHoldUntil) {
       $('#fieldCard').dataset.k = fk; $('#fieldCard').innerHTML = ''; if (state.field) $('#fieldCard').appendChild(cardEl(state.field));
     }
@@ -401,7 +402,7 @@ document.addEventListener('pointerdown', () => {
   try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); } catch (e) {}
   if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(''); u.volume = 0; speechSynthesis.speak(u); }
 }, { once: true });
-let lastDiscard = -1, lastPashiAt = 0, prevField = null, fieldHoldUntil = 0;
+let lastDiscard = -1, lastPashiAt = 0, prevField = null, fieldHoldUntil = 0, reachSeat = -1;
 setInterval(() => {
   if (!state) return;
   const dc = state.discardCount;
@@ -416,8 +417,15 @@ setInterval(() => {
       const sr=seatEl.getBoundingClientRect(),fr=fc.getBoundingClientRect();
       const el=cardEl(state.field);el.style.cssText=`position:fixed;left:${sr.left+sr.width/2-26}px;top:${sr.top+sr.height/2-37}px;width:52px;height:74px;z-index:40;pointer-events:none;transition:all .35s ease`;
       document.body.appendChild(el);
-      requestAnimationFrame(()=>{el.style.left=(fr.left+fr.width/2-26)+'px';el.style.top=(fr.top+fr.height/2-37)+'px';});
-      setTimeout(()=>{el.remove();if(soundOn)playPashi();},360);
+      if(player===reachSeat){reachSeat=-1;fieldHoldUntil=Date.now()+740;
+        el.style.transition='all .6s ease-out';
+        requestAnimationFrame(()=>{el.style.left=(fr.left+fr.width/2-26)+'px';el.style.top=(fr.top+fr.height/2-37-46)+'px';el.style.transform='scale(1.85)';});
+        setTimeout(()=>{el.style.transition='all .12s ease-in';el.style.top=(fr.top+fr.height/2-37)+'px';el.style.transform='scale(1)';},620);
+        setTimeout(()=>{el.remove();if(soundOn)playPashi();},740);
+      }else{
+        requestAnimationFrame(()=>{el.style.left=(fr.left+fr.width/2-26)+'px';el.style.top=(fr.top+fr.height/2-37)+'px';});
+        setTimeout(()=>{el.remove();if(soundOn)playPashi();},360);
+      }
     } else if(soundOn) playPashi();
   }
   lastDiscard = dc; prevField = state.field;
