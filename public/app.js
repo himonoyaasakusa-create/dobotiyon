@@ -407,9 +407,9 @@ setInterval(() => {
   if (!state) return;
   const dc = state.discardCount;
   if (dc == null) return;
-  if (lastDiscard >= 0 && dc > lastDiscard && state.field) {
+  if (lastDiscard >= 0 && dc > lastDiscard && state.field && dc - lastDiscard < 2) {
     const n=state.players.length;
-    const player=((state.turnIndex-(state.direction||1))%n+n)%n;
+    const player=state.lastPlaySeat!=null?state.lastPlaySeat:((state.turnIndex-(state.direction||1))%n+n)%n;
     const rel=((player-state.me.seat)%n+n)%n;
     const seatEl=rel===0?document.querySelector('#hand'):document.querySelectorAll('.seat')[rel-1];
     const fc=document.querySelector('#fieldCard');
