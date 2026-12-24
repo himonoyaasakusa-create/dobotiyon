@@ -420,3 +420,6 @@ body.forceLandscape #hand.spread .pcard .pip{font-size:11px!important}
 #fieldCard .face{font-size:27px!important}
 #fieldCard .ace{font-size:72px!important}
 .pcard.rank-10 .idx{letter-spacing:-2px}
+#hand.spread .pcard .face{font-size:22cqw!important}
+#hand.spread .pcard .idx{font-size:18cqw!important}
+#hand.spread .pcard .pip{font-size:22cqw!important}
