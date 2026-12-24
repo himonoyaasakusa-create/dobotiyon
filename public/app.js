@@ -252,8 +252,8 @@ function render() {
   $('#mySeat').innerHTML = isSpec ? `観戦中${state.spectatorCount ? `（観戦者${state.spectatorCount}人）` : ''}` : `${escapeHtml(me.name)}（あなた）${me.cpu ? '<span class="badge cpu">CPU代行中</span>' : ''} ${stonesHtml(me)} ${me.points}pt${state.spectatorCount ? ` <span class="badge">観戦者${state.spectatorCount}人</span>` : ''}`;
   $('#deckMark').textContent = SYM[state.effectiveSuit] || '♠';
   $('#deckCount').textContent = state.deckCount;
-  $('#fieldCard').innerHTML = '';
-  if (state.field) $('#fieldCard').appendChild(cardEl(state.field));
+  const fk = state.field ? state.field.suit + state.field.rank : '';
+  if ($('#fieldCard').dataset.k !== fk) { $('#fieldCard').dataset.k = fk; $('#fieldCard').innerHTML = ''; if (state.field) $('#fieldCard').appendChild(cardEl(state.field)); }
   const wildShown = state.field && state.field.rank === '7' && state.phase === 'playing';
   $('#suitBadge').hidden = true;
   if (wildShown) $('#suitBadge').textContent = SYM[state.effectiveSuit];
