@@ -246,7 +246,7 @@ function render() {
   for (let k = 1; k < n; k++) {
     const p = state.players[(baseSeat + k) % n];
     const d = document.createElement('div');
-    d.className = 'seat ' + (n === 2 ? 'pos-top' : pos[k - 1]) + (state.turnIndex === p.seat && state.phase === 'playing' ? ' turn' : '');
+    d.className = 'seat ' + (n === 2 ? 'pos-top' : pos[k - 1]) + (((typeof fieldHoldUntil!=='undefined' && Date.now()<fieldHoldUntil && state.lastPlaySeat!=null) ? state.lastPlaySeat : state.turnIndex) === p.seat && state.phase === 'playing' ? ' turn' : '');
     d.innerHTML = seatHtml(p);
     $('#seats').appendChild(d);
   }
@@ -258,7 +258,7 @@ function render() {
     if ($('#fieldCard').dataset.k && state.phase === 'playing' && Date.now() > fieldHoldUntil) {
       fieldHoldUntil = Math.max(fieldHoldUntil, Date.now() + (reachSeat >= 0 ? 740 : (state.field && state.field.rank === 'Q' ? 1310 : 360)));
       const f = state.field;
-      setTimeout(() => { $('#fieldCard').dataset.k = fk; $('#fieldCard').innerHTML = ''; if (f) $('#fieldCard').appendChild(cardEl(f)); }, Math.max(360, fieldHoldUntil - Date.now()));
+      setTimeout(() => { $('#fieldCard').dataset.k = fk; $('#fieldCard').innerHTML = ''; if (f) $('#fieldCard').appendChild(cardEl(f)); render(); }, Math.max(360, fieldHoldUntil - Date.now()));
     } else if (Date.now() > fieldHoldUntil) {
       $('#fieldCard').dataset.k = fk; $('#fieldCard').innerHTML = ''; if (state.field) $('#fieldCard').appendChild(cardEl(state.field));
     }
