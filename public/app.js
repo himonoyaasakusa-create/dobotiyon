@@ -398,7 +398,7 @@ setInterval(() => {
   if (!state || !soundOn) return;
   const dc = state.discardCount;
   if (dc == null) return;
-  if (lastDiscard >= 0 && dc > lastDiscard && Date.now() - lastPashiAt > 700) setTimeout(playPashi, 500);
+  if (lastDiscard >= 0 && dc > lastDiscard && Date.now() - lastPashiAt > 700) playPashi();
   lastDiscard = dc;
 }, 150);
 // 配札の「シャシャシャシャ」音
