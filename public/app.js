@@ -395,10 +395,23 @@ document.addEventListener('pointerdown', () => {
 }, { once: true });
 let lastDiscard = -1, lastPashiAt = 0;
 setInterval(() => {
-  if (!state || !soundOn) return;
+  if (!state) return;
   const dc = state.discardCount;
   if (dc == null) return;
-  if (lastDiscard >= 0 && dc > lastDiscard && Date.now() - lastPashiAt > 700) playPashi();
+  if (lastDiscard >= 0 && dc > lastDiscard && state.field) {
+    const n=state.players.length;
+    const player=((state.turnIndex-(state.direction||1))%n+n)%n;
+    const rel=((player-state.me.seat)%n+n)%n;
+    const seatEl=rel===0?document.querySelector('#hand'):document.querySelectorAll('.seat')[rel-1];
+    const fc=document.querySelector('#fieldCard');
+    if(seatEl&&fc){
+      const sr=seatEl.getBoundingClientRect(),fr=fc.getBoundingClientRect();
+      const el=cardEl(state.field);el.style.cssText=`position:fixed;left:${sr.left+sr.width/2-26}px;top:${sr.top+sr.height/2-37}px;width:52px;height:74px;z-index:40;pointer-events:none;transition:all .35s ease`;
+      document.body.appendChild(el);fc.style.visibility='hidden';
+      requestAnimationFrame(()=>{el.style.left=(fr.left+fr.width/2-26)+'px';el.style.top=(fr.top+fr.height/2-37)+'px';});
+      setTimeout(()=>{el.remove();fc.style.visibility='';if(soundOn)playPashi();},360);
+    } else if(soundOn) playPashi();
+  }
   lastDiscard = dc;
 }, 150);
 // 配札の「シャシャシャシャ」音
