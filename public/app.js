@@ -393,7 +393,7 @@ document.addEventListener('pointerdown', () => {
   try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); } catch (e) {}
   if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(''); u.volume = 0; speechSynthesis.speak(u); }
 }, { once: true });
-let lastDiscard = -1, lastPashiAt = 0;
+let lastDiscard = -1, lastPashiAt = 0, prevField = null;
 setInterval(() => {
   if (!state) return;
   const dc = state.discardCount;
@@ -408,11 +408,12 @@ setInterval(() => {
       const sr=seatEl.getBoundingClientRect(),fr=fc.getBoundingClientRect();
       const el=cardEl(state.field);el.style.cssText=`position:fixed;left:${sr.left+sr.width/2-26}px;top:${sr.top+sr.height/2-37}px;width:52px;height:74px;z-index:40;pointer-events:none;transition:all .35s ease`;
       document.body.appendChild(el);
+      if(prevField){const old=cardEl(prevField);old.style.cssText=`position:fixed;left:${fr.left}px;top:${fr.top}px;width:${fr.width}px;height:${fr.height}px;z-index:39;pointer-events:none`;document.body.appendChild(old);setTimeout(()=>old.remove(),360);}
       requestAnimationFrame(()=>{el.style.left=(fr.left+fr.width/2-26)+'px';el.style.top=(fr.top+fr.height/2-37)+'px';});
       setTimeout(()=>{el.remove();if(soundOn)playPashi();},360);
     } else if(soundOn) playPashi();
   }
-  lastDiscard = dc;
+  lastDiscard = dc; prevField = state.field;
 }, 150);
 // 配札の「シャシャシャシャ」音
 let lastDealPhase = '';
