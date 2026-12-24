@@ -259,6 +259,7 @@ function render() {
   for (let k = 1; k < n; k++) {
     const p = state.players[(baseSeat + k) % n];
     const d = document.createElement('div');
+    d.dataset.seat = p.seat;
     d.className = 'seat ' + (n === 2 ? 'pos-top' : pos[k - 1]) + (displayTurn === p.seat && state.phase === 'playing' ? ' turn' : '');
     d.innerHTML = seatHtml(p);
     $('#seats').appendChild(d);
@@ -426,7 +427,7 @@ setInterval(() => {
     const n=state.players.length;
     const player=state.lastPlaySeat!=null?state.lastPlaySeat:((state.turnIndex-(state.direction||1))%n+n)%n;
     const rel=((player-state.me.seat)%n+n)%n;
-    const seatEl=rel===0?document.querySelector('#hand'):document.querySelectorAll('.seat')[rel-1];
+    const seatEl=rel===0?document.querySelector('#hand'):document.querySelector('.seat[data-seat="'+((baseSeatOf()+rel)%state.players.length)+'"]');
     const fc=document.querySelector('#fieldCard');
     if(seatEl&&fc){
       const sr=seatEl.getBoundingClientRect(),fr=fc.getBoundingClientRect();
@@ -546,13 +547,14 @@ function shakaLight() {
     src.connect(f).connect(g).connect(audioCtx.destination); src.start(t);
   } catch (e) {}
 }
+function baseSeatOf(){return state.me&&state.me.spectator?0:(state.me?state.me.seat:0);}
 function qMotion(hiddenCard, seat) {
   const table = document.querySelector('#table'); if (!table || !state.field) return;
   const layer = document.createElement('div'); layer.className='qLayer';
   const n = state.players.length, rel = state.me.spectator ? seat : (seat - state.me.seat + n) % n;
   const dirs = [[0,40,0],[-100,0,90],[0,-40,180],[100,0,-90],[100,40,-45]];
   const [dx, dy, rot] = n === 2 && rel === 1 ? dirs[2] : dirs[Math.min(rel,4)];
-  let cx=innerWidth/2,cy=innerHeight/2;const seatEl=rel===0?(document.querySelector('#hand .pcard')||document.querySelector('#mySeat')):document.querySelectorAll('.seat')[rel-1];if(seatEl){const r=seatEl.getBoundingClientRect();cx=r.left+r.width/2;cy=r.top+r.height/2;}
+  let cx=innerWidth/2,cy=innerHeight/2;const seatEl=rel===0?(document.querySelector('#hand .pcard')||document.querySelector('#mySeat')):document.querySelector('.seat[data-seat="'+((baseSeatOf()+rel)%state.players.length)+'"]');if(seatEl){const r=seatEl.getBoundingClientRect();cx=r.left+r.width/2;cy=r.top+r.height/2;}
   layer.style.cssText = `position:fixed;left:${cx}px;top:${cy}px;width:0;height:0;z-index:20;pointer-events:none;transform:rotate(${rot}deg)`;
   const mk = (html, z) => { const d = document.createElement('div'); d.innerHTML = html; d.style.cssText = `position:absolute;left:50%;top:50%;width:52px;height:74px;margin:-37px 0 0 -26px;transition:transform .06s;z-index:${z}`; layer.appendChild(d); return d; };
   const back = mk(hiddenCard ? '' : '<div style="width:100%;height:100%;background:repeating-linear-gradient(45deg,#7f1d1d 0 6px,#991b1b 6px 12px);border:3px solid #fff;border-radius:8px;box-sizing:border-box"></div>', 1); if (hiddenCard) { const el = cardEl(hiddenCard); el.style.width='64px'; el.style.height='92px'; back.appendChild(el); }
@@ -600,4 +602,4 @@ window.addEventListener('pageshow',reviveAudio);
 window.addEventListener('focus',reviveAudio);
 document.addEventListener('pointerdown',reviveAudio,true);
 let prevDeck=null;
-setInterval(()=>{try{if(!state||state.deckCount==null)return;if(prevDeck!=null&&state.deckCount<prevDeck&&state.phase==='playing'){const n=state.players.length;const drawer=state.lastDrawSeat!=null?state.lastDrawSeat:(state.afterDraw?state.turnIndex:((state.turnIndex-(state.direction||1))%n+n)%n);const rel=((drawer-state.me.seat)%n+n)%n;let tx=50,ty=88;const seatEl=rel===0?(document.querySelector('#hand .pcard')||document.querySelector('#mySeat')):document.querySelectorAll('.seat')[rel-1];if(seatEl){const r=seatEl.getBoundingClientRect();tx=(r.left+r.width/2)/innerWidth*100;ty=(r.top+r.height/2)/innerHeight*100;}const layer=$('#dealLayer');for(let i=0;i<Math.min(prevDeck-state.deckCount,8);i++){const d=document.createElement('div');d.style.animationDelay=(i*120)+'ms';d.className='fly';d.style.setProperty('--tx',tx+'%');d.style.setProperty('--ty',ty+'%');const deck=document.querySelector('#deckBtn');if(deck){const r=deck.getBoundingClientRect();d.style.setProperty('--sx',((r.left+r.width/2)/innerWidth*100)+'%');d.style.setProperty('--sy',((r.top+r.height/2)/innerHeight*100)+'%');}layer.appendChild(d);setTimeout(()=>d.remove(),700+i*120);}}prevDeck=state.deckCount;}catch(e){}},200);
+setInterval(()=>{try{if(!state||state.deckCount==null)return;if(prevDeck!=null&&state.deckCount<prevDeck&&state.phase==='playing'){const n=state.players.length;const drawer=state.lastDrawSeat!=null?state.lastDrawSeat:(state.afterDraw?state.turnIndex:((state.turnIndex-(state.direction||1))%n+n)%n);const rel=((drawer-state.me.seat)%n+n)%n;let tx=50,ty=88;const seatEl=rel===0?(document.querySelector('#hand .pcard')||document.querySelector('#mySeat')):document.querySelector('.seat[data-seat="'+((baseSeatOf()+rel)%state.players.length)+'"]');if(seatEl){const r=seatEl.getBoundingClientRect();tx=(r.left+r.width/2)/innerWidth*100;ty=(r.top+r.height/2)/innerHeight*100;}const layer=$('#dealLayer');for(let i=0;i<Math.min(prevDeck-state.deckCount,8);i++){const d=document.createElement('div');d.style.animationDelay=(i*120)+'ms';d.className='fly';d.style.setProperty('--tx',tx+'%');d.style.setProperty('--ty',ty+'%');const deck=document.querySelector('#deckBtn');if(deck){const r=deck.getBoundingClientRect();d.style.setProperty('--sx',((r.left+r.width/2)/innerWidth*100)+'%');d.style.setProperty('--sy',((r.top+r.height/2)/innerHeight*100)+'%');}layer.appendChild(d);setTimeout(()=>d.remove(),700+i*120);}}prevDeck=state.deckCount;}catch(e){}},200);
