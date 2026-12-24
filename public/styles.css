@@ -414,3 +414,8 @@ body.forceLandscape #hand.spread .pcard .pip{font-size:11px!important}
 .pcard .face>span:nth-child(2){font-size:1em!important}
 .pcard .ace{font-size:70cqw!important}
 #deckBtn,.fly{background:repeating-linear-gradient(45deg,#7a1f2b 0 6px,#5c1620 6px 12px)!important}
+#fieldCard .idx{font-size:17px!important}
+#fieldCard .idx small{font-size:15px!important}
+#fieldCard .pip{font-size:24px!important}
+#fieldCard .face{font-size:27px!important}
+#fieldCard .ace{font-size:72px!important}
