@@ -508,11 +508,12 @@ function qMotion(hiddenCard, seat) {
   const n = state.players.length, rel = state.me.spectator ? seat : (seat - state.me.seat + n) % n;
   const dirs = [[0,40,0],[-100,0,90],[0,-40,180],[100,0,-90],[100,40,-45]];
   const [dx, dy, rot] = n === 2 && rel === 1 ? dirs[2] : dirs[Math.min(rel,4)];
-  layer.style.cssText = `position:absolute;inset:0;z-index:20;pointer-events:none;transform:translate(${dx}px,${dy}px) rotate(${rot}deg)`;
+  let cx=innerWidth/2,cy=innerHeight/2;const seatEl=rel===0?document.querySelector('#mySeat'):document.querySelectorAll('.seat')[rel-1];if(seatEl){const r=seatEl.getBoundingClientRect();cx=r.left+r.width/2;cy=r.top+r.height/2;}
+  layer.style.cssText = `position:fixed;left:${cx}px;top:${cy}px;width:0;height:0;z-index:20;pointer-events:none;transform:rotate(${rot}deg)`;
   const mk = (html, z) => { const d = document.createElement('div'); d.innerHTML = html; d.style.cssText = `position:absolute;left:50%;top:50%;width:52px;height:74px;margin:-37px 0 0 -26px;transition:transform .06s;z-index:${z}`; layer.appendChild(d); return d; };
   const back = mk(hiddenCard ? '' : '<div style="width:100%;height:100%;background:repeating-linear-gradient(45deg,#7f1d1d 0 6px,#991b1b 6px 12px);border:3px solid #fff;border-radius:8px;box-sizing:border-box"></div>', 1); if (hiddenCard) { const el = cardEl(hiddenCard); el.style.width='64px'; el.style.height='92px'; back.appendChild(el); }
   const q = mk('', 2); const qel = cardEl(state.field); qel.style.width='64px'; qel.style.height='92px'; q.appendChild(qel);
-  table.appendChild(layer);
+  document.body.appendChild(layer);
   const move = (qx, bx, fast) => { const tr = fast ? 'transform .06s' : 'transform .18s'; q.style.transition = tr; back.style.transition = tr; q.style.transform = `translateX(${qx}px)`; back.style.transform = `translateX(${bx}px)`; };
   setTimeout(() => { shakaLight(); move(50, -50, true); }, 50);
   setTimeout(() => move(0, 0), 250);
@@ -533,7 +534,7 @@ setInterval(() => {
     layer.innerHTML = '<div style="position:relative;width:160px;height:110px">' +
       [0,1,2,3,4,5].map(i => `<div class="shuf" style="position:absolute;left:${i*14}px;top:0;width:64px;height:92px;background:repeating-linear-gradient(45deg,#7f1d1d 0 6px,#991b1b 6px 12px);border:3px solid #fff;border-radius:8px;transition:transform .18s"></div>`).join('') +
       '</div><div style="color:#fff;font-weight:800;font-size:20px">シャッフル中…</div><div id="dealPick" style="display:none;gap:12px"></div>';
-    table.appendChild(layer);
+    document.body.appendChild(layer);
     const cards = layer.querySelectorAll('.shuf'); let k = 0;
     const iv = setInterval(() => { if (k % 2 === 0) shakaLight(); cards.forEach((c,i)=>{ c.style.transition='transform .12s'; c.style.transform = k % 2 ? '' : `translateX(${i<3?-70:70}px)`; }); if (++k > 20) { clearInterval(iv); cards.forEach(c=>c.style.transform=''); showPick(); } }, 130);
     function showPick() {
