@@ -238,12 +238,12 @@ function render() {
     return;
   }
   if (state.phase === 'dealing' && state.round !== lastRound) { lastRound = state.round; dealAnimation();
-    setTimeout(()=>{ if(!state.field) return; const deck=document.querySelector('#deckBtn'),fc=document.querySelector('#fieldCard'); if(!deck||!fc) return;
+    window.__flipUntil = Date.now() + 2550; setTimeout(()=>{ if(!state.field) return; const deck=document.querySelector('#deckBtn'),fc=document.querySelector('#fieldCard'); if(!deck||!fc) return;
       const dr=deck.getBoundingClientRect(),fr=fc.getBoundingClientRect();
       const el=cardEl(state.field); el.style.cssText=`position:fixed;left:${dr.left}px;top:${dr.top}px;width:${fr.width}px;height:${fr.height}px;z-index:40;pointer-events:none;transform:rotateY(-90deg);transition:all .7s ease`;
       document.body.appendChild(el);
       requestAnimationFrame(()=>{el.style.left=fr.left+'px';el.style.top=fr.top+'px';el.style.transform='rotateY(0deg)';});
-      setTimeout(()=>el.remove(),720);
+      setTimeout(()=>{el.remove(); window.__flipUntil=0; const fc2=document.querySelector('#fieldCard'); if(fc2) fc2.style.visibility='';},720);
     }, 1800);
   }
 
@@ -268,7 +268,7 @@ function render() {
   $('#deckMark').textContent = SYM[state.effectiveSuit] || '♠';
   $('#deckCount').textContent = state.deckCount;
   const fk = state.field ? state.field.suit + state.field.rank : '';
-  $('#fieldCard').style.visibility = state.phase === 'dealing' ? 'hidden' : '';
+  $('#fieldCard').style.visibility = (state.phase === 'dealing' || Date.now() < (window.__flipUntil||0)) ? 'hidden' : '';
   if ($('#fieldCard').dataset.k !== fk) {
     if ($('#fieldCard').dataset.k && state.phase === 'playing') {
       fieldHoldUntil = Math.max(fieldHoldUntil, Date.now() + (reachSeat >= 0 ? 740 : (state.field && state.field.rank === 'Q' ? 1310 : 360)));
