@@ -407,9 +407,9 @@ setInterval(() => {
     if(seatEl&&fc){
       const sr=seatEl.getBoundingClientRect(),fr=fc.getBoundingClientRect();
       const el=cardEl(state.field);el.style.cssText=`position:fixed;left:${sr.left+sr.width/2-26}px;top:${sr.top+sr.height/2-37}px;width:52px;height:74px;z-index:40;pointer-events:none;transition:all .35s ease`;
-      document.body.appendChild(el);fc.style.visibility='hidden';
+      document.body.appendChild(el);
       requestAnimationFrame(()=>{el.style.left=(fr.left+fr.width/2-26)+'px';el.style.top=(fr.top+fr.height/2-37)+'px';});
-      setTimeout(()=>{el.remove();fc.style.visibility='';if(soundOn)playPashi();},360);
+      setTimeout(()=>{el.remove();if(soundOn)playPashi();},360);
     } else if(soundOn) playPashi();
   }
   lastDiscard = dc;
