@@ -439,3 +439,5 @@ body.forceLandscape #hand.spread .pcard .pip{font-size:11px!important}
 
 #hand.spread .pcard.rank-10 .pip{font-size:26cqw!important}
 #hand.spread .pcard.rank-10 .idx small{font-size:1em!important}
+
+#game{position:relative}
