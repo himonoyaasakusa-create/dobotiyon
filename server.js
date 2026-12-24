@@ -255,7 +255,7 @@ function afterPlay(room, player, card, opts) {
     emit(room, 'dobotiyon', card.rank === '2' ? 'ウン、ドボ' : card.rank === 'A' ? 'バク、ドン' : 'ドボチョン', room.players.indexOf(player));
     log(room, `${player.name}がドボチョン！上がりです。`);
   }
-  if (card.rank === 'A') {
+  if (card.rank === 'A' && activePlayers(room).length > 2) {
     room.direction *= -1;
     room.reverseStreak += 1;
     const call = room.reverseStreak >= 2 ? 'ガヤシン' : 'バクシン';
