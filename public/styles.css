@@ -431,3 +431,6 @@ body.forceLandscape #hand.spread .pcard .pip{font-size:11px!important}
 #mySeat.turn{outline:2px solid #f5b921;outline-offset:2px;border-radius:8px}
 #mySeat.turn{outline:none;border:2px solid #f5b921;border-bottom:none;border-radius:14px 14px 0 0}
 #mySeat.turn ~ #hand{border:2px solid #f5b921;border-top:none;border-radius:0 0 14px 14px}
+
+#hand.spread .pcard{overflow:hidden!important}
+#hand.spread .pcard .face{inset:14% 16%!important;font-size:16cqw!important;justify-content:space-between!important}
