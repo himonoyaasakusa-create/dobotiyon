@@ -13,7 +13,7 @@ const crypto = require('crypto');
 const PORT = Number(process.env.PORT || 3000);
 const CPU_GRACE_MS = Number(process.env.CPU_GRACE_MS || 6000); // 切断後CPU代行までの猶予
 const CPU_TURN_MS = Number(process.env.CPU_TURN_MS || 1300);    // CPUの手番の間隔（少しゆっくり）
-const DEAL_MS = Number(process.env.DEAL_MS || 1600);           // 配札モーション時間
+const DEAL_MS = Number(process.env.DEAL_MS || 2600);           // 配札モーション時間
 const LINGER_MS = Number(process.env.LINGER_MS || 3000);       // 終了時の余韻
 const ROOM_TTL_MS = 6 * 60 * 60 * 1000;
 
