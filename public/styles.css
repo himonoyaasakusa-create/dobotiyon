@@ -425,3 +425,4 @@ body.forceLandscape #hand.spread .pcard .pip{font-size:11px!important}
 #hand.spread .pcard .pip{font-size:22cqw!important}
 #hand.spread .pcard .face{justify-content:center!important;gap:4cqw}
 #hand.spread .pcard .face>span{display:block;line-height:1}
+#hand.spread .pcard .face{font-size:18cqw!important;justify-content:space-between!important}
