@@ -429,3 +429,5 @@ body.forceLandscape #hand.spread .pcard .pip{font-size:11px!important}
 @keyframes fly{from{left:var(--sx,50%);top:var(--sy,42%);transform:translate(-50%,-50%) rotate(0)}to{left:var(--tx);top:var(--ty);transform:translate(-50%,-50%) rotate(var(--rot))}}
 
 #mySeat.turn{outline:2px solid #f5b921;outline-offset:2px;border-radius:8px}
+#mySeat.turn{outline:none;border:2px solid #f5b921;border-bottom:none;border-radius:14px 14px 0 0}
+#mySeat.turn ~ #hand{border:2px solid #f5b921;border-top:none;border-radius:0 0 14px 14px}
