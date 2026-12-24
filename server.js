@@ -307,6 +307,7 @@ function playCard(room, player, cardIdx, opts = {}) {
   room.field = card;
   if (card.rank !== '7') room.effectiveSuit = card.suit;
   room.discardCount += hidden ? 2 : 1;
+  room.lastPlaySeat = room.players.indexOf(player);
   room.usedSpecials = room.usedSpecials || [];
   if (['2','7','Q'].includes(card.rank)) room.usedSpecials.push(card.rank + ':' + card.suit);
   if (hidden && ['2','7','Q'].includes(hidden.rank)) room.usedSpecials.push(hidden.rank + ':' + hidden.suit);
@@ -490,6 +491,7 @@ function viewFor(room, me) {
     usedSpecials: me && me.id === room.hostId ? (room.usedSpecials || []) : null,
     deckCount: room.deck.length,
     discardCount: room.discardCount,
+    lastPlaySeat: room.lastPlaySeat,
     field: room.field,
     effectiveSuit: room.effectiveSuit,
     pendingDraw: room.pendingDraw,
