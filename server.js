@@ -348,6 +348,7 @@ function doDraw(room, player) {
   if (room.afterDraw) return 'すで引いています。出せるカードを出すか「出さない」を選んでください';
   if (room.deck.length === 0) return '山札がありません';
   const card = room.deck.pop();
+  room.lastDrawSeat = room.players.indexOf(player);
   player.hand.push(card);
   if (player.hand.length !== 1) player.reachDeclared = false;
   room.reverseStreak = 0;
