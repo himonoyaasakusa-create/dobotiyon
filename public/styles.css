@@ -426,3 +426,4 @@ body.forceLandscape #hand.spread .pcard .pip{font-size:11px!important}
 #hand.spread .pcard .face{justify-content:center!important;gap:4cqw}
 #hand.spread .pcard .face>span{display:block;line-height:1}
 #hand.spread .pcard .face{font-size:18cqw!important;justify-content:space-between!important}
+@keyframes fly{from{left:var(--sx,50%);top:var(--sy,42%);transform:translate(-50%,-50%) rotate(0)}to{left:var(--tx);top:var(--ty);transform:translate(-50%,-50%) rotate(var(--rot))}}
