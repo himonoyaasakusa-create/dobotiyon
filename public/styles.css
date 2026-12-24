@@ -436,3 +436,6 @@ body.forceLandscape #hand.spread .pcard .pip{font-size:11px!important}
 #hand.spread .pcard .face{inset:14% 16%!important;font-size:16cqw!important;justify-content:space-between!important}
 
 #deckMark{position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);line-height:1}
+
+#hand.spread .pcard.rank-10 .pip{font-size:26cqw!important}
+#hand.spread .pcard.rank-10 .idx small{font-size:1em!important}
