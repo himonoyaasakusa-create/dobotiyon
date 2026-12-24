@@ -253,7 +253,15 @@ function render() {
   $('#deckMark').textContent = SYM[state.effectiveSuit] || '♠';
   $('#deckCount').textContent = state.deckCount;
   const fk = state.field ? state.field.suit + state.field.rank : '';
-  if ($('#fieldCard').dataset.k !== fk) { $('#fieldCard').dataset.k = fk; $('#fieldCard').innerHTML = ''; if (state.field) $('#fieldCard').appendChild(cardEl(state.field)); }
+  if ($('#fieldCard').dataset.k !== fk) {
+    if ($('#fieldCard').dataset.k && state.phase === 'playing' && Date.now() > fieldHoldUntil) {
+      fieldHoldUntil = Date.now() + 360;
+      const f = state.field;
+      setTimeout(() => { $('#fieldCard').dataset.k = fk; $('#fieldCard').innerHTML = ''; if (f) $('#fieldCard').appendChild(cardEl(f)); }, 360);
+    } else if (Date.now() > fieldHoldUntil) {
+      $('#fieldCard').dataset.k = fk; $('#fieldCard').innerHTML = ''; if (state.field) $('#fieldCard').appendChild(cardEl(state.field));
+    }
+  }
   const wildShown = state.field && state.field.rank === '7' && state.phase === 'playing';
   $('#suitBadge').hidden = true;
   if (wildShown) $('#suitBadge').textContent = SYM[state.effectiveSuit];
@@ -393,7 +401,7 @@ document.addEventListener('pointerdown', () => {
   try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); } catch (e) {}
   if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(''); u.volume = 0; speechSynthesis.speak(u); }
 }, { once: true });
-let lastDiscard = -1, lastPashiAt = 0, prevField = null;
+let lastDiscard = -1, lastPashiAt = 0, prevField = null, fieldHoldUntil = 0;
 setInterval(() => {
   if (!state) return;
   const dc = state.discardCount;
@@ -408,7 +416,6 @@ setInterval(() => {
       const sr=seatEl.getBoundingClientRect(),fr=fc.getBoundingClientRect();
       const el=cardEl(state.field);el.style.cssText=`position:fixed;left:${sr.left+sr.width/2-26}px;top:${sr.top+sr.height/2-37}px;width:52px;height:74px;z-index:40;pointer-events:none;transition:all .35s ease`;
       document.body.appendChild(el);
-      if(prevField){const old=cardEl(prevField);old.style.cssText=`position:fixed;left:${fr.left}px;top:${fr.top}px;width:${fr.width}px;height:${fr.height}px;z-index:39;pointer-events:none`;document.body.appendChild(old);setTimeout(()=>old.remove(),420);}
       requestAnimationFrame(()=>{el.style.left=(fr.left+fr.width/2-26)+'px';el.style.top=(fr.top+fr.height/2-37)+'px';});
       setTimeout(()=>{el.remove();if(soundOn)playPashi();},360);
     } else if(soundOn) playPashi();
