@@ -165,7 +165,7 @@ function playEvents() {
       const mine = state.me && ev.seat === state.me.seat && ev.text === 'リーチ' && Date.now() - localReachAt < 5000;
       if (!mine) { if (ev.type === 'dobotiyon' && window.speechSynthesis) speechSynthesis.cancel(); speak(ev.text, ev.seat || 0); }
     }
-    if (ev.type === 'q') { if (ev.text === '2') qMotion(state.myHiddenCard || null, ev.seat); else qSound(1); }
+    if (ev.type === 'q') { if (ev.text === '2') { const fc=$('#fieldCard'); if(fc){fc.style.visibility='hidden'; setTimeout(()=>fc.style.visibility='',950);} qMotion(state.myHiddenCard || null, ev.seat); } else qSound(1); }
   }
 }
 
