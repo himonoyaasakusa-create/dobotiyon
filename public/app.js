@@ -240,11 +240,11 @@ function render() {
   if (state.phase === 'dealing' && state.round !== lastRound) { lastRound = state.round; dealAnimation();
     setTimeout(()=>{ if(!state.field) return; const deck=document.querySelector('#deckBtn'),fc=document.querySelector('#fieldCard'); if(!deck||!fc) return;
       const dr=deck.getBoundingClientRect(),fr=fc.getBoundingClientRect();
-      const el=cardEl(state.field); el.style.cssText=`position:fixed;left:${dr.left}px;top:${dr.top}px;width:${fr.width}px;height:${fr.height}px;z-index:40;pointer-events:none;transform:rotateY(-90deg);transition:all .45s ease`;
+      const el=cardEl(state.field); el.style.cssText=`position:fixed;left:${dr.left}px;top:${dr.top}px;width:${fr.width}px;height:${fr.height}px;z-index:40;pointer-events:none;transform:rotateY(-90deg);transition:all .7s ease`;
       document.body.appendChild(el);
       requestAnimationFrame(()=>{el.style.left=fr.left+'px';el.style.top=fr.top+'px';el.style.transform='rotateY(0deg)';});
-      setTimeout(()=>el.remove(),470);
-    }, 1100);
+      setTimeout(()=>el.remove(),720);
+    }, 1800);
   }
 
   // 相手の席（自分の次の人から順に 左・上・右・右下）
