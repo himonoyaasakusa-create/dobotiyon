@@ -166,7 +166,7 @@ function playEvents() {
       if (ev.text === 'リーチ') reachSeat = ev.seat;
       if (!mine) { if (ev.type === 'dobotiyon' && window.speechSynthesis) speechSynthesis.cancel(); speak(ev.text, ev.seat || 0); }
     }
-    if (ev.type === 'q') { if (ev.text === '2') { const fc=$('#fieldCard'); if(fc){fc.style.visibility='hidden'; setTimeout(()=>fc.style.visibility='',950);} qMotion(state.myHiddenCard || null, ev.seat); } else qSound(1); }
+    if (ev.type === 'q') { if (ev.text === '2') { qMotion(state.myHiddenCard || null, ev.seat); } else qSound(1); }
   }
 }
 
@@ -256,7 +256,7 @@ function render() {
   const fk = state.field ? state.field.suit + state.field.rank : '';
   if ($('#fieldCard').dataset.k !== fk) {
     if ($('#fieldCard').dataset.k && state.phase === 'playing' && Date.now() > fieldHoldUntil) {
-      fieldHoldUntil = Math.max(fieldHoldUntil, Date.now() + 360);
+      fieldHoldUntil = Math.max(fieldHoldUntil, Date.now() + (reachSeat >= 0 ? 740 : 360));
       const f = state.field;
       setTimeout(() => { $('#fieldCard').dataset.k = fk; $('#fieldCard').innerHTML = ''; if (f) $('#fieldCard').appendChild(cardEl(f)); }, Math.max(360, fieldHoldUntil - Date.now()));
     } else if (Date.now() > fieldHoldUntil) {
