@@ -553,3 +553,5 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)reviveAudi
 window.addEventListener('pageshow',reviveAudio);
 window.addEventListener('focus',reviveAudio);
 document.addEventListener('pointerdown',reviveAudio,true);
+let prevDeck=null;
+setInterval(()=>{try{if(!state||state.deckCount==null)return;if(prevDeck!=null&&state.deckCount<prevDeck&&state.phase==='playing'){const n=state.players.length;const rel=((state.turnIndex-state.me.seat)%n+n)%n;const targets=[[50,88],[12,45],[50,14],[88,45],[88,82]];const[tx,ty]=rel===0?targets[0]:targets[Math.min(rel,4)];const layer=$('#dealLayer');const d=document.createElement('div');d.className='fly';d.style.setProperty('--tx',tx+'%');d.style.setProperty('--ty',ty+'%');layer.appendChild(d);setTimeout(()=>d.remove(),700);}prevDeck=state.deckCount;}catch(e){}},200);
