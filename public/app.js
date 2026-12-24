@@ -261,7 +261,7 @@ function render() {
   $('#deckCount').textContent = state.deckCount;
   const fk = state.field ? state.field.suit + state.field.rank : '';
   if ($('#fieldCard').dataset.k !== fk) {
-    if ($('#fieldCard').dataset.k && state.phase === 'playing' && Date.now() > fieldHoldUntil) {
+    if ($('#fieldCard').dataset.k && state.phase === 'playing') {
       fieldHoldUntil = Math.max(fieldHoldUntil, Date.now() + (reachSeat >= 0 ? 740 : (state.field && state.field.rank === 'Q' ? 1310 : 360)));
       const f = state.field;
       setTimeout(() => { $('#fieldCard').dataset.k = fk; $('#fieldCard').innerHTML = ''; if (f) $('#fieldCard').appendChild(cardEl(f)); render(); }, Math.max(360, fieldHoldUntil - Date.now()));
