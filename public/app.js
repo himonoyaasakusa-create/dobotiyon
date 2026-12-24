@@ -594,7 +594,7 @@ setInterval(() => {
     const chk = setInterval(() => { if (!state || state.phase !== 'shuffle') { layer.remove(); clearInterval(chk); } }, 300);
   } catch (e) {}
 }, 300);
-document.querySelector('#menuBtn').onclick = () => { try { localStorage.removeItem('dobotiyon-3267'); sessionStorage.clear(); } catch(e){} location.href = location.pathname; };
+document.querySelector('#menuBtn').onclick = () => { const ov=document.createElement('div'); ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:300;display:flex;align-items:center;justify-content:center'; ov.innerHTML='<div style="background:#fff;color:#111;border-radius:14px;padding:22px;text-align:center;max-width:80vw"><p style="margin:0 0 16px;font-weight:700">ゲームを終了します。よろしいですか？</p><button id="quitYes" style="margin-right:10px;padding:10px 22px;border-radius:999px;border:none;background:#b91c1c;color:#fff;font-weight:700">はい</button><button id="quitNo" style="padding:10px 22px;border-radius:999px;border:1px solid #999;background:#fff;font-weight:700">いいえ</button></div>'; document.body.appendChild(ov); ov.querySelector('#quitNo').onclick=()=>ov.remove(); ov.querySelector('#quitYes').onclick=()=>{ try { localStorage.removeItem('dobotiyon-3267'); sessionStorage.clear(); } catch(e){} location.href = location.pathname; }; };
 document.body.appendChild(document.querySelector('#menuBtn'));
 function reviveAudio(){try{if(!audioCtx||audioCtx.state==='closed')audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state!=='running')audioCtx.resume();}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)reviveAudio();});
