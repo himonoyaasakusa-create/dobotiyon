@@ -405,3 +405,11 @@ body.forceLandscape #hand.spread .pcard .pip{font-size:11px!important}
 #hand .pcard.rank-10 .pip{font-size:16px!important}
 #hand .pcard .face{font-size:24px!important;justify-content:space-between!important}
 #hand .pcard .face>span:nth-child(2){font-size:1.2em}
+.pcard{container-type:inline-size}
+.pcard .idx{font-size:20cqw!important}
+.pcard .idx small{font-size:17cqw!important}
+.pcard .pip{font-size:27cqw!important}
+.pcard.rank-10 .pip{font-size:24cqw!important}
+.pcard .face{font-size:30cqw!important;inset:12% 16%!important;justify-content:space-between!important}
+.pcard .face>span:nth-child(2){font-size:1em!important}
+.pcard .ace{font-size:70cqw!important}
