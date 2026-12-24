@@ -197,6 +197,7 @@ function endTurn(room) {
 }
 
 function drawCards(room, player, count) {
+  room.lastDrawSeat = room.players.indexOf(player);
   let drawn = 0;
   while (drawn < count && room.deck.length > 0) {
     player.hand.push(room.deck.pop());
@@ -492,6 +493,7 @@ function viewFor(room, me) {
     deckCount: room.deck.length,
     discardCount: room.discardCount,
     lastPlaySeat: room.lastPlaySeat,
+    lastDrawSeat: room.lastDrawSeat,
     field: room.field,
     effectiveSuit: room.effectiveSuit,
     pendingDraw: room.pendingDraw,
