@@ -242,14 +242,20 @@ function render() {
   // 相手の席（自分の次の人から順に 左・上・右・右下）
   const n = state.players.length;
   const pos = ['pos-left', 'pos-top', 'pos-right', 'pos-bottomright'];
+  const fk0 = state.field ? state.field.suit + state.field.rank : '';
+  if ($('#fieldCard').dataset.k && $('#fieldCard').dataset.k !== fk0 && state.phase === 'playing' && Date.now() > fieldHoldUntil) {
+    fieldHoldUntil = Date.now() + (reachSeat >= 0 ? 740 : (state.field && state.field.rank === 'Q' ? 1310 : 360));
+  }
+  const displayTurn = (Date.now() < fieldHoldUntil && state.lastPlaySeat != null) ? state.lastPlaySeat : state.turnIndex;
   $('#seats').innerHTML = '';
   for (let k = 1; k < n; k++) {
     const p = state.players[(baseSeat + k) % n];
     const d = document.createElement('div');
-    d.className = 'seat ' + (n === 2 ? 'pos-top' : pos[k - 1]) + (((typeof fieldHoldUntil!=='undefined' && Date.now()<fieldHoldUntil && state.lastPlaySeat!=null) ? state.lastPlaySeat : state.turnIndex) === p.seat && state.phase === 'playing' ? ' turn' : '');
+    d.className = 'seat ' + (n === 2 ? 'pos-top' : pos[k - 1]) + (displayTurn === p.seat && state.phase === 'playing' ? ' turn' : '');
     d.innerHTML = seatHtml(p);
     $('#seats').appendChild(d);
   }
+  $('#mySeat').classList.toggle('turn', state.phase === 'playing' && displayTurn === state.me.seat && !isSpec);
   $('#mySeat').innerHTML = isSpec ? `観戦中${state.spectatorCount ? `（観戦者${state.spectatorCount}人）` : ''}` : `${escapeHtml(me.name)}（あなた）${me.cpu ? '<span class="badge cpu">CPU代行中</span>' : ''} ${stonesHtml(me)} ${me.points}pt${state.spectatorCount ? ` <span class="badge">観戦者${state.spectatorCount}人</span>` : ''}`;
   $('#deckMark').textContent = SYM[state.effectiveSuit] || '♠';
   $('#deckCount').textContent = state.deckCount;
@@ -298,14 +304,14 @@ function render() {
   $('#menuBtn').textContent = state.phase === 'setEnd' ? 'メインメニューに戻る' : 'メインメニューへ';
 
   $('#cpuBtn').style.display = isSpec ? 'none' : ''; $('#cpuBtn').textContent = me.cpuManual ? 'CPU代行中（戻る）' : 'CPU代行'; if (isSpec) { $('#nextBox').hidden = true; }
-  const turnName = state.players[state.turnIndex] ? state.players[state.turnIndex].name : '';
+  const turnName = state.players[displayTurn] ? state.players[displayTurn].name : '';
   $('#status').textContent =
     state.phase === 'dealing' ? 'トランプを配っています…' :
     roundOver ? (state.phase === 'setEnd' ? 'セット終了。勝った人は+100ポイントです。' : '回が終了しました。') :
     myTurn ? (state.pendingDraw > 0 ? `ドロー2を受けています（累計${state.pendingDraw}枚）。2を重ねるか引いてください。`
       : state.afterDraw ? '引いたカードも他の出せるカードも出せます。出さない場合は「出さない」を押してください。'
       : 'あなたの番です。') :
-    `${turnName}の番です${state.players[state.turnIndex] && state.players[state.turnIndex].cpu ? '（CPU代行中）' : ''}`;
+    `${turnName}の番です${state.players[displayTurn] && state.players[displayTurn].cpu ? '（CPU代行中）' : ''}`;
   const logEl = $('#log');
   logEl.innerHTML = state.log.map((l) => `<li>${escapeHtml(l)}</li>`).join('');
   logEl.scrollTop = logEl.scrollHeight;
