@@ -244,7 +244,7 @@ function render() {
       document.body.appendChild(el);
       requestAnimationFrame(()=>{el.style.left=fr.left+'px';el.style.top=fr.top+'px';el.style.transform='rotateY(0deg)';});
       setTimeout(()=>el.remove(),470);
-    }, 600);
+    }, 1100);
   }
 
   // 相手の席（自分の次の人から順に 左・上・右・右下）
@@ -268,6 +268,7 @@ function render() {
   $('#deckMark').textContent = SYM[state.effectiveSuit] || '♠';
   $('#deckCount').textContent = state.deckCount;
   const fk = state.field ? state.field.suit + state.field.rank : '';
+  $('#fieldCard').style.visibility = state.phase === 'dealing' ? 'hidden' : '';
   if ($('#fieldCard').dataset.k !== fk) {
     if ($('#fieldCard').dataset.k && state.phase === 'playing') {
       fieldHoldUntil = Math.max(fieldHoldUntil, Date.now() + (reachSeat >= 0 ? 740 : (state.field && state.field.rank === 'Q' ? 1310 : 360)));
