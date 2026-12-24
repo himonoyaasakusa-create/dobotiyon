@@ -256,7 +256,7 @@ function render() {
   const fk = state.field ? state.field.suit + state.field.rank : '';
   if ($('#fieldCard').dataset.k !== fk) {
     if ($('#fieldCard').dataset.k && state.phase === 'playing' && Date.now() > fieldHoldUntil) {
-      fieldHoldUntil = Math.max(fieldHoldUntil, Date.now() + (reachSeat >= 0 ? 740 : 360));
+      fieldHoldUntil = Math.max(fieldHoldUntil, Date.now() + (reachSeat >= 0 ? 740 : (state.field && state.field.rank === 'Q' ? 1310 : 360)));
       const f = state.field;
       setTimeout(() => { $('#fieldCard').dataset.k = fk; $('#fieldCard').innerHTML = ''; if (f) $('#fieldCard').appendChild(cardEl(f)); }, Math.max(360, fieldHoldUntil - Date.now()));
     } else if (Date.now() > fieldHoldUntil) {
@@ -548,7 +548,8 @@ function qMotion(hiddenCard, seat) {
   setTimeout(() => move(0, 0), 250);
   setTimeout(() => { shakaLight(); move(-50, 50, true); }, 500);
   setTimeout(() => move(0, 0), 700);
-  setTimeout(() => layer.remove(), 950);
+  setTimeout(() => { const fc=document.querySelector('#fieldCard'); if(fc){const fr=fc.getBoundingClientRect(); layer.style.transition='all .35s ease'; layer.style.left=(fr.left+fr.width/2)+'px'; layer.style.top=(fr.top+fr.height/2)+'px'; layer.style.transform='rotate(0deg)';} }, 950);
+  setTimeout(() => layer.remove(), 1310);
 }
 
 // シャッフルモーション→配る枚数選択
