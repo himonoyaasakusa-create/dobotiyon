@@ -126,9 +126,12 @@ function cardEl(card, opts = {}) {
   el.setAttribute('aria-label', sym + card.rank);
   return el;
 }
-const sortHand = (hand) => hand.map((c, i) => ({ c, i }))
-  .sort((a, b) => SUITS.indexOf(a.c.suit) - SUITS.indexOf(b.c.suit)
+const sortHand = (hand) => { const arr = hand.map((c, i) => ({ c, i }));
+  const last = (typeof state !== 'undefined' && state && state.afterDraw) ? arr.pop() : null;
+  arr.sort((a, b) => SUITS.indexOf(a.c.suit) - SUITS.indexOf(b.c.suit)
     || 'AKQJ1098765432'.indexOf(a.c.rank) - 'AKQJ1098765432'.indexOf(b.c.rank));
+  if (last) arr.push(last);
+  return arr; };
 
 /* ---------- 音声（候補: Web Speech API + WebAudio合成） ---------- */
 let audioCtx = null;
