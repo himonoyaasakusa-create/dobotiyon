@@ -159,7 +159,7 @@ function startRound(room, dealCount) {
       room.players[(room.dealerIndex + s) % room.players.length].hand.push(deck.pop());
     }
   }
-  room.field = deck.pop(); // 開始の1枚（特殊効果なし）
+  room.field = deck.pop(); if (room.field.rank === 'A' && room.players.length > 2) room.direction = -1;
   room.usedSpecials = [];
   if (['2','7','Q'].includes(room.field.rank)) room.usedSpecials.push(room.field.rank + ':' + room.field.suit);
   room.effectiveSuit = room.field.suit;
