@@ -311,7 +311,6 @@ function render() {
     if (sum.hidden) { sum.hidden = false; sum.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   } else sum.hidden = true;
   $('#nextBtn').textContent = state.phase === 'setEnd' ? 'このメンバーで続ける' : '次へ';
-  $('#menuBtn').textContent = state.phase === 'setEnd' ? 'メインメニューに戻る' : 'メインメニューへ';
 
   $('#cpuBtn').style.display = isSpec ? 'none' : ''; $('#cpuBtn').textContent = me.cpuManual ? 'CPU代行中（戻る）' : 'CPU代行'; if (isSpec) { $('#nextBox').hidden = true; }
   const turnName = state.players[displayTurn] ? state.players[displayTurn].name : '';
@@ -552,7 +551,7 @@ function qMotion(hiddenCard, seat) { document.querySelectorAll('#placedCard').fo
   const table = document.querySelector('#table'); if (!table || !state.field) return;
   const layer = document.createElement('div'); layer.className='qLayer';
   const n = state.players.length, rel = state.me.spectator ? seat : (seat - state.me.seat + n) % n;
-  const dirs = [[0,40,0],[-100,0,90],[0,-40,180],[100,0,-90],[100,40,-45]];
+  const dirs = [[0,40,0],[-100,0,90],[0,-40,0],[100,0,-90],[100,40,-45]];
   const [dx, dy, rot] = n === 2 && rel === 1 ? dirs[2] : dirs[Math.min(rel,4)];
   let cx=innerWidth/2,cy=innerHeight/2;const seatEl=rel===0?(document.querySelector('#hand .pcard')||document.querySelector('#mySeat')):document.querySelector('.seat[data-seat="'+((baseSeatOf()+rel)%state.players.length)+'"]');if(seatEl){const r=seatEl.getBoundingClientRect();cx=r.left+r.width/2;cy=r.top+r.height/2;}
   layer.style.cssText = `position:fixed;left:${cx}px;top:${cy}px;width:0;height:0;z-index:20;pointer-events:none;transform:rotate(${rot}deg)`;
