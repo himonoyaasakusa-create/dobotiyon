@@ -553,7 +553,7 @@ function shakaLight() {
   } catch (e) {}
 }
 function baseSeatOf(){return state.me&&state.me.spectator?0:(state.me?state.me.seat:0);}
-function qMotion(hiddenCard, seat) { document.querySelectorAll('#placedCard').forEach(x=>x.remove());
+function qMotion(hiddenCard, seat) { document.querySelectorAll('#placedCard').forEach(x=>x.remove()); fieldHoldUntil=Date.now()+1450;
   const table = document.querySelector('#table'); if (!table || !state.field) { if (soundOn) playPashi(); return; }
   const layer = document.createElement('div'); layer.className='qLayer';
   const n = state.players.length, rel = state.me.spectator ? seat : (seat - state.me.seat + n) % n;
