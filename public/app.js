@@ -257,7 +257,7 @@ function render() {
   }
   let displayTurn = (Date.now() < (window.__drawHoldUntil||0) && state.lastDrawSeat != null) ? state.lastDrawSeat : ((Date.now() < fieldHoldUntil && state.lastPlaySeat != null) ? state.lastPlaySeat : state.turnIndex);
   if (window.__shownTurn == null || state.phase !== 'playing') { window.__shownTurn = displayTurn; window.__shownAt = Date.now(); }
-  else if (displayTurn !== window.__shownTurn) { if (Date.now() - window.__shownAt < 800) displayTurn = window.__shownTurn; else { window.__shownTurn = displayTurn; window.__shownAt = Date.now(); } }
+  else if (displayTurn !== window.__shownTurn) { { window.__shownTurn = displayTurn; window.__shownAt = Date.now(); } }
   $('#seats').innerHTML = '';
   for (let k = 1; k < n; k++) {
     const p = state.players[(baseSeat + k) % n];
