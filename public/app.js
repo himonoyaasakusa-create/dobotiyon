@@ -255,7 +255,7 @@ function render() {
   if ($('#fieldCard').dataset.k && $('#fieldCard').dataset.k !== fk0 && state.phase === 'playing' && Date.now() > fieldHoldUntil) {
     fieldHoldUntil = Date.now() + (reachSeat >= 0 ? 850 : (state.field && state.field.rank === 'Q' ? 1500 : 650));
   }
-  let displayTurn = (Date.now() < (window.__drawHoldUntil||0) && state.lastDrawSeat != null) ? state.lastDrawSeat : ((Date.now() < fieldHoldUntil && state.lastPlaySeat != null) ? state.lastPlaySeat : state.turnIndex);
+  let displayTurn = (Date.now() < (window.__drawHoldUntil||0) && state.lastDrawSeat != null) ? state.lastDrawSeat : state.turnIndex;
   if (window.__shownTurn == null || state.phase !== 'playing') { window.__shownTurn = displayTurn; window.__shownAt = Date.now(); }
   else if (displayTurn !== window.__shownTurn) { { window.__shownTurn = displayTurn; window.__shownAt = Date.now(); } }
   $('#seats').innerHTML = '';
