@@ -453,3 +453,5 @@ body.forceLandscape #hand.spread .pcard .pip{font-size:11px!important}
 .qLayer .pcard .idx{font-size:20cqw!important}
 .qLayer .pcard .pip{font-size:27cqw!important}
 .qLayer .pcard .ace{font-size:70cqw!important}
+#placedCard .tag{display:none!important}
+.qLayer{z-index:60!important}
