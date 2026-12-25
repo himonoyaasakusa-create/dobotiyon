@@ -463,3 +463,4 @@ body.forceLandscape #hand.spread .pcard{width:min(110px,calc((100vw - 360px)/var
 #deckBtn{opacity:1!important}
 .backs .back,#deckBtn,.fly{border:5px solid #fff!important;box-sizing:border-box}
 .backs .back{border:none!important}
+.seat,#mySeat,#hand{transition:none!important}
