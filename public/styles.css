@@ -475,3 +475,4 @@ body.forceLandscape #hand.spread .pcard{width:min(110px,calc((100vw - 360px)/var
 @media (orientation:portrait){.fieldWrap{transform:translateY(-34px)!important}}
 #dealLayer .fly{opacity:1;left:50%;top:42%;animation-fill-mode:backwards}
 @media (orientation:portrait){.fieldWrap{transform:none!important}}
+@media (orientation:portrait){#table{align-items:flex-start!important}.pileWrap,.fieldWrap{margin-top:28px!important}}
