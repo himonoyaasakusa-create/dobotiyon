@@ -440,7 +440,7 @@ setInterval(() => {
         setTimeout(()=>{el.remove();if(soundOn)playPashi();},820);
       }else{
         requestAnimationFrame(()=>{el.style.left=fr.left+'px';el.style.top=fr.top+'px';});
-        fieldHoldUntil=Date.now()+380;setTimeout(()=>{el.remove();if(soundOn)playPashi();try{render();}catch(e){}},380);
+        fieldHoldUntil=0;try{render();}catch(e){} el.id='placedCard'; document.querySelectorAll('#placedCard').forEach(x=>{if(x!==el)x.remove();}); setTimeout(()=>{if(soundOn)playPashi();},360);
       }
     } else if(soundOn) playPashi();
   }
