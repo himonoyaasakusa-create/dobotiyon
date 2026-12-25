@@ -449,3 +449,7 @@ body.forceLandscape #hand.spread .pcard .pip{font-size:11px!important}
 #hand.spread .pcard .ace{font-size:62cqw!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important}
 #hand.spread .pcard .pip{font-size:30cqw!important}
 #hand.spread .pcard.rank-10 .pip{font-size:26cqw!important}
+.qLayer .pcard .face{inset:12% 16%!important;font-size:30cqw!important;justify-content:space-between!important}
+.qLayer .pcard .idx{font-size:20cqw!important}
+.qLayer .pcard .pip{font-size:27cqw!important}
+.qLayer .pcard .ace{font-size:70cqw!important}
