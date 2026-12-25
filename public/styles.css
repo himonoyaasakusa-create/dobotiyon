@@ -470,3 +470,4 @@ body.forceLandscape #hand.spread .pcard{width:min(110px,calc((100vw - 360px)/var
 #dealLayer .fly{border:2px solid #fff!important}
 #deckBtn{border:4px solid #fff!important}
 @media (orientation:portrait){.fieldWrap{transform:translateY(-24px)!important}}
+@media (orientation:portrait){.fieldWrap{transform:translateY(-14px)!important}}
