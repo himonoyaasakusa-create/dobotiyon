@@ -368,14 +368,14 @@ function renderHand() {
   const qSelected = selected != null && hand[selected] && hand[selected].rank === 'Q' && hand.length > 1;
   // 引いた直後も手札全体を横に並べ、全て見えるようにする
   const myTurnNow = state.phase === 'playing' && state.turnIndex === state.me.seat;
-  handEl.className = ((qSelected || (myTurnNow && state.afterDraw)) ? 'spread' : '') + (hand.length >= 5 ? ' narrow' : '');
+  handEl.className = ((qSelected) ? 'spread' : '') + (hand.length >= 5 ? ' narrow' : '');
   handEl.style.setProperty('--n', Math.max(1, hand.length));
   handEl.innerHTML = '';
   const recommendedIdx = recommend(hand, playable, myTurnNow);
   const sorted = sortHand(hand);
   sorted.forEach(({ c, i }, order) => {
     const el = cardEl(c, { button: true });
-    if (!qSelected && !(myTurnNow && state.afterDraw) && order > 0) {
+    if (!qSelected && order > 0) {
       // 重なり: 4枚以下は2/3、5枚以上は4/5（見える幅1/5にマーク・数字が入る）
       el.style.marginLeft = hand.length >= 5 ? 'calc(var(--card-w) * -0.8)' : 'calc(var(--card-w) * -0.66)';
     }
