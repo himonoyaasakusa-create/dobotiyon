@@ -237,6 +237,7 @@ function render() {
     $('#waitText').textContent = state.players.length < 2 ? '招待リンクを送って、2人以上集まるのを待っています…' : 'ホストの開始を待っています…';
     return;
   }
+  if (state.phase === 'shuffle' || state.phase === 'dealing') document.querySelectorAll('#placedCard').forEach(x=>x.remove());
   if (state.phase === 'dealing' && state.round !== lastRound) { lastRound = state.round; dealAnimation();
     window.__flipUntil = Date.now() + 2550; setTimeout(()=>{ if(!state.field) return; const deck=document.querySelector('#deckBtn'),fc=document.querySelector('#fieldCard'); if(!deck||!fc) return;
       const dr=deck.getBoundingClientRect(),fr=fc.getBoundingClientRect();
