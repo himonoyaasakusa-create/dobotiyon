@@ -439,8 +439,8 @@ setInterval(() => {
         setTimeout(()=>{el.style.transition='all .12s ease-in';el.style.top=fr.top+'px';el.style.transform='scale(1)';},620);
         setTimeout(()=>{el.remove();if(soundOn)playPashi();},820);
       }else{
-        requestAnimationFrame(()=>{el.style.left=(fr.left+fr.width/2-26)+'px';el.style.top=fr.top+'px';});
-        setTimeout(()=>{el.remove();if(soundOn)playPashi();},360);
+        requestAnimationFrame(()=>{el.style.left=fr.left+'px';el.style.top=fr.top+'px';});
+        fieldHoldUntil=Date.now()+380;setTimeout(()=>{el.remove();if(soundOn)playPashi();try{render();}catch(e){}},380);
       }
     } else if(soundOn) playPashi();
   }
