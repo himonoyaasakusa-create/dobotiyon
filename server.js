@@ -325,9 +325,9 @@ function playCard(room, player, cardIdx, opts = {}) {
   const exempt = card.rank === 'Q' && player.hand.length === 0;
   if (!exempt) {
     if (handBefore === 2 && player.hand.length === 1 && !player.reachDeclared) {
-      const n = drawCards(room, player, 1);
-      emit(room, 'voice', '宣言ミス', room.players.indexOf(player));
-      log(room, `${player.name}はリーチ宣言がなかったため山札から${n}枚引きました。`);
+      player.reachDeclared = true;
+      emit(room, 'voice', 'リーチ', room.players.indexOf(player));
+      log(room, `${player.name}がリーチを宣言しました。`);
     }
   }
   if (player.hand.length !== 1) player.reachDeclared = false;
