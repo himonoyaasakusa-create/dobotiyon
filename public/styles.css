@@ -446,3 +446,6 @@ body.forceLandscape #hand.spread .pcard .pip{font-size:11px!important}
 
 #hand.spread .pcard .face{inset:10% 14%!important;font-size:26cqw!important;justify-content:space-between!important}
 #hand.spread .pcard .face>span{line-height:.95!important}
+#hand.spread .pcard .ace{font-size:62cqw!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important}
+#hand.spread .pcard .pip{font-size:30cqw!important}
+#hand.spread .pcard.rank-10 .pip{font-size:26cqw!important}
