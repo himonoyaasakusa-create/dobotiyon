@@ -184,8 +184,8 @@ function dealAnimation() {
     d.style.setProperty('--tx', tx + '%');
     d.style.setProperty('--ty', ty + '%');
     d.style.setProperty('--rot', (Math.random() * 24 - 12) + 'deg');
-    d.style.animationDelay = (i * 90) + 'ms';
-    layer.appendChild(d);
+    d.style.animationDelay = '0ms';
+    setTimeout(()=>layer.appendChild(d), i * 90);
   }
   setTimeout(() => { layer.innerHTML = ''; }, total * 90 + 700);
 }
