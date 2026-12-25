@@ -252,7 +252,7 @@ function render() {
   const pos = ['pos-left', 'pos-top', 'pos-right', 'pos-bottomright'];
   const fk0 = state.field ? state.field.suit + state.field.rank : '';
   if ($('#fieldCard').dataset.k && $('#fieldCard').dataset.k !== fk0 && state.phase === 'playing' && Date.now() > fieldHoldUntil) {
-    fieldHoldUntil = Date.now() + (reachSeat >= 0 ? 1000 : (state.field && state.field.rank === 'Q' ? 1500 : 650));
+    fieldHoldUntil = Date.now() + (reachSeat >= 0 ? 850 : (state.field && state.field.rank === 'Q' ? 1500 : 650));
   }
   const displayTurn = (Date.now() < (window.__drawHoldUntil||0) && state.lastDrawSeat != null) ? state.lastDrawSeat : ((Date.now() < fieldHoldUntil && state.lastPlaySeat != null) ? state.lastPlaySeat : state.turnIndex);
   $('#seats').innerHTML = '';
@@ -272,7 +272,7 @@ function render() {
   $('#fieldCard').style.visibility = (state.phase === 'dealing' || Date.now() < (window.__flipUntil||0)) ? 'hidden' : '';
   if ($('#fieldCard').dataset.k !== fk) {
     if ($('#fieldCard').dataset.k && state.phase === 'playing') {
-      fieldHoldUntil = Math.max(fieldHoldUntil, Date.now() + (reachSeat >= 0 ? 1000 : (state.field && state.field.rank === 'Q' ? 1500 : 650)));
+      fieldHoldUntil = Math.max(fieldHoldUntil, Date.now() + (reachSeat >= 0 ? 850 : (state.field && state.field.rank === 'Q' ? 1500 : 650)));
       const f = state.field;
       setTimeout(() => { $('#fieldCard').dataset.k = fk; $('#fieldCard').innerHTML = ''; if (f) $('#fieldCard').appendChild(cardEl(f)); render(); }, Math.max(360, fieldHoldUntil - Date.now()));
     } else if (Date.now() > fieldHoldUntil) {
@@ -433,11 +433,11 @@ setInterval(() => {
       const sr=seatEl.getBoundingClientRect(),fr=fc.getBoundingClientRect();
       const el=cardEl(state.field);el.style.cssText=`position:fixed;left:${sr.left+sr.width/2-fr.width/2}px;top:${sr.top+sr.height/2-fr.height/2}px;width:${fr.width}px;height:${fr.height}px;z-index:40;pointer-events:none;transition:all .35s ease`;
       document.body.appendChild(el);
-      if(player===reachSeat){reachSeat=-1;fieldHoldUntil=Date.now()+740;
+      if(player===reachSeat){reachSeat=-1;fieldHoldUntil=Date.now()+820;
         el.style.transition='all .6s ease-out';
         requestAnimationFrame(()=>{el.style.left=fr.left+'px';el.style.top=(fr.top-46)+'px';el.style.transform='scale(1.85)';});
         setTimeout(()=>{el.style.transition='all .12s ease-in';el.style.top=fr.top+'px';el.style.transform='scale(1)';},620);
-        setTimeout(()=>{el.remove();if(soundOn)playPashi();},740);
+        setTimeout(()=>{el.remove();if(soundOn)playPashi();},820);
       }else{
         requestAnimationFrame(()=>{el.style.left=(fr.left+fr.width/2-26)+'px';el.style.top=fr.top+'px';});
         setTimeout(()=>{el.remove();if(soundOn)playPashi();},360);
