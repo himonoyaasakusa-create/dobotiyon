@@ -561,9 +561,9 @@ function qMotion(hiddenCard, seat) { document.querySelectorAll('#placedCard').fo
   const [dx, dy, rot] = n === 2 && rel === 1 ? dirs[2] : dirs[Math.min(rel,4)];
   let cx=innerWidth/2,cy=innerHeight/2;const seatEl=rel===0?(document.querySelector('#hand .pcard')||document.querySelector('#mySeat')):document.querySelector('.seat[data-seat="'+((baseSeatOf()+rel)%state.players.length)+'"]');if(seatEl){const r=seatEl.getBoundingClientRect();cx=r.left+r.width/2;cy=r.top+r.height/2;}
   layer.style.cssText = `position:fixed;left:${cx}px;top:${cy}px;width:0;height:0;z-index:20;pointer-events:none;transform:rotate(${rot}deg)`;
-  const mk = (html, z) => { const d = document.createElement('div'); d.innerHTML = html; d.style.cssText = `position:absolute;left:50%;top:50%;width:52px;height:74px;margin:-37px 0 0 -26px;transition:transform .06s;z-index:${z}`; layer.appendChild(d); return d; };
-  const back = mk(hiddenCard ? '' : '<div style="width:100%;height:100%;background:repeating-linear-gradient(45deg,#7f1d1d 0 6px,#991b1b 6px 12px);border:3px solid #fff;border-radius:8px;box-sizing:border-box"></div>', 1); if (hiddenCard) { const el = cardEl(hiddenCard); el.style.width='64px'; el.style.height='92px'; back.appendChild(el); }
-  const q = mk('', 2); const qel = cardEl(state.field); qel.style.width='64px'; qel.style.height='92px'; q.appendChild(qel);
+  const mk = (html, z) => { const d = document.createElement('div'); d.innerHTML = html; d.style.cssText = `position:absolute;left:50%;top:50%;width:88px;height:125px;margin:-62px 0 0 -44px;transition:transform .06s;z-index:${z}`; layer.appendChild(d); return d; };
+  const back = mk(hiddenCard ? '' : '<div style="width:100%;height:100%;background:repeating-linear-gradient(45deg,#7f1d1d 0 6px,#991b1b 6px 12px);border:3px solid #fff;border-radius:8px;box-sizing:border-box"></div>', 1); if (hiddenCard) { const el = cardEl(hiddenCard); el.style.width='88px'; el.style.height='125px'; back.appendChild(el); }
+  const q = mk('', 2); const qel = cardEl(state.field); qel.style.width='88px'; qel.style.height='125px'; q.appendChild(qel);
   document.body.appendChild(layer);
   const move = (qx, bx, fast) => { const tr = fast ? 'transform .06s' : 'transform .18s'; q.style.transition = tr; back.style.transition = tr; q.style.transform = `translateX(${qx}px)`; back.style.transform = `translateX(${bx}px)`; };
   setTimeout(() => { shakaLight(); move(50, -50, true); }, 50);
