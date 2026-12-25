@@ -256,8 +256,11 @@ function render() {
     fieldHoldUntil = Date.now() + (reachSeat >= 0 ? 850 : (state.field && state.field.rank === 'Q' ? 1500 : 650));
   }
   let displayTurn = (Date.now() < (window.__drawHoldUntil||0) && state.lastDrawSeat != null) ? state.lastDrawSeat : ((Date.now() < fieldHoldUntil && state.lastPlaySeat != null) ? state.lastPlaySeat : state.turnIndex);
-  if (window.__shownTurn == null || state.phase !== 'playing') { window.__shownTurn = displayTurn; window.__shownAt = Date.now(); }
-  else if (displayTurn !== window.__shownTurn) { { window.__shownTurn = displayTurn; window.__shownAt = Date.now(); } }
+  if (window.__shownTurn == null || state.phase !== 'playing') { window.__shownTurn = displayTurn; window.__shownAt = Date.now(); window.__prevShown = null; }
+  else if (displayTurn !== window.__shownTurn) {
+    if (displayTurn === window.__prevShown && Date.now() - window.__shownAt < 1600) { displayTurn = window.__shownTurn; }
+    else { window.__prevShown = window.__shownTurn; window.__shownTurn = displayTurn; window.__shownAt = Date.now(); }
+  }
   $('#seats').innerHTML = '';
   for (let k = 1; k < n; k++) {
     const p = state.players[(baseSeat + k) % n];
