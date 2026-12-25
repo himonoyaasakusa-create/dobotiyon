@@ -427,6 +427,8 @@ setInterval(() => {
   if (!state) return;
   const dc = state.discardCount;
   if (dc == null) return;
+  // 上がりの1枚は同じ更新でroundEnd/setEndになるため、置いた時のパシッだけ鳴らす（Q2枚はqMotion側で鳴らす）
+  if (lastDiscard >= 0 && dc > lastDiscard && dc - lastDiscard < 2 && dc > 1 && (state.phase === 'roundEnd' || state.phase === 'setEnd')) { if (soundOn) playPashi(); }
   if (lastDiscard >= 0 && dc > lastDiscard && state.field && dc - lastDiscard < 2 && state.phase === 'playing' && dc > 1) {
     const n=state.players.length;
     const player=state.lastPlaySeat!=null?state.lastPlaySeat:((state.turnIndex-(state.direction||1))%n+n)%n;
@@ -552,7 +554,7 @@ function shakaLight() {
 }
 function baseSeatOf(){return state.me&&state.me.spectator?0:(state.me?state.me.seat:0);}
 function qMotion(hiddenCard, seat) { document.querySelectorAll('#placedCard').forEach(x=>x.remove());
-  const table = document.querySelector('#table'); if (!table || !state.field) return;
+  const table = document.querySelector('#table'); if (!table || !state.field) { if (soundOn) playPashi(); return; }
   const layer = document.createElement('div'); layer.className='qLayer';
   const n = state.players.length, rel = state.me.spectator ? seat : (seat - state.me.seat + n) % n;
   const dirs = [[0,40,0],[-100,0,90],[0,-40,0],[100,0,-90],[100,40,-45]];
@@ -569,7 +571,7 @@ function qMotion(hiddenCard, seat) { document.querySelectorAll('#placedCard').fo
   setTimeout(() => { shakaLight(); move(-50, 50, true); }, 500);
   setTimeout(() => move(0, 0), 700);
   setTimeout(() => { const fc=document.querySelector('#fieldCard'); if(fc){const fr=fc.getBoundingClientRect(); layer.style.transition='all .35s ease'; layer.style.left=(fr.left+fr.width/2)+'px'; layer.style.top=(fr.top+fr.height/2)+'px'; layer.style.transform='rotate(0deg)';} }, 950);
-  setTimeout(() => layer.remove(), 1310);
+  setTimeout(() => { layer.remove(); if (soundOn) playPashi(); }, 1310);
 }
 
 // シャッフルモーション→配る枚数選択
