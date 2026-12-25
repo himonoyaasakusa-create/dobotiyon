@@ -378,6 +378,8 @@ function renderHand() {
         hiddenPick = hiddenPick === i ? null : i; // 隠すカードの選択・変更・取り消し
       } else if (selected != null && hand[selected] && hand[selected].rank !== 'Q' && c.rank === 'Q' && playable.has(i)) {
         hiddenPick = selected; selected = i; // 隠すカードを先に選んでからQ
+      } else if (selected === i && playable.has(i) && state.phase === 'playing' && state.turnIndex === state.me.seat) {
+        document.querySelector('#playBtn').click(); return;
       } else {
         selected = selected === i ? null : i;
         if (!hand[selected] || hand[selected].rank !== 'Q') hiddenPick = null;
@@ -438,10 +440,10 @@ setInterval(() => {
         el.style.transition='all .6s ease-out';
         requestAnimationFrame(()=>{el.style.left=fr.left+'px';el.style.top=(fr.top-46)+'px';el.style.transform='scale(1.85)';});
         setTimeout(()=>{el.style.transition='all .12s ease-in';el.style.top=fr.top+'px';el.style.transform='scale(1)';},620);
-        el.id='placedCard';document.querySelectorAll('#placedCard').forEach(x=>{if(x!==el)x.remove();});setTimeout(()=>{if(soundOn)playPashi();fieldHoldUntil=0;try{render();}catch(e){}},820);
+        el.id='placedCard';document.querySelectorAll('#placedCard').forEach(x=>{if(x!==el)x.remove();});setTimeout(()=>{if(soundOn&&player!==state.me.seat)playPashi();fieldHoldUntil=0;try{render();}catch(e){}},820);
       }else{
         requestAnimationFrame(()=>{el.style.left=fr.left+'px';el.style.top=fr.top+'px';});
-        fieldHoldUntil=0;try{render();}catch(e){} el.id='placedCard'; document.querySelectorAll('#placedCard').forEach(x=>{if(x!==el)x.remove();}); setTimeout(()=>{if(soundOn)playPashi();},360);
+        fieldHoldUntil=0;try{render();}catch(e){} el.id='placedCard'; document.querySelectorAll('#placedCard').forEach(x=>{if(x!==el)x.remove();}); setTimeout(()=>{if(soundOn&&player!==state.me.seat)playPashi();},360);
       }
     } else if(soundOn) playPashi();
   }
@@ -498,7 +500,6 @@ async function playPashi() {
     src.connect(f).connect(g).connect(audioCtx.destination); src.start(t);
   } catch (e) {}
 }
-document.querySelector('#playBtn').addEventListener('click', playPashi);
 // 復帰時の音声再開
 document.addEventListener('visibilitychange', () => { if (!document.hidden) unlockAudio(); });
 document.addEventListener('pointerdown', () => { if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume(); });
