@@ -457,3 +457,5 @@ body.forceLandscape #hand.spread .pcard .pip{font-size:11px!important}
 .qLayer{z-index:60!important}
 @media (orientation:landscape){#hand.spread .pcard{width:min(110px,calc((100vw - 360px)/var(--n,13)))!important}}
 body.forceLandscape #hand.spread .pcard{width:min(110px,calc((100vw - 360px)/var(--n,13)))!important}
+#hand .pcard .pip{font-size:34cqw!important}
+#hand .pcard.rank-9 .pip,#hand .pcard.rank-10 .pip{font-size:27cqw!important}
