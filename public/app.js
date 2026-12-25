@@ -166,7 +166,7 @@ function playEvents() {
       if (ev.text === 'リーチ') reachSeat = ev.seat;
       if (!mine) { if (ev.type === 'dobotiyon' && window.speechSynthesis) speechSynthesis.cancel(); speak(ev.text, ev.seat || 0); }
     }
-    if (ev.type === 'q') { if (ev.text === '2') { qMotion(state.myHiddenCard || null, ev.seat); } else qSound(1); }
+    if (ev.type === 'q') { if (ev.text === '2') { qMotion(state.myHiddenCard || null, ev.seat); } else { document.querySelectorAll('#placedCard').forEach(x=>x.remove()); qSound(1); } }
   }
 }
 
@@ -548,7 +548,7 @@ function shakaLight() {
   } catch (e) {}
 }
 function baseSeatOf(){return state.me&&state.me.spectator?0:(state.me?state.me.seat:0);}
-function qMotion(hiddenCard, seat) {
+function qMotion(hiddenCard, seat) { document.querySelectorAll('#placedCard').forEach(x=>x.remove());
   const table = document.querySelector('#table'); if (!table || !state.field) return;
   const layer = document.createElement('div'); layer.className='qLayer';
   const n = state.players.length, rel = state.me.spectator ? seat : (seat - state.me.seat + n) % n;
