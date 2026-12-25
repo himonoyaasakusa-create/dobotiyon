@@ -301,6 +301,7 @@ function playCard(room, player, cardIdx, opts = {}) {
     hidden = player.hand[opts.hiddenIdx];
     if (!hidden) return '隠すカードがありません';
   }
+  const handBefore = player.hand.length;
   room.effectiveSuitBefore = room.effectiveSuit;
   // 手札から取り除く（大きい添字から）
   const remove = hidden ? [cardIdx, opts.hiddenIdx].sort((a, b) => b - a) : [cardIdx];
@@ -323,7 +324,7 @@ function playCard(room, player, cardIdx, opts = {}) {
   // リーチ宣言の判定（Qで上がる場合は不要）
   const exempt = card.rank === 'Q' && player.hand.length === 0;
   if (!exempt) {
-    if (player.hand.length === 1 && !player.reachDeclared) {
+    if (handBefore === 2 && player.hand.length === 1 && !player.reachDeclared) {
       const n = drawCards(room, player, 1);
       emit(room, 'voice', '宣言ミス', room.players.indexOf(player));
       log(room, `${player.name}はリーチ宣言がなかったため山札から${n}枚引きました。`);
