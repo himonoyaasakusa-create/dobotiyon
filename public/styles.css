@@ -487,3 +487,5 @@ body.forceLandscape .pileWrap,body.forceLandscape .fieldWrap{margin-top:6px!impo
 #hand{padding-top:16px!important}
 #hand .pcard{position:relative;z-index:1}#hand .pcard:last-child{z-index:20}
 
+@media (orientation:landscape){#controls{bottom:8px!important;right:8px!important;z-index:40!important}}
+body.forceLandscape #controls{bottom:8px!important;right:8px!important;z-index:40!important}
