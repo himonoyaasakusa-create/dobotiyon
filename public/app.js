@@ -360,6 +360,7 @@ function renderHand() {
   const hand = state.me.hand;
   const playable = new Set(state.me.playable);
   if (selected != null && !hand[selected]) { selected = null; hiddenPick = null; }
+  if (state.afterDraw && state.turnIndex === state.me.seat && playable.has(hand.length - 1)) selected = hand.length - 1;
   const qSelected = selected != null && hand[selected] && hand[selected].rank === 'Q' && hand.length > 1;
   // 引いた直後も手札全体を横に並べ、全て見えるようにする
   const myTurnNow = state.phase === 'playing' && state.turnIndex === state.me.seat;
