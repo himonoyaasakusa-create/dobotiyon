@@ -244,12 +244,12 @@ function render() {
   if (state.phase === 'dealing' && state.round !== lastRound) { lastRound = state.round; dealAnimation();
     window.__flippedRound=state.round; window.__flipUntil = Date.now() + 3750; setTimeout(()=>{ if(!state.field) return; const deck=document.querySelector('#deckBtn'),fc=document.querySelector('#fieldCard'); if(!deck||!fc) return;
       const dr=deck.getBoundingClientRect(),fr=fc.getBoundingClientRect();
-      const el=document.createElement('div'); el.style.cssText=`position:fixed;left:${dr.left}px;top:${fr.top}px;width:${fr.width}px;height:${fr.height}px;z-index:40;pointer-events:none;transform-style:preserve-3d;will-change:transform;transition:transform 1.8s linear`;
+      const el=document.createElement('div'); el.style.cssText=`position:fixed;left:${dr.left}px;top:${fr.top}px;width:${fr.width}px;height:${fr.height}px;z-index:40;pointer-events:none;transform-style:preserve-3d;will-change:transform`;
       const bk=document.createElement('div'); bk.className='fly'; bk.style.cssText='position:absolute;inset:0;backface-visibility:hidden;border-radius:6px';
       const fcEl=cardEl(state.field); fcEl.style.cssText='position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;transform:rotateY(180deg)';
       el.appendChild(bk); el.appendChild(fcEl);
       document.body.appendChild(el);
-      requestAnimationFrame(()=>{el.style.transform='translate('+(fr.left-dr.left)+'px,0px) rotateY(180deg)';});
+      el.animate([{transform:'translate(0px,0px) rotateY(0deg)'},{transform:'translate('+(fr.left-dr.left)+'px,0px) rotateY(180deg)'}],{duration:1800,easing:'linear',fill:'forwards'});
       setTimeout(()=>{el.remove(); window.__flipUntil=0; const fc2=document.querySelector('#fieldCard'); if(fc2) fc2.style.visibility='';},1850);
     }, 1800);
   }
