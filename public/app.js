@@ -597,12 +597,25 @@ setInterval(() => {
     const table = document.querySelector('#table'); if (!table) return;
     const layer = document.createElement('div');
     layer.style.cssText = 'position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(11,90,56,.55)';
-    layer.innerHTML = '<div style="position:relative;width:160px;height:110px">' +
-      [0,1,2,3,4,5].map(i => `<div class="shuf" style="position:absolute;left:${i*14}px;top:0;width:64px;height:92px;background:repeating-linear-gradient(45deg,#7f1d1d 0 6px,#991b1b 6px 12px);border:3px solid #fff;border-radius:8px;transition:transform .18s"></div>`).join('') +
+    const _cb='position:absolute;left:0;top:0;width:64px;height:92px;background:repeating-linear-gradient(45deg,#7f1d1d 0 6px,#991b1b 6px 12px);border:3px solid #fff;border-radius:8px;box-shadow:0 2px 5px rgba(0,0,0,.35)';
+    layer.innerHTML = '<div id="shufPile" style="position:relative;width:64px;height:92px">' +
+      '<div style="'+_cb+';transform:translate(-4px,6px);z-index:1"></div>' +
+      [0,1,2,3,4,5,6].map(i=>'<div class="shufM" style="'+_cb+';z-index:2;opacity:0"></div>').join('') +
+      '<div style="'+_cb+';transform:translate(4px,-6px);z-index:3"></div>' +
       '</div><div style="color:#fff;font-weight:800;font-size:20px">シャッフル中…</div><div id="dealPick" style="display:none;gap:12px"></div>';
     document.body.appendChild(layer);
-    const cards = layer.querySelectorAll('.shuf'); let k = 0;
-    const iv = setInterval(() => { if (k % 2 === 0) shakaLight(); cards.forEach((c,i)=>{ c.style.transition='transform .12s'; c.style.transform = k % 2 ? '' : `translateX(${i<3?-56:56}px)`; }); if (++k > 12) { clearInterval(iv); cards.forEach(c=>c.style.transform=''); showPick(); } }, 130);
+    const pile=layer.querySelector('#shufPile');
+    pile.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)',offset:.5},{transform:'translateX(0)'}],{duration:340,iterations:7,easing:'linear'});
+    layer.querySelectorAll('.shufM').forEach((c,i)=>{
+      c.animate([
+        {transform:'translate(0,0)',opacity:1,zIndex:2,offset:0},
+        {transform:'translate(86px,0)',opacity:1,zIndex:2,offset:.2},
+        {transform:'translate(86px,-8px)',opacity:1,zIndex:4,offset:.21},
+        {transform:'translate(4px,-12px)',opacity:1,zIndex:4,offset:1}
+      ],{duration:320,delay:i*340,easing:'linear',fill:'forwards'});
+    });
+    let _sk=0; const _siv=setInterval(()=>{ shakaLight(); if(++_sk>=7) clearInterval(_siv); },340);
+    setTimeout(showPick,2450);
     function showPick() {
       const box = layer.querySelector('#dealPick'); box.style.display = 'flex';
       const mine = state.me && (state.me.seat === state.dealerIndex || state.me.id === state.hostId);
