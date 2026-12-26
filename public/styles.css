@@ -489,3 +489,6 @@ body.forceLandscape .pileWrap,body.forceLandscape .fieldWrap{margin-top:6px!impo
 
 @media (orientation:landscape){#controls{bottom:8px!important;right:8px!important;z-index:40!important}}
 body.forceLandscape #controls{bottom:8px!important;right:8px!important;z-index:40!important}
+@media (orientation:landscape){#controls{position:fixed!important;right:8px!important;bottom:8px!important;width:176px!important;max-width:42vw!important;z-index:60!important}#controls button{font-size:16px!important;padding:8px 6px!important;min-height:0!important;white-space:nowrap!important}}
+body.forceLandscape #controls{position:fixed!important;right:8px!important;bottom:8px!important;width:176px!important;max-width:42vw!important;z-index:60!important}
+body.forceLandscape #controls button{font-size:16px!important;padding:8px 6px!important;min-height:0!important;white-space:nowrap!important}
