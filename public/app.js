@@ -375,7 +375,7 @@ function renderHand() {
       // 重なり: 4枚以下は2/3、5枚以上は4/5（見える幅1/5にマーク・数字が入る）
       el.style.marginLeft = hand.length >= 5 ? 'calc(var(--card-w) * -0.8)' : 'calc(var(--card-w) * -0.66)';
     }
-    if ((state.afterDraw || Date.now() < (window.__drawnUntil||0)) && order === sorted.length - 1 && sorted.length > 1) { el.style.marginLeft = '6px'; if(!window.__riseDone){window.__riseDone=1;el.style.visibility='hidden';setTimeout(()=>{el.style.visibility='visible';el.animate([{transform:'translateY(105%)'},{transform:'translateY(0)'}],{duration:650,easing:'ease',fill:'both'});},450);} }
+    if ((state.afterDraw || Date.now() < (window.__drawnUntil||0)) && order === sorted.length - 1 && sorted.length > 1) { el.style.marginLeft = '6px'; if(!window.__riseDone){window.__riseDone=1;el.style.visibility='hidden';el.style.transform='translateY(105%)';setTimeout(()=>{el.style.visibility='visible';el.animate([{transform:'translateY(105%)'},{transform:'translateY(0)'}],{duration:650,easing:'ease',fill:'both'});},450);} }
     if (playable.has(i)) el.classList.add('playable');
     if (i === recommendedIdx) el.classList.add('recommended');
     if (i === selected) el.classList.add('selected');
