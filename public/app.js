@@ -261,7 +261,7 @@ function render() {
   if ($('#fieldCard').dataset.k && $('#fieldCard').dataset.k !== fk0 && state.phase === 'playing' && Date.now() > fieldHoldUntil) {
     fieldHoldUntil = Date.now() + (reachSeat >= 0 ? 850 : (state.field && state.field.rank === 'Q' ? 1500 : 650));
   }
-  let displayTurn = (Date.now() < (window.__drawHoldUntil||0) && state.lastDrawSeat != null) ? state.lastDrawSeat : ((Date.now() < fieldHoldUntil && state.lastPlaySeat != null) ? state.lastPlaySeat : state.turnIndex);
+  let displayTurn = (Date.now() < (window.__drawHoldUntil||0) && state.lastDrawSeat != null && state.afterDraw) ? state.lastDrawSeat : ((Date.now() < fieldHoldUntil && state.lastPlaySeat != null) ? state.lastPlaySeat : state.turnIndex);
   $('#seats').innerHTML = '';
   for (let k = 1; k < n; k++) {
     const p = state.players[(baseSeat + k) % n];
