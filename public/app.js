@@ -452,7 +452,7 @@ setInterval(() => {
         el.id='placedCard';document.querySelectorAll('#placedCard').forEach(x=>{if(x!==el)x.remove();});setTimeout(()=>{if(soundOn)playPashi();fieldHoldUntil=0;try{render();}catch(e){}},820);
       }else{
         requestAnimationFrame(()=>{el.style.left=fr.left+'px';el.style.top=fr.top+'px';});
-        fieldHoldUntil=0;try{render();}catch(e){} el.id='placedCard'; document.querySelectorAll('#placedCard').forEach(x=>{if(x!==el)x.remove();}); setTimeout(()=>{if(soundOn)playPashi();},360);
+        fieldHoldUntil=0;try{render();}catch(e){} el.id='placedCard'; document.querySelectorAll('#placedCard').forEach(x=>{if(x!==el)x.remove();}); setTimeout(()=>{if(soundOn)playPashi();el.remove();try{render();}catch(e){}},360);
       }
     } else if(soundOn) playPashi();
   }
