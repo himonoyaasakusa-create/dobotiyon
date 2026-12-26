@@ -369,6 +369,7 @@ function renderHand() {
   const myTurnNow = state.phase === 'playing' && state.turnIndex === state.me.seat;
   handEl.className = ((qSelected) ? 'spread' : '') + (hand.length >= 5 ? ' narrow' : '');
   handEl.style.setProperty('--n', Math.max(1, hand.length));
+  {const _dcnt=(state.afterDraw||Date.now()<(window.__drawnUntil||0))?Math.min(hand.length,window.__drawnCount||1):0;handEl.style.transform=(_dcnt&&hand.length>1)?'translateX(calc(var(--card-w) * '+(hand.length>=5?'-0.15':'-0.08')+'))':'';}
   handEl.innerHTML = '';
   const recommendedIdx = recommend(hand, playable, myTurnNow);
   const sorted = sortHand(hand);
