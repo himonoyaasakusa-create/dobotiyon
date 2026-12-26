@@ -23,7 +23,7 @@ function saveSession() {
 function connect() {
   if (source) source.close();
   source = new EventSource(`/api/events?code=${encodeURIComponent(code)}&token=${encodeURIComponent(token)}`);
-  source.onmessage = (e) => { const ns=JSON.parse(e.data); if(state&&ns.me&&state.me&&ns.me.hand&&state.me.hand&&ns.me.hand.length<state.me.hand.length){window.__drawnUntil=0;window.__drawnCount=1;} if(state&&ns.deckCount<state.deckCount&&ns.lastDrawSeat===ns.me.seat){const _dc=state.deckCount-ns.deckCount;window.__drawnCount=_dc;window.__drawnUntil=Date.now()+1800+120*(_dc-1);window.__riseDone=0;window.__riseAt=Date.now()+375+120*(_dc-1);setTimeout(()=>{try{render();}catch(e){}},395+120*(_dc-1));window.__drawHoldUntil=Date.now()+2150+120*(_dc-1);} else if(state&&ns.deckCount<state.deckCount&&ns.lastDrawSeat!=null){window.__drawHoldUntil=Date.now()+1600;} state=ns; render(); };
+  source.onmessage = (e) => { const ns=JSON.parse(e.data); if(state&&ns.me&&state.me&&ns.me.hand&&state.me.hand&&ns.me.hand.length<state.me.hand.length){window.__drawnUntil=0;window.__drawnCount=1;} if(state&&ns.deckCount<state.deckCount&&ns.lastDrawSeat===ns.me.seat){const _dc=state.deckCount-ns.deckCount;window.__drawnCount=_dc;window.__drawnUntil=Date.now()+1800+120*(_dc-1);window.__riseDone=0;window.__riseAt=Date.now()+375+120*(_dc-1);setTimeout(()=>{try{render();}catch(e){}},395+120*(_dc-1));window.__drawHoldUntil=Date.now()+2150+120*(_dc-1);} else if(state&&ns.deckCount<state.deckCount&&ns.lastDrawSeat!=null&&Date.now()>(window.__drawHoldUntil||0)){window.__drawHoldUntil=Date.now()+1600;} state=ns; render(); };
   source.onerror = () => { $('#status').textContent = '接続が切れました。再接続を試みています…（切断中はCPUが代行します）'; };
 }
 async function enter(data) {
@@ -602,7 +602,7 @@ setInterval(() => {
       '</div><div style="color:#fff;font-weight:800;font-size:20px">シャッフル中…</div><div id="dealPick" style="display:none;gap:12px"></div>';
     document.body.appendChild(layer);
     const cards = layer.querySelectorAll('.shuf'); let k = 0;
-    const iv = setInterval(() => { if (k % 2 === 0) shakaLight(); cards.forEach((c,i)=>{ c.style.transition='transform .12s'; c.style.transform = k % 2 ? '' : `translateX(${i<3?-70:70}px)`; }); if (++k > 20) { clearInterval(iv); cards.forEach(c=>c.style.transform=''); showPick(); } }, 130);
+    const iv = setInterval(() => { if (k % 2 === 0) shakaLight(); cards.forEach((c,i)=>{ c.style.transition='transform .12s'; c.style.transform = k % 2 ? '' : `translateX(${i<3?-56:56}px)`; }); if (++k > 12) { clearInterval(iv); cards.forEach(c=>c.style.transform=''); showPick(); } }, 130);
     function showPick() {
       const box = layer.querySelector('#dealPick'); box.style.display = 'flex';
       const mine = state.me && (state.me.seat === state.dealerIndex || state.me.id === state.hostId);
