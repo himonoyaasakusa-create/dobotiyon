@@ -23,7 +23,7 @@ function saveSession() {
 function connect() {
   if (source) source.close();
   source = new EventSource(`/api/events?code=${encodeURIComponent(code)}&token=${encodeURIComponent(token)}`);
-  source.onmessage = (e) => { const ns=JSON.parse(e.data); if(state&&ns.deckCount<state.deckCount&&ns.lastDrawSeat===ns.me.seat){const _dc=state.deckCount-ns.deckCount;window.__drawnCount=_dc;window.__drawnUntil=Date.now()+1800+120*(_dc-1);window.__riseDone=0;window.__riseAt=Date.now()+500+120*(_dc-1);setTimeout(()=>{try{render();}catch(e){}},520+120*(_dc-1));window.__drawHoldUntil=Date.now()+1800+120*(_dc-1);} state=ns; render(); };
+  source.onmessage = (e) => { const ns=JSON.parse(e.data); if(state&&ns.me&&state.me&&ns.me.hand&&state.me.hand&&ns.me.hand.length<state.me.hand.length){window.__drawnUntil=0;window.__drawnCount=1;} if(state&&ns.deckCount<state.deckCount&&ns.lastDrawSeat===ns.me.seat){const _dc=state.deckCount-ns.deckCount;window.__drawnCount=_dc;window.__drawnUntil=Date.now()+1800+120*(_dc-1);window.__riseDone=0;window.__riseAt=Date.now()+500+120*(_dc-1);setTimeout(()=>{try{render();}catch(e){}},520+120*(_dc-1));window.__drawHoldUntil=Date.now()+1800+120*(_dc-1);} state=ns; render(); };
   source.onerror = () => { $('#status').textContent = '接続が切れました。再接続を試みています…（切断中はCPUが代行します）'; };
 }
 async function enter(data) {
@@ -55,6 +55,7 @@ $('#copyBtn').onclick = async () => {
   catch (_) { $('#inviteLink').select(); document.execCommand('copy'); }
 };
 async function act(body) {
+  if (body.action === 'play' || body.action === 'pass') { window.__drawnUntil = 0; window.__drawnCount = 1; }
   try { await post('/api/action', { code, token, ...body }); }
   catch (e) { $('#status').textContent = e.message; }
 }
