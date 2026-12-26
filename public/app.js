@@ -530,8 +530,13 @@ let nextCount = null;
 setInterval(() => { try { const b = document.querySelector('#nextBtn'); const vis = b && b.offsetParent !== null && state && state.phase === 'roundEnd'; if (!vis) { nextCount = null; return; } if (nextCount === null) nextCount = 19; if (nextCount > 19) { b.textContent = '次へ'; return; } b.textContent = '次へ（' + nextCount + '）'; if (nextCount <= 0) { nextCount = 999; b.click(); } else nextCount--; } catch (e) {} }, 1000);
 
 let tiltOn=false;
-function setForce(v){document.body.classList.toggle('forceLandscape',v)}
+function setForce(v){document.body.classList.toggle('forceLandscape',!!v&&window.innerHeight>=window.innerWidth)}
 window.addEventListener('deviceorientation',e=>{if(e.gamma==null)return;const g=Math.abs(e.gamma);if(g>50&&!tiltOn){tiltOn=true;setForce(true)}else if(g<25&&tiltOn){tiltOn=false;setForce(false)}});
+let _rzT=null;
+function onOrient(){if(window.innerWidth>window.innerHeight)document.body.classList.remove('forceLandscape');else if(tiltOn)setForce(true);clearTimeout(_rzT);_rzT=setTimeout(()=>{try{if(code&&token&&(!source||source.readyState===2))connect();if(state)render();}catch(e){}},250);}
+window.addEventListener('resize',onOrient);
+window.addEventListener('orientationchange',onOrient);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)onOrient();});
 document.addEventListener('pointerdown',async()=>{try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch(e){}},{once:true});
 
 // 30秒放置で5秒カウントダウン後にCPU代行
