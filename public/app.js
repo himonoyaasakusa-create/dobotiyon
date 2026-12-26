@@ -373,7 +373,7 @@ function renderHand() {
     const el = cardEl(c, { button: true });
     if (!qSelected && order > 0) {
       // 重なり: 4枚以下は2/3、5枚以上は4/5（見える幅1/5にマーク・数字が入る）
-      el.style.marginLeft = hand.length >= 5 ? 'calc(var(--card-w) * -0.66)' : 'calc(var(--card-w) * -0.5)';
+      el.style.marginLeft = hand.length >= 5 ? 'calc(var(--card-w) * -0.5)' : 'calc(var(--card-w) * -0.34)';
     }
     if ((state.afterDraw || Date.now() < (window.__drawnUntil||0)) && order === sorted.length - 1 && sorted.length > 1) { el.style.marginLeft = '6px'; if(Date.now()<(window.__riseAt||0)){el.style.visibility='hidden';}else if(window.__riseDone!==2){window.__riseDone=2;el.animate([{transform:'translateY(105%)'},{transform:'translateY(0)'}],{duration:650,easing:'ease',fill:'both'});} }
     if (playable.has(i)) el.classList.add('playable');
