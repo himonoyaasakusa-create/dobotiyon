@@ -480,3 +480,4 @@ body.forceLandscape #hand.spread .pcard{width:min(110px,calc((100vw - 360px)/var
 @media (orientation:landscape){#table{align-items:flex-start!important}.pileWrap,.fieldWrap{margin-top:6px!important}}
 body.forceLandscape #table{align-items:flex-start!important}
 body.forceLandscape .pileWrap,body.forceLandscape .fieldWrap{margin-top:6px!important}
+@media (orientation:portrait){#table{align-items:center!important}.pileWrap,.fieldWrap{margin-top:0!important}}@media (orientation:landscape){#table{align-items:center!important}.pileWrap,.fieldWrap{margin-top:0!important}}body.forceLandscape #table{align-items:center!important}body.forceLandscape .pileWrap,body.forceLandscape .fieldWrap{margin-top:0!important}
