@@ -23,7 +23,7 @@ function saveSession() {
 function connect() {
   if (source) source.close();
   source = new EventSource(`/api/events?code=${encodeURIComponent(code)}&token=${encodeURIComponent(token)}`);
-  source.onmessage = (e) => { state = JSON.parse(e.data); render(); };
+  source.onmessage = (e) => { const ns=JSON.parse(e.data); if(state&&ns.deckCount<state.deckCount&&ns.lastDrawSeat===ns.me.seat){window.__drawnUntil=Date.now()+1800;window.__riseDone=0;window.__riseAt=Date.now()+450;window.__drawHoldUntil=Date.now()+1800;} state=ns; render(); };
   source.onerror = () => { $('#status').textContent = '接続が切れました。再接続を試みています…（切断中はCPUが代行します）'; };
 }
 async function enter(data) {
