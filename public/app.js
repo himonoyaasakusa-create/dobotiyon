@@ -605,17 +605,17 @@ setInterval(() => {
       '</div><div style="color:#fff;font-weight:800;font-size:20px">シャッフル中…</div><div id="dealPick" style="display:none;gap:12px"></div>';
     document.body.appendChild(layer);
     const pile=layer.querySelector('#shufPile');
-    pile.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)',offset:.5},{transform:'translateX(0)'}],{duration:340,iterations:7,easing:'linear'});
+    pile.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)',offset:.5},{transform:'translateX(0)'}],{duration:260,iterations:7,easing:'linear'});
     layer.querySelectorAll('.shufM').forEach((c,i)=>{
       c.animate([
         {transform:'translate(0,0)',opacity:1,zIndex:2,offset:0},
         {transform:'translate(86px,0)',opacity:1,zIndex:2,offset:.2},
         {transform:'translate(86px,-8px)',opacity:1,zIndex:4,offset:.21},
         {transform:'translate(4px,-12px)',opacity:1,zIndex:4,offset:1}
-      ],{duration:320,delay:i*340,easing:'linear',fill:'forwards'});
+      ],{duration:245,delay:i*260,easing:'linear',fill:'forwards'});
     });
-    let _sk=0; const _siv=setInterval(()=>{ shakaLight(); if(++_sk>=7) clearInterval(_siv); },340);
-    setTimeout(showPick,2450);
+    let _sk=0; const _siv=setInterval(()=>{ shakaLight(); if(++_sk>=7) clearInterval(_siv); },260);
+    setTimeout(showPick,1900);
     function showPick() {
       const box = layer.querySelector('#dealPick'); box.style.display = 'flex';
       const mine = state.me && (state.me.seat === state.dealerIndex || state.me.id === state.hostId);
