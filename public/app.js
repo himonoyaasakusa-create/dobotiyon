@@ -132,6 +132,7 @@ const sortHand = (hand) => { const arr = hand.map((c, i) => ({ c, i }));
     || 'AKQJ1098765432'.indexOf(a.c.rank) - 'AKQJ1098765432'.indexOf(b.c.rank));
   if (last) arr.push(last);
   return arr; };
+function swapFieldNow(f){window.__fieldTok=(window.__fieldTok||0)+1;const fc=document.querySelector('#fieldCard');if(!fc)return;fc.dataset.k=f?f.suit+f.rank:'';fc.innerHTML='';if(f)fc.appendChild(cardEl(f));}
 
 /* ---------- 音声（候補: Web Speech API + WebAudio合成） ---------- */
 let audioCtx = null;
@@ -280,8 +281,8 @@ function render() {
   if ($('#fieldCard').dataset.k !== fk) {
     if ($('#fieldCard').dataset.k && state.phase === 'playing') {
       fieldHoldUntil = Math.max(fieldHoldUntil, Date.now() + (reachSeat >= 0 ? 850 : (state.field && state.field.rank === 'Q' ? 1500 : 650)));
-      const f = state.field;
-      setTimeout(() => { $('#fieldCard').dataset.k = fk; $('#fieldCard').innerHTML = ''; if (f) $('#fieldCard').appendChild(cardEl(f)); render(); }, Math.max(360, fieldHoldUntil - Date.now()));
+      const f = state.field; const _tok=(window.__fieldTok=(window.__fieldTok||0)+1);
+      setTimeout(() => { if(window.__fieldTok!==_tok) return; swapFieldNow(f); render(); }, Math.max(360, fieldHoldUntil - Date.now()));
     } else if (Date.now() > fieldHoldUntil) {
       $('#fieldCard').dataset.k = fk; $('#fieldCard').innerHTML = ''; if (state.field) $('#fieldCard').appendChild(cardEl(state.field));
     }
@@ -449,10 +450,10 @@ setInterval(() => {
         el.style.transition='all .6s ease-out';
         requestAnimationFrame(()=>{el.style.left=fr.left+'px';el.style.top=(fr.top-46)+'px';el.style.transform='scale(1.85)';});
         setTimeout(()=>{el.style.transition='all .12s ease-in';el.style.top=fr.top+'px';el.style.transform='scale(1)';},620);
-        el.id='placedCard';document.querySelectorAll('#placedCard').forEach(x=>{if(x!==el)x.remove();});setTimeout(()=>{if(soundOn)playPashi();fieldHoldUntil=0;try{render();}catch(e){}},820);
+        el.id='placedCard';document.querySelectorAll('#placedCard').forEach(x=>{if(x!==el)x.remove();});{const _f=state.field;setTimeout(()=>{swapFieldNow(_f);if(soundOn)playPashi();el.remove();fieldHoldUntil=0;try{render();}catch(e){}},820);}
       }else{
         requestAnimationFrame(()=>{el.style.left=fr.left+'px';el.style.top=fr.top+'px';});
-        fieldHoldUntil=0;try{render();}catch(e){} el.id='placedCard'; document.querySelectorAll('#placedCard').forEach(x=>{if(x!==el)x.remove();}); setTimeout(()=>{if(soundOn)playPashi();el.remove();},360);
+        fieldHoldUntil=Date.now()+360; el.id='placedCard'; document.querySelectorAll('#placedCard').forEach(x=>{if(x!==el)x.remove();}); {const _f=state.field;setTimeout(()=>{swapFieldNow(_f);if(soundOn)playPashi();el.remove();fieldHoldUntil=0;try{render();}catch(e){}},360);}
       }
     } else if(soundOn) playPashi();
   }
@@ -577,7 +578,7 @@ function qMotion(hiddenCard, seat) { document.querySelectorAll('#placedCard').fo
   setTimeout(() => { shakaLight(); move(-50, 50, true); }, 500);
   setTimeout(() => move(0, 0), 700);
   setTimeout(() => { const fc=document.querySelector('#fieldCard'); if(fc){const fr=fc.getBoundingClientRect(); layer.style.transition='all .35s ease'; layer.style.left=(fr.left+fr.width/2)+'px'; layer.style.top=(fr.top+fr.height/2)+'px'; layer.style.transform='rotate(0deg)';} }, 950);
-  setTimeout(() => { layer.remove(); if (soundOn) playPashi(); }, 1450);
+  {const _qf=state.field;setTimeout(() => { swapFieldNow(_qf); layer.remove(); if (soundOn) playPashi(); fieldHoldUntil=0; try{render();}catch(e){} }, 1450);}
 }
 
 // シャッフルモーション→配る枚数選択
