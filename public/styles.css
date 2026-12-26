@@ -482,3 +482,4 @@ body.forceLandscape #table{align-items:flex-start!important}
 body.forceLandscape .pileWrap,body.forceLandscape .fieldWrap{margin-top:6px!important}
 @media (orientation:portrait){#table{align-items:center!important}.pileWrap,.fieldWrap{margin-top:0!important}}@media (orientation:landscape){#table{align-items:center!important}.pileWrap,.fieldWrap{margin-top:0!important}}body.forceLandscape #table{align-items:center!important}body.forceLandscape .pileWrap,body.forceLandscape .fieldWrap{margin-top:0!important}
 #hand{position:relative;z-index:10}#hand .pcard:last-child{position:relative;z-index:20}
+.seat,#mySeat,#hand{transition:none!important}
