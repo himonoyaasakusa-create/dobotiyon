@@ -252,7 +252,7 @@ function render() {
       const fcEl=cardEl(state.field); fcEl.style.cssText='position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;transform:rotateY(180deg)';
       el.appendChild(bk); el.appendChild(fcEl);
       document.body.appendChild(el);
-      el.animate([{transform:'translate(0px,0px) rotateY(0deg)'},{transform:'translate('+(fr.left-dr.left)+'px,0px) rotateY(180deg)'}],{duration:1800,easing:'linear',fill:'forwards'});
+      {const _dx=fr.left-dr.left,_t0=performance.now();const _step=()=>{const t=Math.min(1,(performance.now()-_t0)/1800);const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;el.style.transform='translate('+(_dx*e)+'px,0px) rotateY('+(180*e)+'deg)';if(t<1)requestAnimationFrame(_step);};requestAnimationFrame(_step);}
       setTimeout(()=>{if(state.field)swapFieldNow(state.field); const fc2=document.querySelector('#fieldCard'); if(fc2) fc2.style.visibility=''; el.remove(); window.__flipUntil=0;},1800);
     }, 1800);
   }
