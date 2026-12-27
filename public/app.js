@@ -328,7 +328,7 @@ function render() {
   $('#status').textContent =
     state.phase === 'dealing' ? 'トランプを配っています…' :
     roundOver ? (state.phase === 'setEnd' ? 'セット終了。勝った人は+100ポイントです。' : '回が終了しました。') :
-    myTurn ? (state.pendingDraw > 0 ? `ドロー2を受けています（累計${state.pendingDraw}枚）。2を重ねるか引いてください。`
+    (myTurn && displayTurn === state.me.seat) ? (state.pendingDraw > 0 ? `ドロー2を受けています（累計${state.pendingDraw}枚）。2を重ねるか引いてください。`
       : state.afterDraw ? '引いたカードも他の出せるカードも出せます。出さない場合は「出さない」を押してください。'
       : 'あなたの番です。') :
     `${turnName}の番です${state.players[displayTurn] && state.players[displayTurn].cpu ? '（CPU代行中）' : ''}`;
