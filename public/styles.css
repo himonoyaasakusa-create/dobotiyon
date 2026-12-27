@@ -492,3 +492,6 @@ body.forceLandscape #controls{bottom:8px!important;right:8px!important;z-index:4
 @media (orientation:landscape){#controls{position:fixed!important;right:8px!important;bottom:8px!important;width:176px!important;max-width:42vw!important;z-index:60!important}#controls button{font-size:16px!important;padding:8px 6px!important;min-height:0!important;white-space:nowrap!important}}
 body.forceLandscape #controls{position:fixed!important;right:8px!important;bottom:8px!important;width:176px!important;max-width:42vw!important;z-index:60!important}
 body.forceLandscape #controls button{font-size:16px!important;padding:8px 6px!important;min-height:0!important;white-space:nowrap!important}
+#hand .pcard.rank-4 .pip,#hand .pcard.rank-5 .pip,#hand .pcard.rank-6 .pip{font-size:28cqw!important}
+#hand .pcard.rank-4 .pip:nth-child(3),#hand .pcard.rank-4 .pip:nth-child(4){top:21%!important}
+#hand .pcard.rank-4 .pip:nth-child(5),#hand .pcard.rank-4 .pip:nth-child(6){top:79%!important}
