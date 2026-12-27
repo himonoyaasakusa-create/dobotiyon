@@ -380,7 +380,7 @@ function renderHand() {
       // 重なり: 4枚以下は2/3、5枚以上は4/5（見える幅1/5にマーク・数字が入る）
       el.style.marginLeft = hand.length >= 5 ? 'calc(var(--card-w) * -0.8)' : 'calc(var(--card-w) * -0.66)';
     }
-    {const _cnt=((state.afterDraw&&state.turnIndex===state.me.seat)||Date.now()<(window.__drawnUntil||0))?Math.min(sorted.length,window.__drawnCount||1):0;if(_cnt&&order>=sorted.length-_cnt&&sorted.length>1){if(order===sorted.length-1)el.style.marginLeft='calc(var(--card-w) * -0.5)';el.style.transform='translateY('+(i===selected?'-2px':'10px')+')';const _ra=(window.__riseAt||0)-120*(_cnt-1-(order-(sorted.length-_cnt)));if(Date.now()<_ra+850)el.style.visibility='hidden';}}
+    {const _cnt=((state.afterDraw&&state.turnIndex===state.me.seat)||Date.now()<(window.__drawnUntil||0))?Math.min(sorted.length,window.__drawnCount||1):0;if(_cnt&&order>=sorted.length-_cnt&&sorted.length>1){if(order===sorted.length-1)el.style.marginLeft='calc(var(--card-w) * -0.5)';el.style.transform='translateY('+(i===selected?'-2px':'10px')+')';const _ra=(window.__riseAt||0)-120*(_cnt-1-(order-(sorted.length-_cnt)));if(document.querySelector('.drawClone')||Date.now()<_ra+850)el.style.visibility='hidden';}}
     if (playable.has(i)) el.classList.add('playable');
     if (i === recommendedIdx) el.classList.add('recommended');
     if (i === selected) el.classList.add('selected');
