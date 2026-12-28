@@ -572,7 +572,7 @@ function qMotion(hiddenCard, seat) { document.querySelectorAll('#placedCard').fo
   const table = document.querySelector('#table'); if (!table || !state.field) { if (soundOn) playPashi(); return; }
   const layer = document.createElement('div'); layer.className='qLayer';
   const n = state.players.length, rel = state.me.spectator ? seat : (seat - state.me.seat + n) % n;
-  const dirs = [[0,40,0],[-100,0,90],[0,-40,0],[100,0,-90],[100,40,-45]];
+  const dirs = [[0,40,0],[-100,0,-90],[0,-40,0],[100,0,90],[100,40,45]];
   const [dx, dy, rot] = n === 2 && rel === 1 ? dirs[2] : dirs[Math.min(rel,4)];
   let cx=innerWidth/2,cy=innerHeight/2;const seatEl=rel===0?(document.querySelector('#hand .pcard')||document.querySelector('#mySeat')):document.querySelector('.seat[data-seat="'+((baseSeatOf()+rel)%state.players.length)+'"]');if(seatEl){const r=seatEl.getBoundingClientRect();cx=r.left+r.width/2;cy=r.top+r.height/2;}
   layer.style.cssText = `position:fixed;left:${cx}px;top:${cy}px;width:0;height:0;z-index:20;pointer-events:none;transform:rotate(${rot}deg)`;
