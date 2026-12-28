@@ -307,7 +307,7 @@ function playCard(room, player, cardIdx, opts = {}) {
   const remove = hidden ? [cardIdx, opts.hiddenIdx].sort((a, b) => b - a) : [cardIdx];
   for (const i of remove) player.hand.splice(i, 1);
   room.field = card;
-  if (card.rank !== '7') room.effectiveSuit = card.suit;
+  if (card.rank !== '7' || player.hand.length === 0) room.effectiveSuit = card.suit;
   room.discardCount += hidden ? 2 : 1;
   room.lastPlaySeat = room.players.indexOf(player);
   room.usedSpecials = room.usedSpecials || [];
