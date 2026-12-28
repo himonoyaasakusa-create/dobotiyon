@@ -247,12 +247,12 @@ function render() {
   if (state.phase === 'shuffle' || state.phase === 'dealing') document.querySelectorAll('#placedCard').forEach(x=>x.remove());
   if (state.phase === 'dealing' && state.round !== lastRound) { lastRound = state.round; dealAnimation();
     window.__flippedRound=state.round; window.__flipUntil = Date.now() + 3750; setTimeout(()=>{ if(!state.field) return; const deck=document.querySelector('#deckBtn'),fc=document.querySelector('#fieldCard'); if(!deck||!fc) return;
-      const dr={left:deck.offsetLeft,top:deck.offsetTop},fr={left:fc.offsetLeft,top:fc.offsetTop,width:fc.offsetWidth,height:fc.offsetHeight};
+      const _tb=document.querySelector('#table');const _rel=e=>{let x=0,y=0;while(e&&e!==_tb){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent;}return{left:x,top:y};};const dr=_rel(deck),_fr=_rel(fc),fr={left:_fr.left,top:_fr.top,width:fc.offsetWidth,height:fc.offsetHeight};
       document.querySelectorAll('#openFlip').forEach(x=>x.remove()); const el=document.createElement('div'); el.id='openFlip'; el.style.cssText=`position:absolute;left:${dr.left}px;top:${fr.top}px;width:${fr.width}px;height:${fr.height}px;z-index:40;pointer-events:none;transform-style:preserve-3d;will-change:transform`;
       const bk=document.createElement('div'); bk.className='fly'; bk.style.cssText='position:absolute;inset:0;backface-visibility:hidden;border-radius:6px';
       const fcEl=cardEl(state.field); fcEl.style.cssText='position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;transform:rotateY(180deg)';
       el.appendChild(bk); el.appendChild(fcEl);
-      (deck.offsetParent||document.body).appendChild(el);
+      _tb.appendChild(el);
       {const _dx=fr.left-dr.left,_t0=performance.now();const _step=()=>{const t=Math.min(1,(performance.now()-_t0)/1800);const e=t;const ang=Math.acos(Math.max(-1,Math.min(1,1-2*t)))*180/Math.PI;el.style.transform='translate('+(_dx*e)+'px,0px) rotateY('+ang+'deg)';if(t<1)requestAnimationFrame(_step);};requestAnimationFrame(_step);}
       setTimeout(()=>{if(state.field)swapFieldNow(state.field); const fc2=document.querySelector('#fieldCard'); if(fc2) fc2.style.visibility=''; el.remove(); window.__flipUntil=0;},1800);
     }, 1800);
