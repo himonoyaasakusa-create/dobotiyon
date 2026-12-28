@@ -503,3 +503,4 @@ body.forceLandscape #hand{padding-left:170px}
 html,body{touch-action:manipulation}
 html,body,main{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input{-webkit-user-select:text;user-select:text}
+#fieldCard .tag,#placedCard .tag,#openFlip .tag{display:none!important}
