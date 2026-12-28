@@ -509,3 +509,4 @@ input{-webkit-user-select:text;user-select:text}
 @media (orientation:landscape){#seats .seat{min-height:0!important}#seats .seat:nth-child(-n+2){min-height:96px!important}#controls{z-index:40!important}}
 @media (orientation:landscape){#seats .seat:nth-child(1){min-height:260px!important}}
 @media (orientation:landscape){:root{--card-w:112px!important}#hand{min-height:168px!important}}
+@media (orientation:landscape){#seats .seat:nth-child(2){min-height:0!important}}
