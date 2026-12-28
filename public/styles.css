@@ -496,3 +496,6 @@ body.forceLandscape #controls button{font-size:16px!important;padding:8px 6px!im
 #hand .pcard.rank-4 .pip:nth-child(3),#hand .pcard.rank-4 .pip:nth-child(4){top:21%!important}
 #hand .pcard.rank-4 .pip:nth-child(5),#hand .pcard.rank-4 .pip:nth-child(6){top:79%!important}
 @media (orientation:landscape){:root{--card-w:84px!important;--field-w:84px!important}#hand{min-height:126px!important;padding-bottom:8px!important}#table{min-height:150px!important;height:auto!important;max-height:none!important}#seats .seat{height:auto!important;min-height:0!important}}
+
+#hand{justify-content:flex-start!important;padding-left:calc(50% - 140px)}
+body.forceLandscape #hand{padding-left:170px}

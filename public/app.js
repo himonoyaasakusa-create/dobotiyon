@@ -247,12 +247,12 @@ function render() {
   if (state.phase === 'shuffle' || state.phase === 'dealing') document.querySelectorAll('#placedCard').forEach(x=>x.remove());
   if (state.phase === 'dealing' && state.round !== lastRound) { lastRound = state.round; dealAnimation();
     window.__flippedRound=state.round; window.__flipUntil = Date.now() + 3750; setTimeout(()=>{ if(!state.field) return; const deck=document.querySelector('#deckBtn'),fc=document.querySelector('#fieldCard'); if(!deck||!fc) return;
-      const dr=deck.getBoundingClientRect(),fr=fc.getBoundingClientRect();
-      document.querySelectorAll('#openFlip').forEach(x=>x.remove()); const el=document.createElement('div'); el.id='openFlip'; el.style.cssText=`position:fixed;left:${dr.left}px;top:${fr.top}px;width:${fr.width}px;height:${fr.height}px;z-index:40;pointer-events:none;transform-style:preserve-3d;will-change:transform`;
+      const dr={left:deck.offsetLeft,top:deck.offsetTop},fr={left:fc.offsetLeft,top:fc.offsetTop,width:fc.offsetWidth,height:fc.offsetHeight};
+      document.querySelectorAll('#openFlip').forEach(x=>x.remove()); const el=document.createElement('div'); el.id='openFlip'; el.style.cssText=`position:absolute;left:${dr.left}px;top:${fr.top}px;width:${fr.width}px;height:${fr.height}px;z-index:40;pointer-events:none;transform-style:preserve-3d;will-change:transform`;
       const bk=document.createElement('div'); bk.className='fly'; bk.style.cssText='position:absolute;inset:0;backface-visibility:hidden;border-radius:6px';
       const fcEl=cardEl(state.field); fcEl.style.cssText='position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;transform:rotateY(180deg)';
       el.appendChild(bk); el.appendChild(fcEl);
-      document.body.appendChild(el);
+      (deck.offsetParent||document.body).appendChild(el);
       {const _dx=fr.left-dr.left,_t0=performance.now();const _step=()=>{const t=Math.min(1,(performance.now()-_t0)/1800);const e=t;const ang=Math.acos(Math.max(-1,Math.min(1,1-2*t)))*180/Math.PI;el.style.transform='translate('+(_dx*e)+'px,0px) rotateY('+ang+'deg)';if(t<1)requestAnimationFrame(_step);};requestAnimationFrame(_step);}
       setTimeout(()=>{if(state.field)swapFieldNow(state.field); const fc2=document.querySelector('#fieldCard'); if(fc2) fc2.style.visibility=''; el.remove(); window.__flipUntil=0;},1800);
     }, 1800);
@@ -370,7 +370,7 @@ function renderHand() {
   const myTurnNow = state.phase === 'playing' && state.turnIndex === state.me.seat;
   handEl.className = ((qSelected) ? 'spread' : '') + (hand.length >= 5 ? ' narrow' : '');
   handEl.style.setProperty('--n', Math.max(1, hand.length));
-  {const _dcnt=((state.afterDraw&&state.turnIndex===state.me.seat)||Date.now()<(window.__drawnUntil||0))?Math.min(hand.length,window.__drawnCount||1):0;handEl.style.transform=(_dcnt&&hand.length>1)?'translateX(calc(var(--card-w) * '+(hand.length>=5?'0.15':'0.08')+'))':'';}
+  {const _dcnt=((state.afterDraw&&state.turnIndex===state.me.seat)||Date.now()<(window.__drawnUntil||0))?Math.min(hand.length,window.__drawnCount||1):0;handEl.style.transform='';}
   handEl.innerHTML = '';
   const recommendedIdx = recommend(hand, playable, myTurnNow);
   const sorted = sortHand(hand);
@@ -448,7 +448,7 @@ setInterval(() => {
     const fc=document.querySelector('#fieldCard');
     if(seatEl&&fc){
       const sr=seatEl.getBoundingClientRect(),fr=fc.getBoundingClientRect();
-      const el=cardEl(state.field);el.style.cssText=`position:fixed;left:${sr.left+sr.width/2-fr.width/2}px;top:${sr.top+sr.height/2-fr.height/2}px;width:${fr.width}px;height:${fr.height}px;z-index:40;pointer-events:none;transition:all .35s ease`;
+      const el=cardEl(state.field);el.style.cssText=`position:absolute;left:${sr.left+sr.width/2-fr.width/2}px;top:${sr.top+sr.height/2-fr.height/2}px;width:${fr.width}px;height:${fr.height}px;z-index:40;pointer-events:none;transition:all .35s ease`;
       document.body.appendChild(el);
       if(player===reachSeat){reachSeat=-1;fieldHoldUntil=Date.now()+820;
         el.style.transition='all .6s ease-out';
