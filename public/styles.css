@@ -504,3 +504,4 @@ html,body{touch-action:manipulation}
 html,body,main{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input{-webkit-user-select:text;user-select:text}
 #fieldCard .tag,#placedCard .tag,#openFlip .tag{display:none!important}
+@media (orientation:landscape){:root{--card-w:100px!important;--field-w:100px!important}#hand{min-height:150px!important}#table{min-height:174px!important}}
