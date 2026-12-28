@@ -641,3 +641,14 @@ setInterval(()=>{try{document.querySelectorAll('.drawClone').forEach(e=>{if(Date
 setInterval(()=>{try{let b=document.querySelector('#backSelBtn');const show=typeof selected!=='undefined'&&selected!=null;if(show&&!b){b=document.createElement('button');b.id='backSelBtn';b.textContent='戻す';b.style.cssText='position:fixed;left:170px;bottom:28px;z-index:90;padding:12px 22px;border-radius:999px;background:transparent;color:#f5b921;font-weight:800;border:2px solid #f5b921';b.onclick=()=>{selected=null;hiddenPick=null;try{render();}catch(e){}};document.body.appendChild(b);}if(b){b.style.display=show?'block':'none';if(show){const h=document.querySelector('#hand');if(h){const r=h.getBoundingClientRect();b.style.left=(r.left+8)+'px';b.style.top=(r.bottom-52)+'px';b.style.bottom='auto';}}}}catch(e){}},300);
 
 setInterval(()=>{try{const fc=document.querySelector('#fieldCard');if(fc&&Date.now()<(window.__flipUntil||0))fc.style.visibility='hidden';}catch(e){}},100);
+// 長押し中だけ拡大して上下左右にずらせる。離すと戻る。
+(function(){const g=document.querySelector('main');if(!g)return;let t=null,sx=0,sy=0,dx=0,dy=0,zoom=false;
+const tr=()=>{g.style.transform='translate('+dx+'px,'+dy+'px) scale(1.8)';};
+g.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;dx=0;dy=0;t=setTimeout(()=>{zoom=true;g.style.transition='transform .18s';tr();},350);});
+g.addEventListener('pointermove',e=>{if(!zoom)return;dx=e.clientX-sx;dy=e.clientY-sy;g.style.transition='none';tr();});
+const off=e=>{clearTimeout(t);if(zoom){zoom=false;g.style.transition='transform .18s';g.style.transform='';if(e){e.preventDefault();e.stopPropagation();}setTimeout(()=>{g.style.transition='';},200);}};
+g.addEventListener('pointerup',off,true);g.addEventListener('pointercancel',off,true);
+g.addEventListener('click',e=>{if(g.dataset.zoomed){e.preventDefault();e.stopPropagation();delete g.dataset.zoomed;}},true);
+const _off=off;g.addEventListener('pointerup',()=>{if(zoom)g.dataset.zoomed='1';},true);
+document.addEventListener('contextmenu',e=>{if(zoom)e.preventDefault();});
+})();
