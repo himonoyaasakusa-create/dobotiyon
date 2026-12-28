@@ -499,3 +499,5 @@ body.forceLandscape #controls button{font-size:16px!important;padding:8px 6px!im
 
 #hand{justify-content:flex-start!important;padding-left:calc(50% - 140px)}
 body.forceLandscape #hand{padding-left:170px}
+
+html,body{touch-action:manipulation}
