@@ -119,8 +119,7 @@ function cardEl(card, opts = {}) {
     const crown = card.rank === 'K' ? '♛' : card.rank === 'Q' ? '♕' : '♞';
     inner += `<span class="face"><span>${crown}${card.rank}</span><span>${sym}</span><span class="flip">${crown}${card.rank}</span></span>`;
   } else {
-    inner += (PIPS[card.rank] || []).map(([x, y, f]) =>
-      `<span class="pip${f ? ' flip' : ''}" style="left:${x}%;top:${y}%">${sym}</span>`).join('');
+    inner += (PIPS[card.rank] || []).map(([x, y, f]) => { const hx = opts.button ? (x < 50 ? 24 : x > 50 ? 76 : 50) : x; return `<span class="pip${f ? ' flip' : ''}" style="left:${hx}%;top:${y}%">${sym}</span>`; }).join('');
   }
   if (TAG[card.rank]) inner += `<span class="tag">${TAG[card.rank]}</span>`;
   el.innerHTML = inner;
