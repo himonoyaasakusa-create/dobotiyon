@@ -525,3 +525,4 @@ input{-webkit-user-select:text;user-select:text}
 
 .pcard .pip{font-size:24cqw!important}
 .pcard .ace{font-size:44cqw!important}
+@media (orientation:landscape){#seats:not(:has(.seat.pos-bottomright)) .seat.pos-right{height:260px!important;min-height:260px!important}}
