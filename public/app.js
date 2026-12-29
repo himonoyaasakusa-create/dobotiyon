@@ -108,20 +108,18 @@ const PIPS = {
   '10': [[32, 14], [68, 14], [50, 26], [32, 38], [68, 38], [32, 62, 1], [68, 62, 1], [50, 74, 1], [32, 86, 1], [68, 86, 1]],
 };
 const TAG = { A: 'リバース', '2': 'ドロー2', '7': 'ワイルド', Q: '隠して出せる' };
-const SUIT_PATH={spade:'M50 4C50 4 12 40 12 62a19 19 0 0 0 32 14c-2 8-6 14-12 18h36c-6-4-10-10-12-18a19 19 0 0 0 32-14C88 40 50 4 50 4Z',heart:'M50 92C20 66 6 50 6 32A22 22 0 0 1 50 18a22 22 0 0 1 44 14c0 18-14 34-44 60Z',diamond:'M50 2 88 50 50 98 12 50Z',club:'M50 6a20 20 0 1 1-6 39 22 22 0 1 0 12 33c-1 6-4 12-8 16h4c-4-4-7-10-8-16a22 22 0 1 0-12-33A20 20 0 0 1 50 6Z'};
-const suitSvg=(suit)=>'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="'+SUIT_PATH[suit]+'" fill="currentColor"/></svg>';
 function cardEl(card, opts = {}) {
   const el = document.createElement(opts.button ? 'button' : 'div');
   el.className = 'pcard rank-' + card.rank + ((card.suit === 'diamond' || card.suit === 'heart') ? ' red' : '');
   if (opts.button) el.type = 'button';
-  const sym = SYM[card.suit]; const ssvg = suitSvg(card.suit);
-  let inner = `<span class="idx">${card.rank}<small>${ssvg}</small></span><span class="idx br">${card.rank}<small>${ssvg}</small></span>`;
-  if (card.rank === 'A') inner += `<span class="ace">${ssvg}</span>`;
+  const sym = SYM[card.suit];
+  let inner = `<span class="idx">${card.rank}<small>${sym}</small></span><span class="idx br">${card.rank}<small>${sym}</small></span>`;
+  if (card.rank === 'A') inner += `<span class="ace">${sym}</span>`;
   else if (['J', 'Q', 'K'].includes(card.rank)) {
     const crown = card.rank === 'K' ? '♛' : card.rank === 'Q' ? '♕' : '♞';
-    inner += `<span class="face"><span>${crown}${card.rank}</span><span>${ssvg}</span><span class="flip">${crown}${card.rank}</span></span>`;
+    inner += `<span class="face"><span>${crown}${card.rank}</span><span>${sym}</span><span class="flip">${crown}${card.rank}</span></span>`;
   } else {
-    inner += (PIPS[card.rank] || []).map(([x, y, f]) => { const hx = x; return `<span class="pip${f ? ' flip' : ''}" style="left:${hx}%;top:${y}%">${ssvg}</span>`; }).join('');
+    inner += (PIPS[card.rank] || []).map(([x, y, f]) => { const hx = x; return `<span class="pip${f ? ' flip' : ''}" style="left:${hx}%;top:${y}%">${sym}</span>`; }).join('');
   }
   if (TAG[card.rank]) inner += `<span class="tag">${TAG[card.rank]}</span>`;
   el.innerHTML = inner;
