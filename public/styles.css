@@ -520,3 +520,5 @@ input{-webkit-user-select:text;user-select:text}
 .pcard .idx.br{left:auto!important;right:5cqw!important;top:auto!important;bottom:3cqw!important}
 .pcard .ace{font-size:72cqw!important}
 .pcard .face{inset:14cqw 16cqw!important;font-size:27cqw!important}
+
+.pcard .ace{line-height:1!important;display:flex!important;align-items:center;justify-content:center}
