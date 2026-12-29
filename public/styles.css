@@ -522,3 +522,8 @@ input{-webkit-user-select:text;user-select:text}
 .pcard .face{inset:14cqw 16cqw!important;font-size:27cqw!important}
 
 .pcard .ace{line-height:1!important;display:flex!important;align-items:center;justify-content:center}
+
+.pcard svg{display:block;width:1em;height:1em;margin:0 auto}
+.pcard .idx small svg{width:.95em;height:.95em}
+.pcard .ace svg{width:.82em;height:.82em}
+.pcard .face svg{width:.85em;height:.85em}
