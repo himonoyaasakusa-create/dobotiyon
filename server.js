@@ -367,6 +367,7 @@ function doDraw(room, player) {
 }
 function doPass(room, player) {
   if (room.afterDraw) { // 「出さない」
+    if (room.deck.length === 0 && playableCards(room, player).length > 0) return '山札が0枚のため、出せるカードを出してください';
     log(room, `${player.name}は出さずに番を終えました。`);
     if (checkStall(room)) return null;
     endTurn(room);
@@ -409,7 +410,7 @@ function cpuAct(room) {
     else doPass(room, player);
     return;
   }
-  if (room.afterDraw && room.rng() < 0.15) { doPass(room, player); return; }
+  if (room.afterDraw && room.deck.length > 0 && room.rng() < 0.15) { doPass(room, player); return; }
   // 強いカードを温存しつつ、特殊カードは適度に使う
   const sorted = [...playable].sort((a, b) => strength(a) - strength(b));
   const card = sorted[Math.floor(room.rng() * Math.min(2, sorted.length))];
