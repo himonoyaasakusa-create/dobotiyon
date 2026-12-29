@@ -514,3 +514,9 @@ input{-webkit-user-select:text;user-select:text}
 #soundBtn,#cpuBtn{width:150px!important;box-sizing:border-box}
 
 .pcard .idx.br{left:auto!important;right:5px!important}
+.pcard{container-type:inline-size}
+.pcard .idx{left:5cqw!important;top:3cqw!important;font-size:19cqw!important}
+.pcard .idx small{font-size:16cqw!important}
+.pcard .idx.br{left:auto!important;right:5cqw!important;top:auto!important;bottom:3cqw!important}
+.pcard .ace{font-size:72cqw!important}
+.pcard .face{inset:14cqw 16cqw!important;font-size:27cqw!important}
